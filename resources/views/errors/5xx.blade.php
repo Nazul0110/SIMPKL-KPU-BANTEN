@@ -1,0 +1,1 @@
+@include('errors.simpkl', ['code' => $exception->getStatusCode(), 'heading' => 'Layanan mengalami kendala', 'description' => 'Periksa status data sebelum mengulangi tindakan. Hubungi administrator jika kendala berlanjut.'])

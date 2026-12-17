@@ -1,0 +1,22 @@
+.simpkl-selfie-dialog{width:min(94vw,510px);max-height:92vh;overflow-y:auto;padding:0;border:1px solid #e5eaf2;border-radius:18px;box-shadow:0 24px 70px rgba(21,39,65,.22);color:#23344f;background:#fff}
+.simpkl-selfie-dialog::backdrop{background:rgba(18,31,52,.65)}
+.simpkl-selfie-box{padding:21px;display:grid;gap:15px}
+.simpkl-selfie-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.simpkl-selfie-head h2{font-size:17px;margin:0;letter-spacing:-.02em}
+.simpkl-selfie-close{width:34px;height:34px;border:1px solid #dde5ef;background:#fff;border-radius:9px;color:#52657e;font-size:23px;line-height:1;cursor:pointer}
+.simpkl-selfie-frame{background:#182338;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.simpkl-selfie-frame video,.simpkl-selfie-frame img{height:100%;width:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.simpkl-selfie-frame img{transform:none}
+.simpkl-selfie-frame video[hidden],.simpkl-selfie-frame img[hidden]{display:none}
+.simpkl-selfie-error{background:#fff0f0;color:#ab1c2a;padding:11px 12px;border-radius:9px;font-size:12px;margin:0}
+.simpkl-selfie-error[hidden]{display:none}
+.simpkl-selfie-actions{display:grid;gap:9px}
+.simpkl-selfie-actions button[hidden]{display:none}
+@media(max-width:520px){.simpkl-selfie-box{padding:16px}.simpkl-selfie-dialog{width:95vw;border-radius:13px}}
+
+body.sp66-participant dialog#simpkl-selfie-dialog{width:min(560px,calc(100% - 24px))!important;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);}
+body.sp66-participant #simpkl-selfie-dialog .simpkl-selfie-box{padding:20px;gap:12px;grid-template-columns:minmax(0,1fr);}
+body.sp66-participant #simpkl-selfie-dialog .simpkl-selfie-frame{--simpkl-camera-ratio:1.3333333333;width:100%;width:min(100%,calc(52vh * var(--simpkl-camera-ratio)));width:min(100%,calc(52dvh * var(--simpkl-camera-ratio)));aspect-ratio:var(--simpkl-camera-ratio);height:auto;max-height:none;justify-self:center;min-width:0;}
+body.sp66-participant #simpkl-selfie-dialog .simpkl-selfie-frame :is(video,img){position:absolute;inset:0;width:100%;height:100%;max-width:none!important;max-height:none;object-fit:contain;border-radius:0;}
+body.sp66-participant #simpkl-selfie-dialog .simpkl-selfie-frame :is(video,img)[hidden]{display:none!important;}
+@media(max-width:520px){body.sp66-participant #simpkl-selfie-dialog .simpkl-selfie-box{padding:15px;gap:12px;}}

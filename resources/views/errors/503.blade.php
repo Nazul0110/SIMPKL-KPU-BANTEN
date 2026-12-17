@@ -1,0 +1,1 @@
+@include('errors.simpkl', ['code' => 503, 'heading' => 'Layanan sementara tidak tersedia', 'description' => 'Silakan coba kembali beberapa saat lagi. Jika sedang menyimpan data, periksa status terakhir sebelum mengulangi tindakan.'])

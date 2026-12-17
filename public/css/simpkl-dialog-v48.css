@@ -1,0 +1,32 @@
+                                                                                     
+#simpkl-dialog-v48[hidden], #simpkl-dialog-v48 [hidden] { display: none !important; }
+#simpkl-dialog-v48 { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 20px; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+#simpkl-dialog-v48, #simpkl-dialog-v48 * { box-sizing: border-box; }
+#simpkl-dialog-v48 .sd48-backdrop { position: absolute; inset: 0; z-index: 0; background: rgba(19,30,49,.52); backdrop-filter: blur(3px); }
+#simpkl-dialog-v48 .sd48-card { position: relative; z-index: 1; width: min(100%, 448px); padding: 28px 28px 24px; border-radius: 17px; background: #fff; box-shadow: 0 24px 72px rgba(12,24,43,.25); color: #203550; text-align: left; outline: none; animation: sd48-pop .18s ease-out both; }
+#simpkl-dialog-v48 .sd48-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 15px; border-radius: 14px; background: #fff2eb; color: #ac6017; }
+#simpkl-dialog-v48[data-tone="info"] .sd48-icon { color: #315d93; background: #edf3fb; }
+#simpkl-dialog-v48[data-tone="success"] .sd48-icon { color: #147e53; background: #e8f8ef; }
+#simpkl-dialog-v48 h2 { font-size: 18px; font-weight: 750; line-height: 1.3; margin: 0 0 9px; letter-spacing: -.015em; color: #182b45; }
+#simpkl-dialog-v48 p { font-size: 13px; font-weight: 400; line-height: 1.65; color: #5d6f88; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#simpkl-dialog-v48 .sd48-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+#simpkl-dialog-v48 .sd48-btn { font-family: inherit; min-width: 106px; min-height: 40px; padding: 10px 16px; font-size: 13px; font-weight: 700; border-radius: 9px; cursor: pointer; border: 1px solid transparent; transition: background .16s ease, transform .16s ease, box-shadow .16s ease; }
+#simpkl-dialog-v48 .sd48-btn:focus-visible { outline: 3px solid rgba(159,14,30,.28); outline-offset: 2px; }
+#simpkl-dialog-v48 .sd48-btn:hover { transform: translateY(-1px); }
+#simpkl-dialog-v48 .sd48-cancel { color: #50647c; background: #fff; border-color: #dce4ee; }
+#simpkl-dialog-v48 .sd48-cancel:hover { background: #f6f8fb; }
+#simpkl-dialog-v48 .sd48-confirm { background: linear-gradient(110deg,#8e1020,#b5001b); color: #fff; box-shadow: 0 5px 13px rgba(141,12,31,.17); }
+#simpkl-dialog-v48 .sd48-confirm:hover { background: linear-gradient(110deg,#7b0d1b,#a80018); }
+#simpkl-dialog-v48 .sd48-extra { margin-top: 14px; }
+#simpkl-dialog-v48 .sd48-extra label { display: block; font-weight: 650; font-size: 12px; margin-bottom: 6px; color: #50647c; }
+#simpkl-dialog-v48 .sd48-extra textarea { font: inherit; font-size: 13px; color: #203550; background: #f7f9fc; border: 1px solid #d8e2ee; padding: 10px; width: 100%; border-radius: 9px; resize: vertical; }
+body.sd48-open { overflow: hidden !important; }
+@keyframes sd48-pop { from {opacity: 0; transform: translateY(8px) scale(.985);} to {opacity: 1; transform: translateY(0) scale(1);} }
+@media (max-width:480px) {
+  #simpkl-dialog-v48 { padding: 14px; }
+  #simpkl-dialog-v48 .sd48-card { padding: 22px 20px 20px; border-radius: 14px; }
+  #simpkl-dialog-v48 .sd48-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #simpkl-dialog-v48 .sd48-btn { min-width: 0; }
+  #simpkl-dialog-v48 .sd48-actions:has(.sd48-cancel[hidden]) { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { #simpkl-dialog-v48 .sd48-card { animation: none; } }

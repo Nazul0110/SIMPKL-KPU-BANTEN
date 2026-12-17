@@ -1,0 +1,1 @@
+@include('errors.simpkl', ['code' => 419, 'heading' => 'Sesi formulir berakhir', 'description' => 'Token keamanan sudah tidak berlaku. Buka kembali formulir melalui halaman utama. Jangan mengirim ulang tindakan sebelum memeriksa status data.'])

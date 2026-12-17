@@ -1,0 +1,13 @@
+                                             
+.v18-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 22px}
+.v18-stat {min-width:0;background:#fff;border:1px solid #e6eaf1;border-radius:16px;padding:21px 22px;display:flex;flex-direction:column;gap:8px}
+.v18-stat-head {display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:#294064;font-size:14px}
+.v18-stat-icon {display:grid;place-items:center;width:30px;height:30px;border-radius:10px;font-size:17px}
+.v18-green {background:#e8f7f0;color:#16865a}.v18-red {background:#ffeded;color:#ba3742}.v18-blue {background:#e9f1fd;color:#426aa6}
+.v18-stat>strong {font-size:34px;line-height:1.1;color:#20395e;font-weight:800}
+.v18-stat>small {color:#8596b1;font-size:12px;line-height:1.55}
+.v18-settings {max-width:940px}.v18-settings .form-stack{gap:16px}
+.v18-rule {background:#f4f7fc;border:1px solid #e3eaf5;border-radius:12px;color:#4f6482;font-size:13px;line-height:1.7;padding:14px 16px}
+.v18-rule strong{color:#223c60}
+.v18-unlock-hint {background:#edf3fa;border:1px solid #dce8f7;color:#526c8e;padding:10px 13px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:900px){.v18-summary{grid-template-columns:1fr}}

@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        
+    }
+
+    public function boot(): void
+    {
+        date_default_timezone_set(config('app.timezone', 'Asia/Jakarta'));
+        \App\Models\User::observe(\App\Observers\SimpklWhatsAppUserObserver::class);
+    }
+}

@@ -1,0 +1,1 @@
+@include('errors.simpkl', ['code' => 500, 'heading' => 'Terjadi kendala pada sistem', 'description' => 'Sistem tidak dapat menyelesaikan permintaan. Jika sedang menyimpan data, periksa status terakhir sebelum mengulangi tindakan. Hubungi administrator jika kendala berlanjut.'])

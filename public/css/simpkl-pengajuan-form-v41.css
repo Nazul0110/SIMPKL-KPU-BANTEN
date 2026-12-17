@@ -1,0 +1,219 @@
+                                                                
+                                                                          
+
+                                                                          
+body.auth-body:has(.form-card .form-card-top .mini-pill) {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  background-image:
+    radial-gradient(ellipse 45% 60% at 0% 0%, rgba(151, 14, 34, .13), rgba(151, 14, 34, 0) 87%),
+    radial-gradient(ellipse 47% 57% at 100% 100%, rgba(159, 19, 43, .11), rgba(159, 19, 43, 0) 86%),
+    linear-gradient(115deg, rgba(255, 255, 255, .37), rgba(247, 249, 252, .13)),
+    url('../images/contour.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .auth-page {
+  min-height: 100svh;
+  align-items: flex-start;
+  padding: 38px 18px 32px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .auth-center {
+  width: min(100%, 774px);
+  gap: 13px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-card {
+  width: 100%;
+  padding: 28px 34px 30px;
+  border-radius: 23px;
+  border: 1px solid rgba(255, 255, 255, .96);
+  background: rgba(255, 255, 255, .975);
+  box-shadow: 0 23px 52px rgba(34, 47, 67, .13), 0 4px 15px rgba(34, 47, 67, .04);
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-card-top {
+  gap: 12px;
+  margin-bottom: 3px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .back-link {
+  font-size: 11px;
+  font-weight: 700;
+  color: #667d9b;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .back-link:hover { color: #9d0b1c; }
+body.auth-body:has(.form-card .form-card-top .mini-pill) .mini-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f8edef;
+  color: #971528;
+  font-size: 9px;
+  letter-spacing: .035em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 21px 0 18px;
+  margin: 0 0 21px;
+  border-bottom: 1px solid #e9eef5;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro img {
+  width: auto;
+  height: 49px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro h1 {
+  margin: 0;
+  color: #1e3452;
+  font-size: clamp(20px, 2.5vw, 23px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro p {
+  color: #7c8ea6;
+  line-height: 1.5;
+  font-size: 11.5px;
+  margin: 5px 0 0;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-stack { gap: 15px; }
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-section-title {
+  padding: 8px 0 0;
+  margin: 0;
+  color: #a20d20;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field { gap: 6px; }
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field label {
+  color: #506784;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field input,
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field select,
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #d7e0ec;
+  border-radius: 9px;
+  padding: 11px 13px;
+  background: #fbfcfe;
+  color: #243a58;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field input[type="file"] {
+  padding: 9px 12px;
+  background: #fff;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field input:focus,
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field select:focus,
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field textarea:focus {
+  outline: none;
+  border-color: #91a9cb;
+  box-shadow: 0 0 0 3px rgba(65, 107, 167, .10);
+  background: #fff;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field input::placeholder,
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field textarea::placeholder {
+  color: #9daec2;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .field small {
+  font-size: 10.5px;
+  color: #7f91a9;
+  line-height: 1.55;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .check-consent {
+  margin-top: 3px;
+  padding: 12px 13px;
+  border: 1px solid #e4eaf3;
+  background: #f6f8fb;
+  border-radius: 9px;
+  line-height: 1.65;
+  color: #657b98;
+  font-size: 11px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .check-consent input {
+  flex-shrink: 0;
+  accent-color: #a30b1d;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions .btn {
+  min-height: 45px;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions .btn-red {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(105deg, #8b111c 0%, #a8071b 62%, #b50720 100%);
+  box-shadow: 0 7px 17px rgba(151, 11, 28, .20);
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions .btn-red:hover:not(:disabled) {
+  background: linear-gradient(105deg, #7b0c16 0%, #9b0719 62%, #ab091d 100%);
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions .btn-light {
+  background: #fff;
+  border: 1px solid #dce5ef;
+  color: #475d78;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .notice-error {
+  border: 1px solid #f3d5d7;
+  background: #fff1f2;
+  color: #a0202c;
+  border-radius: 10px;
+}
+body.auth-body:has(.form-card .form-card-top .mini-pill) .auth-footer {
+  color: #8294ab;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+@media (max-width: 700px) {
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .auth-page { padding: 18px 13px 24px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-card {
+    padding: 22px 20px 25px;
+    border-radius: 19px;
+    box-shadow: 0 18px 40px rgba(34, 47, 67, .12);
+  }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-grid { grid-template-columns: 1fr; gap: 13px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .span-full { grid-column: auto; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro { padding: 19px 0 15px; margin-bottom: 17px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro img { height: 43px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro h1 { font-size: 20px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-actions .btn { flex: 1 1 140px; }
+}
+@media (max-width: 390px) {
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-card { padding: 20px 16px 22px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .mini-pill { font-size: 8px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro { gap: 9px; }
+  body.auth-body:has(.form-card .form-card-top .mini-pill) .form-intro h1 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.auth-body:has(.form-card .form-card-top .mini-pill) * { transition: none !important; }
+}

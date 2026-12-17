@@ -1,0 +1,15 @@
+                                                                         
+.dashboard-body .hc-page .hc-heading { margin-bottom: 12px; }
+.dashboard-body .hc-main-grid.hc-main-grid--single { grid-template-columns: minmax(0,1fr) !important; }
+.dashboard-body .hc-main-grid--single .hc-calendar-panel { width:100%; }
+.dashboard-body .hc-event-title { margin-bottom: 10px; }
+.dashboard-body .hc-event-panel { padding-top: 16px; }
+.dashboard-body .hc-calendar-panel .hc-legend { column-gap: 15px; }
+.dashboard-body .hc-stat-row { margin-bottom: 12px; }
+.dashboard-body .hc-stat span { line-height: 1.25; }
+.dashboard-body .hc-side-panel .hc-note { font-size: 11px; line-height: 1.45; }
+@media (max-width: 700px) {
+  .dashboard-body .hc-page .hc-heading { margin-bottom: 9px; }
+  .dashboard-body .hc-event-panel { padding-top: 12px; }
+  .dashboard-body .hc-main-grid--single .hc-calendar-panel { min-width:0; }
+}

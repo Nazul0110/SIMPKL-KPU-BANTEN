@@ -1,0 +1,90 @@
+                                                                              
+.v639-page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.v639-page-heading h1{margin:0}
+.v639-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 16px}
+.v639-section-head h2{font-size:15px;font-weight:800;line-height:1.4;color:#233a57;margin:0}
+.v639-section-head p{font-size:11.5px;color:#77869b;margin:4px 0 0}
+.v639-count{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #e4e9f0;border-radius:7px;background:#f6f8fa;color:#687b94;font-weight:700;font-size:11px;padding:6px 10px}
+.v639-history-panel,.v639-attendance-panel{padding:0 0 4px;overflow:hidden;border-radius:13px}
+.v639-table-scroll{padding:0 16px;max-width:100%;overflow-x:auto}
+.v639-history-table,.v639-attendance-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;min-width:830px}
+.v639-history-table th,.v639-attendance-table th{color:#6e809a;background:#f5f7fa;font-size:11px;font-weight:750;line-height:1.4;text-align:left;white-space:nowrap;padding:13px 14px;border-bottom:1px solid #e5eaf0}
+.v639-history-table th:first-child,.v639-attendance-table th:first-child{border-radius:8px 0 0 0}
+.v639-history-table th:last-child,.v639-attendance-table th:last-child{border-radius:0 8px 0 0}
+.v639-history-table td,.v639-attendance-table td{padding:15px 14px;border-bottom:1px solid #eef1f5;vertical-align:top;line-height:1.5;color:#425773;font-size:12px;overflow-wrap:anywhere}
+.v639-history-table tr:last-child td,.v639-attendance-table tr:last-child td{border-bottom:0}
+.v639-history-table tbody tr:hover td,.v639-attendance-table tbody tr:hover td{background:#fcfdff}
+.v639-history-table th:nth-child(1){width:21%}.v639-history-table th:nth-child(2){width:15%}.v639-history-table th:nth-child(3){width:16%}.v639-history-table th:nth-child(4){width:19%}.v639-history-table th:nth-child(5){width:29%}
+.v639-attendance-table th:nth-child(1){width:22%}.v639-attendance-table th:nth-child(2){width:19%}.v639-attendance-table th:nth-child(3){width:17%}.v639-attendance-table th:nth-child(4){width:15%}.v639-attendance-table th:nth-child(5){width:27%}
+.v639-date,.v639-person{display:block;font-size:12.5px;font-weight:800;line-height:1.5;color:#263c5b}
+.v639-time{display:block;font-size:13px;color:#253a57;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v639-sub{display:block;font-size:11px;margin-top:5px;color:#7c8da6;font-weight:500;line-height:1.45}
+.v639-alert{color:#a96822}
+.v639-type{display:inline-flex;border-radius:6px;background:#edf2fa;color:#637999;font-size:10px;font-weight:750;padding:4px 8px;margin-top:7px}
+.v639-report-cell{min-width:0}
+.v639-report-details{font-size:12px}
+.v639-report-details>summary{display:inline-flex;gap:6px;align-items:center;color:#99172a;font-weight:750;font-size:11.5px;cursor:pointer;list-style:none;min-height:27px}
+.v639-report-details>summary::-webkit-details-marker{display:none}
+.v639-report-details>summary:focus-visible{outline:2px solid #99172a;outline-offset:3px;border-radius:3px}
+.v639-chevron{font-size:17px;font-weight:700;line-height:1;transition:transform .18s;display:inline-block}
+.v639-report-details[open] .v639-chevron{transform:rotate(180deg)}
+.v639-report-body{margin-top:7px;padding:10px 11px;border:1px solid #e5eaf0;background:#f9fafc;border-radius:9px;min-width:0}
+.v639-report-body p{font-size:11.5px;line-height:1.65;color:#485b75;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.v639-report-body a,.v639-mini-link{font-size:11px;font-weight:700;color:#981c2e;text-decoration:none}
+.v639-report-body a:hover,.v639-mini-link:hover{text-decoration:underline}
+.v639-mini-link{display:inline-block;margin-top:7px}
+.v639-report-missing{color:#a33343;font-size:11px;font-weight:750}
+.v639-table-empty{text-align:center;color:#8493aa!important;padding:32px 16px!important;font-weight:500}
+.v639-pagination{padding:8px 18px 14px}
+.v639-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.v639-actions .btn{min-height:36px;white-space:nowrap}
+.v639-filter{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid #e7eaf1;border-radius:13px;padding:15px 17px;margin-bottom:14px}
+.v639-filter-input{display:flex;flex-direction:column;gap:7px;min-width:185px}
+.v639-filter-condition{min-width:225px}
+.v639-filter-input label{font-size:11px;font-weight:750;color:#64758d;line-height:1.3}
+.v639-filter-input input,.v639-filter-input select{width:100%;min-height:40px;max-width:none;border:1px solid #dde4ed;background:#fff;border-radius:8px;font-size:12px;color:#2a405d;padding:8px 11px}
+.v639-filter-submit{min-height:40px;padding:9px 18px}
+.v639-reset{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:#8b2a37;min-height:40px;text-decoration:none}
+.v639-reset:hover{text-decoration:underline}
+.v639-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:11px}
+.v639-metric{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;border:1px solid #e6ebf1;border-radius:12px;background:#fff;padding:17px;text-decoration:none;min-width:0}
+.v639-metric:hover{background:#fbfcfe;border-color:#cfd7e3}
+.v639-metric.is-active{border-color:#d8aeb7;background:#fffafb}
+.v639-metric span{color:#677b96;font-size:11.5px;font-weight:650;line-height:1.45}
+.v639-metric strong{color:#1f3551;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;font-weight:800}
+.v639-brief-stats{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:16px}
+.v639-brief-stats span{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #e8ebf1;border-radius:8px;background:#fff;color:#74849a;font-size:11px}
+.v639-brief-stats strong{font-weight:800;color:#324760;font-variant-numeric:tabular-nums}
+.v639-attendance-table .status,.v639-history-table .status{display:inline-flex;font-size:10px;font-weight:750;white-space:nowrap}
+.v639-geo-scale{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10.5px;font-weight:600;color:#8795a8;padding:3px 0 0}
+.v639-geo-warning{font-size:11.5px;color:#8d642f;background:#fffaf0;border:1px solid #f1e0bd;border-radius:8px;padding:9px 11px;line-height:1.5;margin:13px 0 0}
+.v639-geo-warning[hidden]{display:none}
+@media(max-width:1080px){.v639-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .v639-table-scroll{overflow:visible;padding:0 13px}
+  .v639-history-table,.v639-attendance-table{min-width:0;display:block;width:100%}
+  .v639-history-table thead,.v639-attendance-table thead{display:none}
+  .v639-history-table tbody,.v639-attendance-table tbody{display:block}
+  .v639-history-table tr,.v639-attendance-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;padding:12px 15px;border:1px solid #e6ebf1;border-radius:12px;margin-bottom:12px;background:#fff}
+  .v639-history-table td,.v639-attendance-table td{display:block;min-width:0;padding:10px 0!important;border-bottom:1px solid #f0f2f6!important;font-size:12px;overflow-wrap:anywhere}
+  .v639-history-table td:before,.v639-attendance-table td:before{content:attr(data-label);display:block;margin-bottom:5px;font-size:10px;font-weight:700;color:#8796aa}
+  .v639-history-table tr td:first-child,.v639-attendance-table tr td:first-child{grid-column:1/-1}
+  .v639-history-table tr td:last-child,.v639-attendance-table tr td:last-child{grid-column:1/-1;border-bottom:0!important}
+  .v639-history-table .v639-table-empty,.v639-attendance-table .v639-table-empty{grid-column:1/-1;border:0!important;text-align:center}
+  .v639-history-table .v639-table-empty:before,.v639-attendance-table .v639-table-empty:before{display:none}
+  .v639-report-details,.v639-report-body{max-width:100%}
+  .v639-filter-input,.v639-filter-condition{flex:1 1 140px;min-width:0}
+  .v639-actions{justify-content:flex-start}
+  .v639-section-head{padding:16px 15px}
+}
+@media(max-width:480px){
+  .v639-metrics{gap:8px}
+  .v639-metric{min-height:86px;padding:13px}
+  .v639-metric strong{font-size:25px}
+  .v639-filter-submit{width:100%}
+  .v639-brief-stats{gap:7px}
+  .v639-brief-stats span{font-size:10px;padding:7px 9px}
+  .v639-page-heading .btn{font-size:11px}
+  .v639-geo-scale{font-size:9.5px}
+}
+@media print{.v639-filter,.v639-metrics,.v639-brief-stats,.v639-actions,.v639-geo-warning{display:none!important}.v639-history-table,.v639-attendance-table{min-width:0;display:table}.v639-history-table thead,.v639-attendance-table thead{display:table-header-group}}

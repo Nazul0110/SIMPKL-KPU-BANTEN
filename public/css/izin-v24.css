@@ -1,0 +1,23 @@
+                              
+.izin-v24-grid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.izin-v24-form{display:grid;gap:14px;margin-top:16px}
+.izin-v24-form .field{display:flex;flex-direction:column;gap:7px}
+.izin-v24-form .field label{font-weight:700;font-size:13px;color:#5c7295}
+.izin-v24-form input:not([type="file"]),.izin-v24-form select,.izin-v24-form textarea,.izin-v24-decision textarea{border:1px solid #dbe4f2;background:#fbfcfe;border-radius:10px;padding:12px 13px;width:100%;max-width:100%;font:inherit;color:#233855}
+.izin-v24-form input[type="file"]{max-width:100%;font:inherit}
+.izin-v24-form .field small{font-size:12px;color:#7d90af}
+.izin-v24-table{width:100%;border-collapse:collapse;min-width:590px}
+.izin-v24-table th,.izin-v24-table td{padding:13px 11px;border-bottom:1px solid #edf0f6;vertical-align:top;font-size:13px;text-align:left}
+.izin-v24-table th{font-size:11px;color:#7187a6;background:#f6f8fc}
+.izin-v24-alasan{max-width:260px;white-space:normal;overflow-wrap:anywhere}
+.izin-v24-sub{display:block;font-size:12px;color:#8295b0;margin-top:5px}
+.izin-v24-status{display:inline-flex;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.izin-v24-menunggu{background:#fff3de;color:#a36614}
+.izin-v24-disetujui{background:#e2f6ec;color:#168352}
+.izin-v24-ditolak{background:#fce9eb;color:#b82030}
+.izin-v24-decision{display:grid;gap:8px;margin-top:10px;min-width:205px}
+.izin-v24-actions{display:flex;flex-wrap:wrap;gap:6px}
+.izin-v24-count{font-size:12px;font-weight:700;color:#6d7f9b;background:#fff;border:1px solid #e4e9f2;padding:9px 12px;border-radius:10px}
+.izin-v24-dashboard-note{margin:12px 0;color:#8a6519;background:#fff5e4;border-radius:9px;padding:10px 12px;font-size:13px}
+.izin-v24-dashboard-link{display:inline-block;font-size:13px;font-weight:700;color:#a20c19;text-decoration:none;margin-top:10px}
+@media (max-width:1000px){.izin-v24-grid{grid-template-columns:1fr}}

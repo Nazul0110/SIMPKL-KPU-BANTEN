@@ -1,0 +1,333 @@
+                                            
+                                                                             
+                                                               
+:root {
+  --ui-radius: 11px;
+  --shadow: 0 2px 10px rgba(31, 51, 83, .025);
+}
+                      
+.dashboard-body .sidebar {
+  width: 216px;
+  padding: 16px 10px 14px;
+}
+.dashboard-body .brand {
+  gap: 9px;
+  padding: 1px 7px 17px;
+}
+.dashboard-body .brand img { width: 34px; height: 40px; }
+.dashboard-body .brand strong { font-size: 17px; letter-spacing: -.035em; }
+.dashboard-body .brand small { font-size: 8px; letter-spacing: .045em; line-height: 1.4; }
+.dashboard-body .sidebar-overline {
+  padding: 0 10px;
+  margin: 8px 0 7px;
+  font-size: 9px;
+}
+.dashboard-body .nav-list { gap: 2px; }
+.dashboard-body .nav-link {
+  min-height: 35px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 11.75px;
+  line-height: 1.35;
+}
+.dashboard-body .nav-link.active::before { top: 8px; bottom: 8px; width: 2px; }
+.dashboard-body .sidebar-bottom { padding-top: 9px; }
+.dashboard-body .topbar {
+  height: 56px;
+  min-height: 56px;
+  padding: 0 21px;
+}
+.dashboard-body .topbar-label { font-size: 11.5px; }
+.dashboard-body .account-tag { gap: 8px; }
+.dashboard-body .avatar { width: 31px; height: 31px; font-size: 11.5px; }
+.dashboard-body .account-tag strong { font-size: 11.5px; }
+.dashboard-body .account-tag small { font-size: 9.5px; margin-top: 1px; }
+.dashboard-body .main-content {
+  max-width: 1450px;
+  padding: 19px 21px 27px;
+}
+.dashboard-body .app-footer { padding: 2px 10px 12px; font-size: 9.5px; }
+
+                            
+.dashboard-body .page-heading {
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.dashboard-body .page-heading h1 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.dashboard-body .eyebrow { font-size: 9.5px; }
+.dashboard-body .date-pill { padding: 8px 11px; font-size: 10.5px; border-radius: 8px; }
+.dashboard-body .panel,
+.dashboard-body .stat-card,
+.dashboard-body .v18-stat,
+.dashboard-body .izinadmin-filter-panel,
+.dashboard-body .izinadmin-list-panel { border-radius: 11px; box-shadow: var(--shadow); }
+.dashboard-body .panel { padding: 15px 17px; margin-bottom: 12px; }
+.dashboard-body .panel-head { padding-bottom: 11px; gap: 10px; }
+.dashboard-body .panel-head h2 { font-size: 14px; line-height: 1.35; }
+.dashboard-body .panel h3 { font-size: 13px; }
+.dashboard-body .two-col-main, .dashboard-body .peserta-grid { gap: 12px; }
+.dashboard-body .stack { gap: 0; }
+.dashboard-body .document-row { padding-top: 12px; margin-top: 13px; }
+.dashboard-body .filters { gap: 6px; margin-bottom: 11px; }
+.dashboard-body .filter-tab { padding: 7px 11px; border-radius: 7px; }
+
+                                                                                        
+.dashboard-body .stat-grid { gap: 10px; margin-bottom: 13px; }
+.dashboard-body .stat-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 32px;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: center;
+  min-height: 88px;
+  padding: 13px 15px;
+}
+.dashboard-body .stat-card .stat-icon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  font-size: 17px;
+  align-self: start;
+  justify-self: end;
+}
+.dashboard-body .stat-card .stat-label {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.dashboard-body .stat-card > strong {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  font-size: 26px;
+  line-height: 1.12;
+}
+.dashboard-body .stat-card > .stat-footer { display: none; }
+.dashboard-body a.stat-card:hover { transform: translateY(-1px); }
+.dashboard-body .v18-summary { gap: 10px; margin: 0 0 12px; }
+.dashboard-body .v18-stat { padding: 14px 15px; gap: 5px; }
+.dashboard-body .v18-stat-head { font-size: 12px; }
+.dashboard-body .v18-stat > strong { font-size: 26px; }
+
+                                                
+.dashboard-body table thead th {
+  padding: 10px 12px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.dashboard-body table tbody td {
+  padding: 10px 12px;
+  font-size: 11.75px;
+  line-height: 1.42;
+}
+.dashboard-body table tbody td strong { font-size: 12px; }
+.dashboard-body .table-secondary, .dashboard-body .izinadmin-muted { margin-top: 3px; }
+.dashboard-body .empty-table { padding: 24px 14px; }
+.dashboard-body .panel-pagination { padding-top: 10px; }
+.dashboard-body .attendance-panel { padding: 10px 12px; }
+.dashboard-body .attendance-time { font-size: 14px; }
+.dashboard-body .attendance-table thead th,
+.dashboard-body .izinadmin-table thead th { padding: 10px 12px; }
+.dashboard-body .attendance-table tbody td,
+.dashboard-body .izinadmin-table tbody td { padding: 10px 12px; }
+.dashboard-body .izinadmin-table-wrap { scrollbar-color: #cbd5e2 transparent; }
+.dashboard-body .izinadmin-name { font-size: 12px; }
+.dashboard-body .izinadmin-review-button { min-height: 32px; padding: 6px 10px; font-size: 11.5px; }
+
+                     
+.dashboard-body .field { gap: 5px; }
+.dashboard-body .field label,
+.dashboard-body .inline-filter label,
+.dashboard-body .izinadmin-filter label { font-size: 11px; }
+.dashboard-body .field input:not([type="range"]),
+.dashboard-body .field select,
+.dashboard-body .field textarea,
+.dashboard-body .inline-filter input,
+.dashboard-body .inline-filter select,
+.dashboard-body .copy-row input,
+.dashboard-body .izinadmin-filter select,
+.dashboard-body .izin-v24-form input:not([type="file"]),
+.dashboard-body .izin-v24-form select,
+.dashboard-body .izin-v24-form textarea {
+  min-height: 39px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.dashboard-body .field textarea,
+.dashboard-body .izin-v24-form textarea { min-height: 74px; }
+.dashboard-body .form-stack { gap: 11px; }
+.dashboard-body .inline-filter { gap: 9px; padding: 10px 13px; margin-bottom: 12px; }
+.dashboard-body .btn {
+  min-height: 36px;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 11.75px;
+}
+.dashboard-body .btn-small { min-height: 32px; padding: 6px 12px; }
+.dashboard-body .filter-tab { font-size: 11.5px; }
+.dashboard-body .status { padding: 5px 9px; font-size: 10px; }
+.dashboard-body .notice { padding: 10px 12px; margin-bottom: 12px; line-height: 1.5; }
+.dashboard-body .notice ul { margin: 5px 0 0; padding-left: 18px; }
+
+                                
+.dashboard-body .detail-grid { gap: 12px 15px; }
+.dashboard-body .detail-grid small { margin-bottom: 3px; font-size: 10.5px; }
+.dashboard-body .detail-grid strong { font-size: 12px; line-height: 1.4; }
+.dashboard-body .attendance-times,
+.dashboard-body .jadwal-metric { gap: 8px; margin-bottom: 12px; }
+.dashboard-body .attendance-times > div,
+.dashboard-body .jadwal-metric > div { padding: 11px 13px; border-radius: 9px; }
+.dashboard-body .attendance-times small,
+.dashboard-body .jadwal-metric small { margin-bottom: 5px; font-size: 10.5px; }
+.dashboard-body .attendance-times strong,
+.dashboard-body .jadwal-metric strong { font-size: 22px; }
+.dashboard-body .attendance-actions { gap: 8px; margin-bottom: 10px; }
+.dashboard-body .attendance-actions .btn { min-height: 38px; }
+.dashboard-body .jadwal-alert { padding: 9px 11px; font-size: 11.5px; }
+.dashboard-body .quick-action { padding-top: 3px; }
+.dashboard-body .izin-details { padding: 9px 0; margin-top: 8px; }
+
+                                                  
+.dashboard-body .v18-settings { max-width: none; }
+.dashboard-body .geo-editor-panel { padding: 15px 17px; }
+.dashboard-body .geo-section-title { padding-bottom: 9px; margin-bottom: 12px; }
+.dashboard-body .geo-fields { gap: 10px; }
+.dashboard-body .geo-fields .field input { min-height: 39px; }
+.dashboard-body .geo-radius-control { padding: 14px 0 11px; }
+.dashboard-body .geo-radius-control label { margin-bottom: 6px; }
+.dashboard-body .geo-form-footer { padding-top: 12px; gap: 12px; }
+.dashboard-body .geo-form-footer .btn { min-width: 145px; }
+.dashboard-body .geo-map-heading { padding: 11px 16px; }
+.dashboard-body .geo-map-frame { height: 380px; }
+.dashboard-body .geo-map-footer { padding: 9px 15px; }
+                                                     
+.dashboard-body .izinadmin-heading { margin-bottom: 14px; }
+.dashboard-body .izinadmin-counter { padding: 7px 10px; }
+.dashboard-body .izinadmin-filter-panel { padding: 11px 14px; margin-bottom: 11px; }
+.dashboard-body .izinadmin-filter { gap: 8px; }
+.dashboard-body .izinadmin-filter select { min-width: 165px; min-height: 35px; height: 35px; }
+.dashboard-body .izinadmin-filter .btn { min-height: 35px; height: 35px; }
+.dashboard-body .izinadmin-table th { padding: 10px 12px; }
+.dashboard-body .izinadmin-table td { padding: 10px 12px; }
+.dashboard-body .izinadmin-pagination { padding: 9px 13px; }
+.dashboard-body .izinadmin-dialog { border-radius: 12px; }
+.dashboard-body .izinadmin-dialog-header { padding: 15px 19px 13px; }
+.dashboard-body .izinadmin-dialog-header h2 { font-size: 18px; }
+.dashboard-body .izinadmin-dialog-body { padding: 16px 19px 18px; }
+.dashboard-body .izinadmin-detail-grid { gap: 13px 16px; margin-bottom: 17px; }
+.dashboard-body .izinadmin-description { padding-top: 12px; margin-bottom: 14px; }
+.dashboard-body .izinadmin-description p { line-height: 1.6; }
+.dashboard-body .izinadmin-attachment { margin-bottom: 13px; padding: 8px 11px; }
+.dashboard-body .izinadmin-decision-form { padding-top: 13px; }
+.dashboard-body .izinadmin-decision-form textarea { min-height: 70px; }
+.dashboard-body .izinadmin-dialog-actions { margin-top: 12px; gap: 8px; }
+.dashboard-body .izin-v24-grid { gap: 12px; }
+.dashboard-body .izin-v24-form { gap: 10px; margin-top: 10px; }
+
+                                                                            
+.auth-body .auth-page { padding: 22px 12px; }
+.auth-body .auth-center { gap: 10px; }
+.auth-body .login-card { padding: 29px 30px 26px; border-radius: 15px; }
+.auth-body .login-head .kpu-logo { height: 59px; margin-bottom: 11px; }
+.auth-body .login-head h1 { font-size: 27px; }
+.auth-body .login-head p { margin-bottom: 21px; }
+.auth-body .auth-card,
+.auth-body .form-card { padding: 23px 26px; border-radius: 14px; }
+.auth-body .login-form, .auth-body .form-stack { gap: 12px; }
+.auth-body .field { gap: 6px; }
+.auth-body .field input, .auth-body .field select,
+.auth-body .field textarea, .auth-body .copy-row input {
+  min-height: 42px;
+  padding: 11px 12px;
+  border-radius: 8px;
+}
+.auth-body .btn { min-height: 40px; border-radius: 8px; }
+.auth-body .login-submit { min-height: 43px; }
+.auth-body .small-inline-link { margin-top: 12px; }
+.auth-body .auth-footer { font-size: 10px; }
+
+                                                           
+@media (max-width: 1160px) {
+  .dashboard-body .sidebar { width: 206px; }
+  .dashboard-body .main-content { padding: 17px 17px 24px; }
+  .dashboard-body .stat-grid { gap: 9px; }
+}
+@media (max-width: 900px) {
+  .dashboard-body .two-col-main,
+  .dashboard-body .peserta-grid { grid-template-columns: 1fr; }
+  .dashboard-body .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .dashboard-body .sidebar {
+    position: fixed;
+    width: 248px;
+    left: -262px;
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    z-index: 20;
+    padding: 15px 10px 12px;
+  }
+  .dashboard-body .sidebar.open { left: 0; }
+  .dashboard-body .topbar { height: 55px; min-height: 55px; padding: 0 13px; }
+  .dashboard-body .main-content { padding: 15px 12px 22px; }
+  .dashboard-body .page-heading { margin-bottom: 12px; }
+  .dashboard-body .page-heading h1 { font-size: 21px; }
+  .dashboard-body .panel { padding: 13px 12px; margin-bottom: 11px; }
+  .dashboard-body .panel-head { padding-bottom: 9px; }
+  .dashboard-body .stat-grid { gap: 8px; margin-bottom: 11px; }
+  .dashboard-body .stat-card { min-height: 82px; padding: 11px 12px; }
+  .dashboard-body .stat-card .stat-label { font-size: 10.5px; }
+  .dashboard-body .stat-card > strong { font-size: 25px; }
+  .dashboard-body .v18-stat { padding: 12px; }
+  .dashboard-body .geo-fields { grid-template-columns: 1fr; }
+  .dashboard-body .geo-fields > :last-child { grid-column: auto; }
+  .dashboard-body .geo-form-footer { flex-direction: column; align-items: stretch; }
+  .dashboard-body .geo-form-footer .btn { width: 100%; }
+  .dashboard-body .geo-map-frame { height: 315px; }
+  .dashboard-body .geo-map-heading { padding: 10px 12px; }
+  .dashboard-body .geo-map-footer { padding: 8px 12px; }
+  .dashboard-body .izinadmin-dialog-header { padding: 14px 14px 12px; }
+  .dashboard-body .izinadmin-dialog-body { padding: 14px; }
+  .dashboard-body .izinadmin-table tbody tr:not(.izinadmin-empty-row) { padding: 12px; gap: 8px; }
+  .dashboard-body .izinadmin-table tbody td { padding: 0; }
+  .dashboard-body .attendance-panel { padding: 9px; }
+  .auth-body .login-card { padding: 25px 20px 22px; }
+  .auth-body .auth-card, .auth-body .form-card { padding: 20px 17px; }
+}
+@media (max-width: 480px) {
+  .dashboard-body .main-content { padding: 13px 10px 20px; }
+  .dashboard-body .page-heading h1 { font-size: 20px; }
+  .dashboard-body .stat-grid, .dashboard-body .v18-summary { gap: 8px; }
+  .dashboard-body .stat-card { grid-template-columns: minmax(0,1fr) 26px; padding: 10px; }
+  .dashboard-body .stat-card .stat-icon { width: 27px; height: 27px; font-size: 14px; }
+  .dashboard-body .stat-card .stat-label { font-size: 10px; }
+  .dashboard-body .stat-card > strong { font-size: 24px; }
+  .dashboard-body .panel { padding: 12px 10px; }
+  .dashboard-body .attendance-times > div,
+  .dashboard-body .jadwal-metric > div { padding: 10px; }
+  .dashboard-body .attendance-times strong,
+  .dashboard-body .jadwal-metric strong { font-size: 20px; }
+  .dashboard-body .attendance-actions { grid-template-columns: 1fr; }
+  .dashboard-body .izinadmin-dialog-actions { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .dashboard-body .sidebar, .dashboard-body .topbar, .dashboard-body .app-footer { display: none !important; }
+  .dashboard-body .main-content { max-width: none; padding: 0; }
+  .dashboard-body .panel { padding: 5px 0; box-shadow: none; }
+  .dashboard-body .stat-grid { gap: 6px; }
+  .dashboard-body table td, .dashboard-body table th { padding: 6px; }
+}

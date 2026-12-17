@@ -1,0 +1,12 @@
+                                                   
+.wa-pengajuan-success { max-width: 440px; padding: 30px 30px 28px; }
+.wa-pengajuan-success .auth-title { margin: 10px 0 10px; }
+.wa-pengajuan-success > .muted { line-height: 1.7; margin: 0 0 22px; }
+.wa-pengajuan-message {
+  border: 1px solid #e0e8ef; background: #f6f8fb; color: #304969;
+  border-radius: 12px; padding: 15px 17px; text-align: left;
+  margin: 0 0 20px; display: flex; flex-direction: column; gap: 5px;
+}
+.wa-pengajuan-message strong { font-size: 13px; color: #203653; }
+.wa-pengajuan-message span { font-size: 12.5px; line-height: 1.7; }
+@media (max-width: 520px) { .wa-pengajuan-success { padding: 24px 20px; } }

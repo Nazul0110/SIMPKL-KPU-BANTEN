@@ -1,0 +1,26 @@
+@import url('/css/simpkl-whatsapp-v643.css');
+                                                                               
+.notice.notice-success.wa44-flash-hide{opacity:0;transform:translateY(-5px);transition:opacity .25s ease,transform .25s ease}
+.wa44-history{min-width:0}
+.wa44-history-heading{margin-bottom:12px}
+.wa44-history-link{font-size:12px;color:#a9162d;font-weight:700;text-decoration:none;white-space:nowrap}
+.wa44-history-link:hover{text-decoration:underline}
+.wa44-history-subtitle{font-size:11px;color:#71849b;display:flex;justify-content:space-between;margin-bottom:9px}
+.wa44-tablewrap{border:1px solid #e8edf2;border-radius:10px;max-height:380px;overflow:auto}
+.wa44-table{width:100%;min-width:475px;border-collapse:collapse}
+.wa44-table th{position:sticky;top:0;background:#f5f7fa;color:#60748c;font-size:11px;font-weight:700;text-align:left;white-space:nowrap}
+.wa44-table th,.wa44-table td{padding:11px 12px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+.wa44-table td{font-size:11.5px;color:#364d6b}
+.wa44-table tr:last-child td{border-bottom:0}
+.wa44-date{white-space:nowrap;font-variant-numeric:tabular-nums;color:#6b7f98!important}
+.wa44-status{display:inline-block;font-size:10.5px;font-weight:700;padding:5px 8px;border-radius:16px;white-space:nowrap}
+.wa44-good{background:#e7f5ed;color:#14734a}
+.wa44-pending{background:#fff4e4;color:#95602e}
+.wa44-other{background:#fbecef;color:#a63f52}
+.wa44-history-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.wa44-history-bottom>span{font-size:11px;color:#8393a5;line-height:1.5}
+.wa44-history-bottom form{margin:0}
+.wa44-archive{background:#fff;border:1px solid #dfe5ed;color:#4b5f77;font-size:11.5px;font-weight:700;border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.wa44-archive:hover{background:#f6f8fa}
+.wa44-archive:focus-visible{outline:2px solid #a9162d;outline-offset:2px}
+@media(max-width:650px){.wa44-history-heading{flex-wrap:wrap}.wa44-history-bottom{align-items:flex-start}}

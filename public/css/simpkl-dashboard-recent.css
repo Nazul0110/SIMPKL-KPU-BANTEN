@@ -1,0 +1,20 @@
+.dashboard-body .simpkl-dashboard-v42 .simpkl-recent-mobile { display:none; }
+@media screen and (max-width:767px) {
+  .dashboard-body .simpkl-dashboard-v42 .v42-recent-panel .v42-table-wrap { display:none !important; }
+  .dashboard-body .simpkl-dashboard-v42 .v42-recent-panel .simpkl-recent-mobile { display:block; border:1px solid #e4e9ee; border-radius:8px; overflow:hidden; background:#fff; }
+  .dashboard-body .simpkl-dashboard-v42 .v42-recent-panel .v42-panel-head { display:flex !important; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .dashboard-body .simpkl-dashboard-v42 .v42-recent-panel .v42-all-link { display:inline-flex !important; align-items:center; width:auto !important; flex:0 0 auto; min-height:36px; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:9px; padding:10px 9px; min-height:66px; color:#283443; text-decoration:none; border-bottom:1px solid #e8edf1; box-sizing:border-box; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-row:last-child { border-bottom:0; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-row:focus-visible { outline:2px solid #6f171c; outline-offset:-3px; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-row:hover { background:#faf7f7; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-avatar { display:flex; width:34px; height:34px; border-radius:50%; background:#f2f4f6; overflow:hidden; align-items:center; justify-content:center; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-avatar img { display:block; width:100%; height:100%; object-fit:cover; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-copy { display:flex; flex-direction:column; gap:3px; min-width:0; line-height:1.35; overflow-wrap:anywhere; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-copy strong { color:#283443; font-size:13px; font-weight:700; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-instansi { color:#566474; font-size:11px; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-kind { color:#6f171c; font-size:11px; font-weight:600; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-end { display:flex; flex-direction:column; align-items:flex-end; gap:6px; color:#6f171c; max-width:92px; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-end .status { font-size:10px !important; padding:4px 6px !important; white-space:normal !important; text-align:center; line-height:1.25; min-width:0 !important; max-width:100%; }
+  .dashboard-body .simpkl-dashboard-v42 .simpkl-recent-empty { margin:0; padding:18px 10px; text-align:center; font-size:12px; color:#566474; }
+}

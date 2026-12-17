@@ -1,0 +1,39 @@
+                                                                      
+body.auth-body:has(.login-card) .password-wrap > .eye-button[data-password-toggle="password"] {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8193ad;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+body.auth-body:has(.login-card) .password-wrap > .eye-button[data-password-toggle="password"]:hover {
+  color: #273f5b;
+  background: #f0f3f7;
+}
+body.auth-body:has(.login-card) .password-wrap > .eye-button[data-password-toggle="password"]:focus-visible {
+  outline: 2px solid #9ab6db;
+  outline-offset: 2px;
+}
+body.auth-body:has(.login-card) .password-wrap .simpkl-eye-icon {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  pointer-events: none;
+}
+                                                                               
+body.auth-body:has(.login-card) .password-wrap .simpkl-eye-on { display: none; }
+body.auth-body:has(.login-card) .password-wrap .simpkl-eye-off { display: block; }
+                                                                        
+body.auth-body:has(.login-card) .password-wrap input[type="text"] + .eye-button .simpkl-eye-on { display: block; }
+body.auth-body:has(.login-card) .password-wrap input[type="text"] + .eye-button .simpkl-eye-off { display: none; }

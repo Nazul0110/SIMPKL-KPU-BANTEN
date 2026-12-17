@@ -1,0 +1,23 @@
+                                                                   
+.sr31-report .sr32-detail-signature { display:none; }
+@media print {
+    html[data-simpkl-cetak="detail"] .sr31-report .sr32-detail-signature {
+        display:flex !important;
+        justify-content:flex-end;
+        margin:18mm 5px 0 !important;
+        break-inside:avoid !important;
+        page-break-inside:avoid !important;
+        break-before:auto !important;
+        page-break-before:auto !important;
+    }
+    html[data-simpkl-cetak="detail"] .sr31-report .sr32-detail-signature .sr31-signature-block {
+        width:220px !important;
+        font-size:9pt !important;
+        line-height:1.35 !important;
+        text-align:center !important;
+    }
+    html[data-simpkl-cetak="detail"] .sr31-report .sr32-detail-signature .sr31-sign-line {
+        display:block;
+        height:50px !important;
+    }
+}

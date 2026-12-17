@@ -1,0 +1,1 @@
+@include('errors.simpkl', ['code' => 413, 'heading' => 'Ukuran unggahan terlalu besar', 'description' => 'Pilih berkas yang sesuai dengan batas ukuran pada formulir, kemudian kirim kembali secara manual.'])

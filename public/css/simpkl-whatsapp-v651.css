@@ -1,0 +1,10 @@
+@import url('/css/simpkl-whatsapp-v650.css');
+.wa43-manual-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+.wa44-table{width:100%;min-width:0!important;table-layout:fixed}
+.wa44-table th,.wa44-table td{white-space:normal!important;overflow-wrap:anywhere;vertical-align:middle;padding:10px 9px}
+.wa44-table th:nth-child(1){width:24%}.wa44-table th:nth-child(2){width:23%}.wa44-table th:nth-child(3){width:28%}.wa44-table th:nth-child(4){width:25%}
+.wa651-status{display:inline-flex;gap:5px;align-items:center;font-size:11px;font-weight:600;line-height:1.4;color:#68788c}
+.wa651-tick{font-size:13px;white-space:nowrap;letter-spacing:-2px;padding-right:2px}
+.wa651-delivered{color:#23704b}.wa651-read{color:#1575b3}.wa651-failed{color:#ab2538}.wa651-pending{color:#75859b}
+.wa44-history-bottom{justify-content:space-between;align-items:center}
+@media(max-width:1000px){.wa43-manual-grid{grid-template-columns:minmax(0,1fr)}}

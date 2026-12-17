@@ -1,0 +1,45 @@
+                                                                                     
+.profile-v43 .page-heading{margin-bottom:14px}
+.profile-v43-grid{display:grid;grid-template-columns:minmax(225px,275px) minmax(0,1fr);align-items:start;gap:14px}
+.profile-v43 .panel{margin:0;min-width:0;padding:20px}
+.profile-v43-photo-panel{text-align:center}
+.profile-v43-portrait{width:110px;height:110px;margin:0 auto 12px;border:3px solid #f3e9e9;border-radius:50%;overflow:hidden;background:#f1f4f8}
+.profile-v43-portrait img{width:100%;height:100%;display:block;object-fit:cover}
+.profile-v43-photo-panel h2{font-size:17px;margin:0 0 5px;color:#233654;line-height:1.3;overflow-wrap:anywhere}
+.profile-v43-photo-panel p{font-size:12px;color:#6d7890;margin:0 0 18px}
+.profile-v43-photo-form{display:flex;flex-direction:column;gap:9px;text-align:left}
+.profile-v43-photo-form label{font-size:12px;font-weight:700;color:#425775}
+.profile-v43-photo-form input[type=file]{width:100%;font-size:12px;border:1px solid #dfe5ed;border-radius:9px;padding:9px;color:#495a73;background:#fff}
+.profile-v43-hint{font-size:11px;color:#7b89a0}
+.profile-v43-error{font-size:11px;color:#b91c1c}
+.profile-v43 .btn{border-radius:9px;min-height:38px}
+.profile-v43 .btn-red{background:#981a25;color:white;border:1px solid #981a25}
+.profile-v43 .btn-red:hover{background:#7e1720}
+.profile-v43-delete-form{margin-top:8px}
+.profile-v43-delete-form .btn{width:100%}
+.profile-v43-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.profile-v43-heading h2{margin:0;font-size:16px;color:#203652}
+.profile-v43-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-v43 .field{min-width:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.profile-v43 .field label{font-size:11px;font-weight:700;color:#59708b;margin:0}
+.profile-v43 .field input{width:100%;min-width:0;min-height:40px;font-size:13px;border:1px solid #dfe6ee;border-radius:9px;padding:9px 11px;background:#fff;color:#253a59}
+.profile-v43 .field input[readonly]{background:#f7f8fa;color:#53647d;cursor:default}
+.profile-v43 .field input:focus-visible{outline:2px solid #c78a94;outline-offset:1px}
+.profile-v43-wide{grid-column:1/-1}
+.profile-v43-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.profile-v43-actions .btn{min-width:155px}
+                                                                          
+.dashboard-body .sidebar-profile .avatar,.dashboard-body .account-tag .avatar{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#f3f4f7;flex-shrink:0}
+.dashboard-body .sidebar-profile .avatar img,.dashboard-body .account-tag .avatar img{height:100%;width:100%;object-fit:cover;display:block}
+                                                   
+.dashboard-body .v42-person .v42-person-avatar.v43-user-pic{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:#f1f3f7;border:1px solid #e7e9ef;color:inherit}
+.dashboard-body .v42-person .v42-person-avatar.v43-user-pic img{height:100%;width:100%;display:block;object-fit:cover}
+.dashboard-body .sidebar-bottom a[href*="profil-saya"]::before{
+  -webkit-mask-image:url("../images/avatar-user-v43.svg");mask-image:url("../images/avatar-user-v43.svg");
+}
+@media(max-width:760px){.profile-v43-grid{grid-template-columns:1fr}.profile-v43 .panel{padding:16px}.profile-v43-photo-panel{display:flex;flex-direction:column;align-items:center}.profile-v43-photo-form{width:100%}.profile-v43-heading{flex-wrap:wrap}.profile-v43 .profile-v43-fields{grid-template-columns:1fr}.profile-v43-wide{grid-column:auto}}
+@media print{.profile-v43-photo-form,.profile-v43-delete-form,.profile-v43-actions{display:none}}
+                                                                
+.dashboard-body .v43-list-person{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.dashboard-body .v43-list-avatar{display:inline-flex;width:28px;height:28px;flex-shrink:0;border:1px solid #e3e7ed;border-radius:9px;overflow:hidden;background:#f1f3f7}
+.dashboard-body .v43-list-avatar img{display:block;width:100%;height:100%;object-fit:cover}

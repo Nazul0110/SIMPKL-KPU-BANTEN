@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Ikon pengguna">
+<rect width="80" height="80" rx="18" fill="#f2f4f7"/>
+<circle cx="40" cy="29" r="12" fill="none" stroke="#64748b" stroke-width="4"/>
+<path d="M19 63c2-12 10-19 21-19s19 7 21 19" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+</svg>

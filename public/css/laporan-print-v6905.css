@@ -1,0 +1,31 @@
+@page { size: A4 portrait; margin: 13mm 12mm 14mm; }
+@media print {
+  html:has(#simpkl31-laporan),body.dashboard-body:has(#simpkl31-laporan){margin:0!important;padding:0!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+  body.dashboard-body:has(#simpkl31-laporan) .app-shell,
+  body.dashboard-body:has(#simpkl31-laporan) .page-content,
+  body.dashboard-body:has(#simpkl31-laporan) .main-content{display:block!important;position:static!important;inset:auto!important;float:none!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;background:#fff!important;border:0!important;box-shadow:none!important}
+  body.dashboard-body:has(#simpkl31-laporan) .app-shell > :not(.page-content),
+  body.dashboard-body:has(#simpkl31-laporan) .page-content > :not(.main-content),
+  body.dashboard-body:has(#simpkl31-laporan) .main-content > :not(#simpkl31-laporan),
+  body.dashboard-body:has(#simpkl31-laporan) .sa661-header,
+  body.dashboard-body:has(#simpkl31-laporan) .sa661-nav,
+  body.dashboard-body:has(#simpkl31-laporan) .sp66-header,
+  body.dashboard-body:has(#simpkl31-laporan) .sp66-nav{display:none!important}
+  body.dashboard-body #simpkl31-laporan{display:block!important;position:static!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important;border:none!important;border-radius:0!important;font-family:Arial,sans-serif!important;color:#24364b!important}
+  #simpkl31-laporan .sr31-profile>div{overflow-wrap:anywhere}
+  #simpkl31-laporan .sr31-monthly-wrap,#simpkl31-laporan .sr-table-wrap{overflow:visible!important;max-height:none!important}
+  #simpkl31-laporan .sr31-monthly-table,#simpkl31-laporan .sr31-daily-table{min-width:0!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+  #simpkl31-laporan .sr-table th{position:static!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  #simpkl31-laporan .sr-table td{overflow-wrap:anywhere!important;white-space:normal!important}
+  #simpkl31-laporan .sr31-signature{break-inside:avoid!important}
+  #simpkl31-laporan .rp22-screen,#simpkl31-laporan .sim636-admin-reports{display:none!important}
+  html:not([data-simpkl-cetak="detail"]) #simpkl31-laporan .sr31-detail{display:none!important}
+  html[data-simpkl-cetak="detail"] #simpkl31-laporan .sr31-summary{display:none!important}
+  html[data-simpkl-cetak="detail"] #simpkl31-laporan .sr31-detail{display:block!important;overflow:visible!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(1){width:15%!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(2){width:11%!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(3),#simpkl31-laporan .sr31-daily-table th:nth-child(4){width:10%!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(5){width:12%!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(6){width:10%!important}
+  #simpkl31-laporan .sr31-daily-table th:nth-child(7){width:32%!important}
+}

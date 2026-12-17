@@ -1,0 +1,87 @@
+                                                                             
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 11px 3px 2px;
+}
+                                                                                            
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile > span:nth-of-type(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile > .avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-profile-logout {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0 auto;
+  padding: 0;
+  min-width: 34px;
+  width: 34px;
+  height: 36px;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: none;
+  color: #647188;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button:hover {
+  color: #92252a;
+  background: #f8eded;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button:focus-visible {
+  outline: 2px solid #a62b32;
+  outline-offset: 2px;
+}
+.dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button:active {
+  background: #f0dcdf;
+}
+@media (max-width: 720px) {
+  .dashboard-body .sidebar .sidebar-bottom .sidebar-profile {
+    padding-top: 9px;
+    gap: 8px;
+  }
+  .dashboard-body .sidebar .sidebar-bottom .sidebar-profile > .avatar {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+  .dashboard-body .sidebar .sidebar-bottom .sidebar-profile .sidebar-logout-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media print {
+  .dashboard-body .sidebar .sidebar-bottom .sidebar-profile-logout { display: none !important; }
+}

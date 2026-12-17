@@ -1,0 +1,80 @@
+                                                                                  
+.dashboard-body .hc-page { max-width: 1360px; }
+.dashboard-body .hc-stat-row { gap: 9px; margin-bottom: 11px; }
+.dashboard-body .hc-stat { padding: 11px 14px; border-radius: 11px; }
+.dashboard-body .hc-stat strong { font-size: 22px; }
+.dashboard-body .hc-stat:first-child { border-left: 3px solid #26825a; }
+.dashboard-body .hc-stat:first-child strong { color: #21774e; }
+.dashboard-body .hc-main-grid { grid-template-columns: minmax(0,1fr) 268px; gap: 11px; }
+.dashboard-body .hc-panel { padding: 14px; border-radius: 13px; }
+.dashboard-body .hc-calendar-top { margin-bottom: 9px; }
+.dashboard-body .hc-legend { gap: 11px; margin-bottom: 8px; }
+.dashboard-body .hc-dot-working { background: #328f64; }
+.dashboard-body table.hc-calendar { border-spacing: 3px; }
+.dashboard-body table.hc-calendar thead th { padding: 5px 0 7px; }
+.dashboard-body table.hc-calendar tbody td { height: 56px; border-radius: 8px; transition: background .15s, box-shadow .15s; }
+.dashboard-body table.hc-calendar tbody td.hc-working { background: #edf8f1; border-color: #cee8d7!important; }
+.dashboard-body .hc-working .hc-day-number { color: #247a52; }
+.dashboard-body table.hc-calendar tbody td.hc-weekend { background: #f2f4f8; border-color: #e8ecf2!important; }
+.dashboard-body table.hc-calendar tbody td.hc-holiday-nasional { background: #fff0f0; border-color: #f2d0d3!important; }
+.dashboard-body table.hc-calendar tbody td.hc-holiday-kantor { background: #fff6e5; border-color: #f1dbaf!important; }
+.dashboard-body table.hc-calendar tbody td.hc-other { background: #fafbfd; border-color: transparent!important; }
+.dashboard-body table.hc-calendar tbody td.hc-selected { outline: 2px solid #911d2c; outline-offset: -2px; box-shadow: 0 0 0 1px rgba(145,29,44,.12); }
+.dashboard-body table.hc-calendar tbody td:not(.hc-other):hover { filter: brightness(.97); }
+.dashboard-body .hc-day { min-height: 56px; padding: 7px 8px; gap: 2px; }
+.dashboard-body .hc-day-number { font-size: 12.5px; }
+.dashboard-body .hc-day-caption { font-size: 9px; -webkit-line-clamp: 1; }
+.dashboard-body .hc-day-dot { right: 6px; top: 7px; }
+.dashboard-body .hc-selection { margin-top: 8px; padding-top: 9px; }
+.dashboard-body .hc-selection strong { font-size: 12px; }
+.dashboard-body .hc-selection span { font-size: 11px; }
+.dashboard-body .hc-selection #hc-selected-description[data-hc-state="kerja"] { color: #20774e; font-weight: 750; }
+.dashboard-body .hc-selection #hc-selected-description[data-hc-state="weekend"] { color: #728096; }
+.dashboard-body .hc-selection #hc-selected-description[data-hc-state="nasional"] { color: #a71f2f; }
+.dashboard-body .hc-selection #hc-selected-description[data-hc-state="kantor"] { color: #a16921; }
+.dashboard-body .hc-selection .hc-source[hidden] { display: none!important; }
+.dashboard-body .hc-calendar-panel { scroll-margin-top: 12px; }
+.dashboard-body .hc-side-panel h2 { margin-bottom: 9px; }
+.dashboard-body .hc-form { gap: 6px; }
+.dashboard-body .hc-note { margin-top: 10px; }
+.dashboard-body .hc-event-panel { margin-top: 11px; }
+@media(max-width: 1100px) {
+  .dashboard-body .hc-main-grid { grid-template-columns: minmax(0,1fr) 245px; }
+  .dashboard-body table.hc-calendar tbody td { height: 56px; }
+  .dashboard-body .hc-day { min-height: 56px; }
+}
+@media(max-width: 900px) {
+  .dashboard-body .hc-main-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width: 600px) {
+  .dashboard-body .hc-stat { padding: 9px; }
+  .dashboard-body .hc-stat strong { font-size: 21px; }
+  .dashboard-body table.hc-calendar { border-spacing: 2px; }
+  .dashboard-body table.hc-calendar tbody td { height: 52px; border-radius: 6px; }
+  .dashboard-body .hc-day { min-height: 52px; padding: 6px; }
+  .dashboard-body .hc-day-number { font-size: 12px; }
+  .dashboard-body .hc-day-caption { display: none; }
+}
+@media print { .dashboard-body .hc-day-caption { display: -webkit-box; } }
+.dashboard-body .wc-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dashboard-body .wc-stats .hc-stat:last-child strong{color:#245d9a}
+.dashboard-body .wc-page .hc-main-grid:not(.hc-main-grid--single){grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:14px;align-items:start}
+.dashboard-body .wc-page .hc-main-grid--single{grid-template-columns:minmax(0,1fr)}
+.dashboard-body .wc-dot-special,.dashboard-body .wc-special .hc-day-dot{background:#2e69a7}
+.dashboard-body .wc-page table.hc-calendar tbody td.wc-special{background:#eaf2fc;border-color:#c9dcf3!important}
+.dashboard-body .wc-special .hc-day-number,.dashboard-body .wc-special .hc-day-caption,.dashboard-body .wc-special-text{color:#245d9a}
+.dashboard-body .wc-tag{background:#eaf2fc;color:#245d9a;font-size:11px;font-weight:700;padding:5px 9px;border-radius:5px;white-space:nowrap}
+.dashboard-body .wc-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e9ee;margin-bottom:16px;gap:4px}
+.dashboard-body .wc-tabs a{display:block;text-align:center;font-size:12px;font-weight:650;color:#64748b;padding:10px 4px;text-decoration:none;border-bottom:2px solid transparent}
+.dashboard-body .wc-tabs a.active{color:#821d29;border-color:#821d29}
+.dashboard-body .wc-page .hc-side-panel h2{font-size:14px;margin-bottom:12px}
+.dashboard-body .wc-page .hc-form{gap:8px}
+.dashboard-body .wc-page .hc-form label{font-size:12px;color:#334155;display:block;margin:3px 0 3px}
+.dashboard-body .wc-page .hc-form input{min-height:40px;font-size:13px;background:#fff}
+.dashboard-body .wc-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dashboard-body .wc-time-grid>div{min-width:0}
+.dashboard-body .wc-help{font-size:11px;color:#64748b;line-height:1.45}
+.dashboard-body .wc-page .hc-submit{background:#861f29;font-size:12px;border-radius:7px;margin-top:8px;min-height:38px}
+.dashboard-body .wc-page .hc-event-info strong{overflow-wrap:anywhere}
+@media(max-width:900px){.dashboard-body .wc-page .hc-main-grid:not(.hc-main-grid--single){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dashboard-body .wc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-body .wc-stats .hc-stat span{min-height:0}.dashboard-body .wc-page .hc-event{flex-wrap:wrap}.dashboard-body .wc-page .hc-event-actions{margin-left:53px}.dashboard-body .wc-page .hc-selection{align-items:flex-start}}

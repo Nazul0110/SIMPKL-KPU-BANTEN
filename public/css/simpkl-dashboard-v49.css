@@ -1,0 +1,37 @@
+                                                             
+.dashboard-body .simpkl-dashboard-v42 .v49-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid #e4eaf1;border-radius:12px;padding:14px 17px;min-height:79px;text-decoration:none;transition:border-color .15s,box-shadow .15s;color:#263952;box-shadow:0 3px 12px rgba(30,45,70,.025)}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card:hover{border-color:#cfb9c2;box-shadow:0 5px 14px rgba(30,45,70,.055)}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card:focus-visible{outline:3px solid #d8aeb6;outline-offset:2px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card.is-active{border-width:1.5px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card-magang.is-active{border-color:#ad5267;background:#fffbfc}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card-pkl.is-active{border-color:#5c83bb;background:#fafcff}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left{display:flex;align-items:center;gap:12px;min-width:0}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left strong{font-size:13px;font-weight:800;color:#263952}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left small{font-size:11px;color:#7b8ba1;font-weight:500}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-symbol{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-symbol svg{width:19px;height:19px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card-magang .v49-type-symbol{background:#f9e9ed;color:#9e2f46}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card-pkl .v49-type-symbol{background:#eaf1fc;color:#3d6da8}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-number{font-size:25px;line-height:1;font-weight:800;color:#223957;font-variant-numeric:tabular-nums}
+.dashboard-body .simpkl-dashboard-v42 .v49-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
+.dashboard-body .simpkl-dashboard-v42 .v49-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:6px 13px;border:1px solid #e3e9f1;background:#fff;border-radius:8px;color:#61758e;text-decoration:none;font-weight:700;font-size:11.5px;transition:background .15s,color .15s}
+.dashboard-body .simpkl-dashboard-v42 .v49-filter-btn:hover{background:#f8f3f5;color:#892238}
+.dashboard-body .simpkl-dashboard-v42 .v49-filter-btn.is-active{background:#942736;border-color:#942736;color:#fff}
+.dashboard-body .simpkl-dashboard-v42 .v49-filter-btn:focus-visible{outline:2px solid #b76070;outline-offset:2px}
+.dashboard-body .simpkl-dashboard-v42 .v42-type-tag.v49-badge{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;min-width:65px;font-size:11px;font-weight:800;border:1px solid transparent;border-radius:7px;line-height:1.25;white-space:nowrap}
+.dashboard-body .simpkl-dashboard-v42 .v49-badge-magang{background:#fbecef;color:#9c354a;border-color:#f4d9de}
+.dashboard-body .simpkl-dashboard-v42 .v49-badge-pkl{background:#eaf2ff;color:#3768a2;border-color:#d9e7fa}
+@media(max-width:650px){
+.dashboard-body .simpkl-dashboard-v42 .v49-type-grid{gap:9px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-card{padding:12px;gap:7px;min-height:75px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left{gap:8px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-symbol{width:30px;height:30px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-symbol svg{width:17px;height:17px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left strong{font-size:12px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-left small{font-size:10px}
+.dashboard-body .simpkl-dashboard-v42 .v49-type-number{font-size:22px}
+}
+@media(max-width:370px){.dashboard-body .simpkl-dashboard-v42 .v49-type-grid{grid-template-columns:1fr}}
+@media print{.dashboard-body .simpkl-dashboard-v42 .v49-filter{display:none}}

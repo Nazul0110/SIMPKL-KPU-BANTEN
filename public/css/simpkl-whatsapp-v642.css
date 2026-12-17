@@ -1,0 +1,20 @@
+@import url('/css/simpkl-whatsapp-v641.css');
+                                                    
+.wa42-count{background:#f1f4f8;border-radius:20px;color:#5b6d84;padding:6px 11px;font-size:11px;font-weight:700}
+.wa42-group{padding:12px 0 7px;border-bottom:1px solid #e9edf2}
+.wa42-group h3{font-size:12px;letter-spacing:.01em;color:#677990;font-weight:800;margin:5px 0 10px}
+.wa42-template{margin:7px 0;border-color:#e4e9f0}
+.wa42-template summary{padding:13px 14px}
+.wa42-template[open] summary{background:#f9fafc}
+.wa42-template .wa41-templatebody{gap:11px}
+.wa42-toggle{display:flex;align-items:center;gap:9px;color:#32475e!important;cursor:pointer;font-size:12px!important}
+.wa42-toggle input{width:16px;height:16px;accent-color:#a71931}
+.wa42-time{display:flex;flex-direction:column;align-items:start;gap:7px}
+.wa42-time input{font:inherit;border:1px solid #dce4ee;border-radius:9px;padding:9px 12px;background:#fff;color:#263e5c}
+.wa42-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wa42-tools span{font-size:11px;color:#798aa1;margin-right:4px}
+.wa42-token{border:1px solid #e1e7ee;border-radius:20px;background:#f9fafb;color:#5c6f86;font-size:11px;padding:6px 9px;cursor:pointer}
+.wa42-token:hover{background:#f0f3f7}
+.wa42-preview-label{font-size:11px;font-weight:700;color:#6f829c}
+.wa42-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;color:#364960;border:1px solid #ebeff4;border-radius:10px;padding:12px 13px;font-size:12px;line-height:1.6;max-height:230px;overflow:auto}
+@media(max-width:600px){.wa42-tools{gap:5px}}
