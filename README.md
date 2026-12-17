@@ -1,92 +1,64 @@
-# SIMPKL – KPU Provinsi Banten
+# SIMPKL
 
 **Sistem Informasi Magang dan Praktik Kerja Lapangan**  
 Komisi Pemilihan Umum Provinsi Banten
 
-SIMPKL adalah aplikasi berbasis web untuk mengelola administrasi magang dan Praktik Kerja Lapangan (PKL) secara terpusat. Aplikasi mencakup proses pengajuan, pengelolaan peserta, pencatatan kehadiran, pelaporan kegiatan, hingga penerbitan sertifikat.
+---
 
-## Fungsionalitas
+## Tentang SIMPKL
 
-| Modul | Cakupan |
-| --- | --- |
-| Administrasi peserta | Pendaftaran, verifikasi pengajuan, registrasi peserta berjalan, dan pengelolaan periode magang. |
-| Kehadiran | Absensi masuk dan pulang, validasi lokasi, dokumentasi foto, monitoring kehadiran, serta pengajuan izin. |
-| Kalender kerja | Pengaturan jadwal absensi, hari kerja, dan hari libur. |
-| Pelaporan | Laporan kegiatan harian, rekap kehadiran, dan dokumen laporan. |
-| Sertifikat | Pengajuan, penerbitan, dan verifikasi sertifikat melalui QR Code. |
-| Komunikasi | Notifikasi WhatsApp, pesan manual, dan riwayat pengiriman. |
-| Administrasi sistem | Pengelolaan akun, konfigurasi aplikasi, dan pencatatan aktivitas sistem. |
+SIMPKL merupakan aplikasi berbasis web yang dikembangkan untuk mendukung pengelolaan administrasi, kehadiran, dan pelaporan kegiatan peserta Magang dan Praktik Kerja Lapangan (PKL) di lingkungan KPU Provinsi Banten.
 
-## Teknologi dan dependensi
+Sistem ini mengintegrasikan proses pendaftaran, verifikasi pengajuan, pengelolaan peserta, absensi, hingga penerbitan sertifikat dalam satu platform terpusat guna mendukung tertib administrasi dan efektivitas pemantauan kegiatan.
 
-| Komponen | Spesifikasi |
-| --- | --- |
-| Bahasa pemrograman | PHP 8.2 atau lebih baru |
+## Ruang Lingkup
+
+| Modul | Fungsi |
+|---|---|
+| Administrasi Peserta | Pendaftaran, verifikasi pengajuan, dan pengelolaan data peserta. |
+| Kehadiran | Absensi masuk dan pulang berbasis foto serta geolokasi. |
+| Monitoring Absensi | Pemantauan status kehadiran dan bukti foto peserta. |
+| Pengajuan Izin | Pengelolaan dan verifikasi permohonan izin peserta. |
+| Kalender Kerja | Pengaturan jadwal kegiatan, hari kerja, dan hari libur. |
+| Pelaporan | Pengelolaan laporan kegiatan dan rekapitulasi kehadiran. |
+| Sertifikat | Penerbitan sertifikat dengan kode QR verifikasi. |
+| Notifikasi | Penyampaian informasi dan aktivasi akun melalui WhatsApp. |
+| Aktivitas Sistem | Pencatatan aktivitas operasional aplikasi. |
+
+## Hak Akses
+
+Sistem menyediakan akses bagi administrator dan peserta sesuai dengan fungsi serta kewenangan masing-masing.
+
+Administrator bertanggung jawab atas pengelolaan administrasi dan pemantauan kegiatan. Peserta menggunakan sistem untuk melakukan absensi, menyampaikan laporan kegiatan, mengajukan izin, dan mengakses layanan terkait pelaksanaan Magang maupun PKL.
+
+## Teknologi
+
+| Komponen | Teknologi |
+|---|---|
 | Framework | Laravel 12 |
+| Bahasa Pemrograman | PHP |
+| Basis Data | MySQL / MariaDB |
 | Antarmuka | Blade, CSS, JavaScript |
-| Basis data | MySQL / MariaDB |
-| Manajemen dependensi | Composer 2 |
-| Integrasi WhatsApp | WAHA (WhatsApp HTTP API) |
+| Integrasi Notifikasi | WhatsApp |
+| Arsitektur | Web Application — MVC |
 
-PHP 8.4 digunakan pada pengujian lokal. Versi dependensi PHP mengacu pada `composer.lock`.
+## Pengelolaan dan Keamanan
 
-## Instalasi
+Konfigurasi lingkungan, basis data, kredensial akses, serta dokumen peserta dikelola secara terpisah dari repositori source code untuk menjaga keamanan dan kerahasiaan informasi.
 
-Petunjuk berikut ditujukan untuk administrator server. Pastikan PHP, Composer, ekstensi PHP yang diperlukan, dan layanan basis data telah tersedia.
+Pengelolaan konfigurasi server dan operasional aplikasi dilakukan oleh pihak yang berwenang.
 
-**1. Siapkan source code**
+## Informasi Versi
 
-```bash
-git clone https://github.com/Nazul0110/SIMPKL-KPU-BANTEN.git
-cd SIMPKL-KPU-BANTEN
-```
-
-**2. Siapkan direktori aplikasi**
-
-Pada server Linux, buat direktori runtime apabila belum tersedia.
-
-```bash
-mkdir -p bootstrap/cache storage/app/private storage/app/public
-mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs
-```
-
-Pastikan proses web server memiliki izin tulis pada `storage/` dan `bootstrap/cache/`.
-
-**3. Konfigurasi environment**
-
-Siapkan file `.env` pada direktori utama aplikasi berdasarkan konfigurasi server, termasuk URL aplikasi, basis data, kunci aplikasi, layanan email, dan integrasi WhatsApp.
-
-Gunakan `APP_ENV=production` dan `APP_DEBUG=false` pada lingkungan produksi. Untuk instalasi dengan data terenkripsi yang sudah ada, pertahankan `APP_KEY` yang sesuai; jangan membuat ulang kunci tanpa memeriksa dampaknya.
-
-**4. Pasang dependensi**
-
-```bash
-composer install --no-dev --optimize-autoloader
-composer check-platform-reqs --no-dev
-```
-
-**5. Siapkan basis data**
-
-Impor file `simpkl_kpu_banten.sql` yang diserahkan secara terpisah ke basis data tujuan. Pastikan konfigurasi koneksi telah sesuai, kemudian periksa status migrasi.
-
-```bash
-php artisan migrate:status
-```
-
-Terapkan migrasi yang masih diperlukan setelah pencadangan dan pemeriksaan skema basis data. Jangan mengimpor ulang SQL awal ke basis data yang sudah digunakan untuk operasional.
-
-## Konfigurasi produksi
-
-- Arahkan document root web server ke direktori `public/` dan aktifkan HTTPS.
-- Jalankan scheduler Laravel setiap menit menggunakan `php artisan schedule:run` melalui penjadwal server.
-- Siapkan layanan email untuk pemulihan akun administrator serta layanan WAHA apabila notifikasi WhatsApp digunakan.
-- Lakukan pencadangan basis data dan penyimpanan dokumen secara berkala.
-- Verifikasi autentikasi, pendaftaran, absensi, pelaporan, dan penerbitan sertifikat sebelum penggunaan operasional.
-
-## Pengelolaan repository
-
-Repository ini memuat source code aplikasi. File `.env`, direktori `vendor/`, basis data SQL, serta data operasional tidak disertakan. Konfigurasi dan kredensial produksi dikelola oleh administrator server melalui jalur terpisah.
+| Informasi | Keterangan |
+|---|---|
+| Nama Aplikasi | SIMPKL |
+| Versi | 8.5.2 |
+| Jenis Aplikasi | Sistem Informasi Berbasis Web |
+| Lingkungan Penggunaan | KPU Provinsi Banten |
+| Pembaruan | 17 Desember 2026 |
 
 ---
 
-**Versi aplikasi: 8.4.2**
+**SIMPKL — KPU Provinsi Banten**  
+Sistem Informasi Magang dan Praktik Kerja Lapangan
