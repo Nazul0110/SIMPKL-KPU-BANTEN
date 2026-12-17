@@ -1,49 +1,92 @@
-# SIMPKL — KPU Provinsi Banten
+# SIMPKL – KPU Provinsi Banten
 
-Sistem Informasi Magang dan Praktik Kerja Lapangan (SIMPKL) mengelola pengajuan, pemeriksaan, akun peserta, absensi, izin, laporan kegiatan, sertifikat, dan notifikasi WhatsApp. Aplikasi menggunakan Laravel 12, Blade, CSS, JavaScript, dan MySQL/MariaDB.
+**Sistem Informasi Magang dan Praktik Kerja Lapangan**  
+Komisi Pemilihan Umum Provinsi Banten
 
-Status: pengembangan dan pengujian internal. Penggunaan resmi, kebijakan pengelolaan data, serta template sertifikat memerlukan persetujuan KPU Provinsi Banten. Template sertifikat saat ini belum merupakan format resmi yang disetujui SDM.
+SIMPKL adalah aplikasi berbasis web untuk mengelola administrasi magang dan Praktik Kerja Lapangan (PKL) secara terpusat. Aplikasi mencakup proses pengajuan, pengelolaan peserta, pencatatan kehadiran, pelaporan kegiatan, hingga penerbitan sertifikat.
 
-## Struktur
+## Fungsionalitas
 
-| Direktori | Tanggung jawab |
-|---|---|
-| `app/` | Controller, middleware, model, layanan dan perintah aplikasi |
-| `bootstrap/`, `config/` | Inisialisasi dan konfigurasi Laravel |
-| `database/` | Migrasi dan seeder |
-| `resources/views/` | Tampilan Blade |
-| `public/` | Document root dan aset publik |
-| `routes/` | Route web dan jadwal tugas |
-| `storage/` | Dokumen privat, cache, sesi dan log |
-| `scripts/` | Utilitas pemeliharaan |
+| Modul | Cakupan |
+| --- | --- |
+| Administrasi peserta | Pendaftaran, verifikasi pengajuan, registrasi peserta berjalan, dan pengelolaan periode magang. |
+| Kehadiran | Absensi masuk dan pulang, validasi lokasi, dokumentasi foto, monitoring kehadiran, serta pengajuan izin. |
+| Kalender kerja | Pengaturan jadwal absensi, hari kerja, dan hari libur. |
+| Pelaporan | Laporan kegiatan harian, rekap kehadiran, dan dokumen laporan. |
+| Sertifikat | Pengajuan, penerbitan, dan verifikasi sertifikat melalui QR Code. |
+| Komunikasi | Notifikasi WhatsApp, pesan manual, dan riwayat pengiriman. |
+| Administrasi sistem | Pengelolaan akun, konfigurasi aplikasi, dan pencatatan aktivitas sistem. |
 
-## Lingkungan pengembangan Windows
+## Teknologi dan dependensi
 
-Kebutuhan: PHP 8.2 atau lebih baru yang kompatibel dengan dependensi Composer (lingkungan saat ini menggunakan PHP 8.4), Composer, MySQL/MariaDB, dan Docker/WAHA apabila notifikasi otomatis digunakan. Jalankan MySQL terlebih dahulu. Pada instalasi yang sudah berjalan, jangan membuat ulang APP_KEY, akun, atau database.
+| Komponen | Spesifikasi |
+| --- | --- |
+| Bahasa pemrograman | PHP 8.2 atau lebih baru |
+| Framework | Laravel 12 |
+| Antarmuka | Blade, CSS, JavaScript |
+| Basis data | MySQL / MariaDB |
+| Manajemen dependensi | Composer 2 |
+| Integrasi WhatsApp | WAHA (WhatsApp HTTP API) |
 
-Dari root project melalui Command Prompt:
+PHP 8.4 digunakan pada pengujian lokal. Versi dependensi PHP mengacu pada `composer.lock`.
 
-```bat
-C:\php84\php.exe artisan serve --host=127.0.0.1 --port=8000
+## Instalasi
+
+Petunjuk berikut ditujukan untuk administrator server. Pastikan PHP, Composer, ekstensi PHP yang diperlukan, dan layanan basis data telah tersedia.
+
+**1. Siapkan source code**
+
+```bash
+git clone https://github.com/Nazul0110/SIMPKL-KPU-BANTEN.git
+cd SIMPKL-KPU-BANTEN
 ```
 
-Buka `http://127.0.0.1:8000`. Perintah ini khusus pengembangan lokal. Script peluncur eksternal juga tersedia pada paket cleanup v6.8.2.
+**2. Siapkan direktori aplikasi**
 
-## Alur penggunaan
+Pada server Linux, buat direktori runtime apabila belum tersedia.
 
-- Calon peserta mengajukan Magang/PKL melalui formulir publik. Admin memeriksa pengajuan dan menetapkan keputusan.
-- Revisi pengajuan menggunakan tautan privat dengan verifikasi identitas. Halaman cek status publik lama tidak digunakan.
-- Peserta yang berhak dapat login, melakukan absensi sesuai jadwal dengan validasi lokasi, mengajukan izin, melihat riwayat, mencatat kegiatan, dan mengajukan sertifikat sesuai ketentuan sistem.
-- Admin mengelola peserta, jadwal, lokasi, izin, laporan, sertifikat dan notifikasi WhatsApp.
+```bash
+mkdir -p bootstrap/cache storage/app/private storage/app/public
+mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs
+```
 
-## Pemeliharaan dan pembaruan
+Pastikan proses web server memiliki izin tulis pada `storage/` dan `bootstrap/cache/`.
 
-Gunakan paket pembaruan yang sesuai dengan baseline source terbaru. Simpan paket, installer dan arsip backup di luar root aplikasi. Periksa kompatibilitas terlebih dahulu, cadangkan data, kemudian pasang dan uji pembaruan. Jangan menimpa database operasional dengan database pengujian. Migrasi historis dipertahankan.
+**3. Konfigurasi environment**
 
-Konfigurasi WhatsApp menggunakan WAHA pada instalasi saat ini. Scheduler dan listener ACK dijalankan secara terpisah. Jangan mengaktifkan dua scheduler atau dua pengirim pada saat cutover. Jangan menyimpan API key, sesi WhatsApp, data peserta atau `.env` aktif pada repository publik.
+Siapkan file `.env` pada direktori utama aplikasi berdasarkan konfigurasi server, termasuk URL aplikasi, basis data, kunci aplikasi, layanan email, dan integrasi WhatsApp.
 
-## Persiapan deployment
+Gunakan `APP_ENV=production` dan `APP_DEBUG=false` pada lingkungan produksi. Untuk instalasi dengan data terenkripsi yang sudah ada, pertahankan `APP_KEY` yang sesuai; jangan membuat ulang kunci tanpa memeriksa dampaknya.
 
-Koordinasikan lingkungan hosting, versi PHP, database, izin Docker, domain HTTPS, firewall, backup, akses operator dan kebijakan data dengan IT KPU. Arahkan web server hanya ke direktori `public/`. Gunakan `APP_ENV=production`, `APP_DEBUG=false`, dan cookie aman melalui HTTPS. Fitur reset data pengujian lokal harus tetap tidak tersedia di production; uji sebelum rilis. Jalankan scheduler tiap menit dan gunakan worker ACK yang sesuai sistem operasi. Migrasi database, dokumen privat, APP_KEY dan konfigurasi rahasia memerlukan prosedur transfer aman serta uji restore. Jangan menjalankan migrasi atau mengganti APP_KEY pada database yang sudah berisi data tanpa rencana yang disetujui.
+**4. Pasang dependensi**
 
-Template sertifikat resmi dan pengujian operasional akhir masih menunggu finalisasi. Dokumen ini bukan pernyataan bahwa deployment atau persetujuan instansi telah selesai.
+```bash
+composer install --no-dev --optimize-autoloader
+composer check-platform-reqs --no-dev
+```
+
+**5. Siapkan basis data**
+
+Impor file `simpkl_kpu_banten.sql` yang diserahkan secara terpisah ke basis data tujuan. Pastikan konfigurasi koneksi telah sesuai, kemudian periksa status migrasi.
+
+```bash
+php artisan migrate:status
+```
+
+Terapkan migrasi yang masih diperlukan setelah pencadangan dan pemeriksaan skema basis data. Jangan mengimpor ulang SQL awal ke basis data yang sudah digunakan untuk operasional.
+
+## Konfigurasi produksi
+
+- Arahkan document root web server ke direktori `public/` dan aktifkan HTTPS.
+- Jalankan scheduler Laravel setiap menit menggunakan `php artisan schedule:run` melalui penjadwal server.
+- Siapkan layanan email untuk pemulihan akun administrator serta layanan WAHA apabila notifikasi WhatsApp digunakan.
+- Lakukan pencadangan basis data dan penyimpanan dokumen secara berkala.
+- Verifikasi autentikasi, pendaftaran, absensi, pelaporan, dan penerbitan sertifikat sebelum penggunaan operasional.
+
+## Pengelolaan repository
+
+Repository ini memuat source code aplikasi. File `.env`, direktori `vendor/`, basis data SQL, serta data operasional tidak disertakan. Konfigurasi dan kredensial produksi dikelola oleh administrator server melalui jalur terpisah.
+
+---
+
+**Versi aplikasi: 8.4.2**
