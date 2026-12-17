@@ -6,7 +6,7 @@
 </style>
 <div class="pt842">
 <a class="p20-back" href="{{ route('admin.peserta') }}">&larr; Data Peserta</a>
-<div class="page-heading"><div><h1>Tambah Peserta</h1><p>Registrasi peserta Magang/PKL yang sudah diterima dan sedang menjalani kegiatan.</p></div></div>
+<div class="page-heading"><div><h1>Tambah Peserta</h1><p>Registrasi peserta Magang/PKL yang sudah diterima dan sedang menjalani kegiatan. Peserta membuat kata sandi sendiri melalui tautan aktivasi WhatsApp.</p></div></div>
 <form class="panel" method="post" action="{{ route('admin.peserta.simpan') }}" enctype="multipart/form-data">
 @csrf
 @if($errors->any())<div class="notice notice-error" role="alert">Periksa kembali data yang belum sesuai.</div>@endif

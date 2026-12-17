@@ -94,6 +94,8 @@ class RekapKehadiranService
             $key = 'belum';
             $telat = 0;
             $keterangan = '';
+            $statusExtra = null;
+            $notActivated = $p->mulai_digital && (($user->activated_at && $tgl < $user->activated_at->toDateString()) || (!$user->activated_at && !$user->is_active));
             $dinilai = false;
 
             if (!$hariKerja) {
@@ -111,16 +113,25 @@ class RekapKehadiranService
                 } elseif ($a && ($a->jam_masuk || $a->jam_pulang)) {
                     $key = 'hadir'; $status = 'Hadir';
                     $jumlah['hadir']++;
-                    if (!$a->jam_masuk && $a->jam_pulang) { $jumlah['lupa_absen_masuk']++; $keterangan = 'Lupa Absen Masuk'; }
+                    if (!$a->jam_masuk && $a->jam_pulang) { $jumlah['lupa_absen_masuk']++; }
                     if ($a->jam_pulang && $a->menit_kurang > 0) $jumlah['pulang_awal']++;
                     $telat = max(0, (int) ($a->menit_terlambat ?? 0));
                     if ($telat > 0 || ($a->status === 'terlambat' && $a->menit_terlambat === null)) {
                         $jumlah['terlambat']++;
                     }
-                    if (!$a->jam_pulang) $jumlah['belum_lengkap']++;
+                    if (!$a->jam_pulang && $tgl < $hariIni) $jumlah['belum_lengkap']++;
+                    $projection = AdminDailyAttendanceService::row($user, $a, true, false, $tgl, $hariIni);
+                    $status = $projection['status'];
+                    $statusExtra = $projection['extra'];
+                    $keterangan = $statusExtra ?? '';
+                    $note = trim((string) ($a->keterangan ?? ''));
+                    if ($note !== '' && $note !== $status && $note !== $keterangan) $keterangan = $keterangan === '' ? $note : $keterangan.' · '.$note;
                 } elseif ($izin->has($tgl)) {
                     $key = 'menunggu'; $status = 'Menunggu Izin';
                     $jumlah['menunggu']++;
+                } elseif ($notActivated) {
+                    $jumlah['belum']++;
+                    $status = $tgl > $hariIni ? 'Belum Dijalani' : 'Belum Aktivasi';
                 } elseif ($tgl < $hariIni) {
                     $key = 'alpa'; $status = 'Alpa';
                     $jumlah['alpa']++;
@@ -130,8 +141,10 @@ class RekapKehadiranService
                     if ($tgl === $hariIni && $user->is_active && $p->status === 'diterima') {
                         $schedule = app(JadwalAbsensiService::class);
                         if ($sekarang->greaterThan($schedule->batasMasuk($schedule->aturan($user, $sekarang), $sekarang))) {
-                            $status = 'Lupa Absen Masuk';
-                            $jumlah['lupa_absen_masuk']++;
+                            $status = 'Alpa';
+                            $key = 'alpa';
+                            $jumlah['belum']--;
+                            $jumlah['alpa']++;
                         }
                     }
                 }
@@ -153,10 +166,11 @@ class RekapKehadiranService
                 'sumber_jadwal' => $a ? AttendanceMonitoringProjection::label($a->sumber_jadwal) : null,
                 'terlambat' => $telat,
                 'keterangan' => $keterangan,
+                'status_extra' => $statusExtra,
                 'kurang_waktu' => (int) ($a?->menit_kurang ?? 0),
                 'laporan_kegiatan' => $report ? $report->laporan_kegiatan : $a?->laporan_kegiatan,
                 'foto_kegiatan' => $report ? $report->foto_kegiatan : $a?->foto_kegiatan,
-                'report_status' => DailyReportWorkflow::status($report,$a,!$hariKerja || in_array($a?->status,['izin','sakit'],true)),
+                'report_status' => DailyReportWorkflow::status($report,$a,!$hariKerja || $notActivated || in_array($a?->status,['izin','sakit'],true)),
                 'report_id' => $report?->id,
             ];
         }

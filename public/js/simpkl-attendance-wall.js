@@ -3,188 +3,84 @@
     const root = document.querySelector('[data-aw81]');
     if (!root) return;
     const find = name => root.querySelector(`[data-aw-${name}]`);
-    const status = find('status'), dialog = find('dialog');
-    const kinds = ['masuk', 'pulang'];
-    const group = (name, kind) => root.querySelector(`[data-aw-${name}="${kind}"]`);
-    const refresh = find('refresh'), full = find('full'), large = find('large');
+    const list = find('list'), dialog = find('dialog'), large = find('large');
+    const dateInput = find('date-input'), search = find('search'), filter = find('filter');
     const interval = 180000, pageSize = 12;
-    let events = [], page = 1, filter = 'semua', day = '', expiry = 0, lastAttempt = -Infinity;
-    let timer = null, pending = false, stopped = false, ready = false, openId = null, openSource = null;
-    const cards = new Map();
-    let newIds = new Set(), retrySoon = false;
-    const make = (tag, css, text) => {
-        const el = document.createElement(tag);
-        if (css) el.className = css;
-        if (text !== undefined) el.textContent = text;
-        return el;
-    };
-    const label = type => type === 'masuk' ? 'Masuk' : 'Pulang';
-    function note(text, error = false) {
-        status.textContent = text;
-        status.toggleAttribute('data-error', error);
-    }
-    function safeUrl(value) {
-        const url = new URL(value, location.href);
-        if (url.origin !== location.origin) throw new Error('Invalid photo URL');
-        return url.href;
-    }
-    function photoUrl(item) {
-        const url = new URL(safeUrl(item.photo));
-        url.searchParams.set('rev', item.revision);
-        return url.href;
-    }
-    function closePhoto() {
-        if (dialog.open) dialog.close();
-        large.removeAttribute('src');
-        openId = null;
-        openSource = null;
-    }
+    let rows = [], page = 1, selected = '', shownDate = '', today = '', holiday = false, ready = false;
+    let timer, controller, sequence = 0, expiry = 0, lastAttempt = 0, stopped = false, opened = null;
+    const make = (tag, css, text) => { const el = document.createElement(tag); if (css) el.className = css; if (text !== undefined) el.textContent = text; return el; };
+    const note = (message, error = false) => { find('status').textContent = message; find('status').toggleAttribute('data-error', error); };
+    function safeUrl(value) { const u = new URL(value, location.href); if (u.origin !== location.origin) throw Error('Invalid URL'); return u; }
+    function photoUrl(item) { const u = safeUrl(item.photo); u.searchParams.set('rev', item.revision); return u.href; }
+    function closePhoto() { if (dialog.open) dialog.close(); large.removeAttribute('src'); opened = null; }
     function showPhoto(item) {
         if (!dialog.showModal) return;
-        openId = item.id;
-        openSource = photoUrl(item);
-        find('photo-title').textContent = item.name;
-        find('photo-info').textContent = `${label(item.type)} · ${item.time} WIB`;
-        large.alt = `Foto ${label(item.type).toLowerCase()} ${item.name}`;
-        large.src = openSource;
-        if (!dialog.open) dialog.showModal();
+        opened = item; find('photo-title').textContent = item.name;
+        find('photo-info').textContent = `${item.type === 'masuk' ? 'Absen Masuk' : 'Absen Pulang'} · ${item.time} WIB · ${shownDate}`;
+        find('photo-error').hidden = true; large.hidden = false; large.alt = `Foto ${item.type} ${item.name}`; large.src = photoUrl(item); if (!dialog.open) dialog.showModal();
     }
-    function createCard(item) {
-        const article = make('article', 'aw81-card');
-        const button = make('button', 'aw81-image');
-        button.type = 'button';
-        button.setAttribute('aria-label', `Lihat foto ${label(item.type).toLowerCase()} ${item.name}`);
-        const image = make('img');
-        image.alt = `Foto ${label(item.type).toLowerCase()} ${item.name}`;
-        image.loading = 'lazy'; image.decoding = 'async';
-        const fallback = make('span', '', 'Foto tidak tersedia');
-        fallback.hidden = true;
-        image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; button.disabled = true; });
-        image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; button.disabled = false; });
-        button.addEventListener('click', () => showPhoto(item));
-        image.src = photoUrl(item);
-        button.append(image, fallback);
-        const body = make('div', 'aw81-card-body');
-        const name = make('div', 'aw81-name', item.name);
-        const info = make('div', 'aw81-institution', [item.program, item.institution].filter(Boolean).join(' · '));
-        const meta = make('div', 'aw81-card-meta');
-        meta.append(make('span', `aw81-kind ${item.type}`, label(item.type)), make('span', '', `${item.time} WIB`));
-        body.append(name, info, meta); article.append(button, body);
-        return { article, signature: JSON.stringify(item), failed: () => button.disabled };
+    function evidence(item, type) {
+        const node = make('div','aw81-evidence'), thumb = make('button','aw81-thumb'), meta = make('div');
+        thumb.type = 'button'; thumb.disabled = !item?.photo;
+        thumb.setAttribute('aria-label', item?.photo ? `Lihat foto ${type} ${item.name}` : `Foto ${type} tidak tersedia`);
+        const fallback = make('span','', '—'); thumb.append(fallback);
+        const hint = make('div','aw81-photo-hint', item ? (item.photo ? 'Lihat foto' : 'Foto tidak tersedia') : 'Tidak tercatat');
+        if (item?.photo) {
+            const img = make('img'); img.alt = `Foto ${type}`; img.loading = 'lazy'; img.decoding = 'async'; fallback.hidden = true;
+            img.addEventListener('error', () => { img.hidden = true; fallback.hidden = false; thumb.disabled = true; hint.textContent = 'Foto tidak tersedia'; });
+            img.src = photoUrl(item); thumb.append(img); thumb.addEventListener('click', () => showPhoto(item));
+        }
+        meta.append(make('div','aw81-evidence-label',type === 'masuk' ? 'Masuk' : 'Pulang'),make('div','aw81-time',item?.time || '—'),hint); node.append(thumb,meta); return node;
     }
     function render() {
-        const activeKinds = filter === 'semua' ? kinds : [filter];
-        const perGroup = filter === 'semua' ? pageSize / 2 : pageSize;
-        const sets = Object.fromEntries(kinds.map(kind => [kind, events.filter(item => item.type === kind)]));
-        const total = activeKinds.reduce((sum, kind) => sum + sets[kind].length, 0);
-        const totalPages = Math.max(1, ...activeKinds.map(kind => Math.ceil(sets[kind].length / perGroup)));
-        page = Math.min(Math.max(page, 1), totalPages);
-        const from = (page - 1) * perGroup;
-        const shown = Object.fromEntries(kinds.map(kind => [kind, activeKinds.includes(kind) ? sets[kind].slice(from, from + perGroup) : []]));
-        const wanted = new Set(kinds.flatMap(kind => shown[kind].map(item => item.id)));
-        for (const [id, card] of cards) {
-            if (!wanted.has(id)) { card.article.remove(); cards.delete(id); }
-        }
-        for (const kind of kinds) {
-            const grid = group('grid', kind), empty = group('empty', kind);
-            group('group', kind).hidden = !ready || !activeKinds.includes(kind);
-            group('count-group', kind).textContent = `${sets[kind].length} foto`;
-            shown[kind].forEach((item, index) => {
-                const previous = cards.get(item.id);
-                if (!previous || previous.signature !== JSON.stringify(item)) {
-                    const next = createCard(item);
-                    if (previous) previous.article.replaceWith(next.article);
-                    cards.set(item.id, next);
-                }
-                const node = cards.get(item.id).article;
-                node.toggleAttribute('data-aw-new', newIds.has(item.id));
-                if (grid.children[index] !== node) grid.insertBefore(node, grid.children[index] || null);
-            });
-            grid.hidden = !shown[kind].length;
-            empty.hidden = !ready || shown[kind].length > 0;
-            empty.textContent = sets[kind].length ? `Tidak ada foto absen ${kind} pada halaman ini.` : `Belum ada foto absen ${kind}.`;
-        }
-        const before = activeKinds.reduce((sum, kind) => sum + Math.min(from, sets[kind].length), 0);
-        find('footer').hidden = !total;
-        find('range').textContent = `${before + 1}–${before + wanted.size} dari ${total} foto`;
-        find('page').textContent = `${page} / ${totalPages}`;
-        find('prev').disabled = page <= 1;
-        find('next').disabled = page >= totalPages;
+        const term = search.value.trim().toLocaleLowerCase('id');
+        const found = rows.filter(r => (filter.value === 'semua' || r.status === filter.value || r.extra === filter.value) && [r.name,r.program,r.institution].join(' ').toLocaleLowerCase('id').includes(term));
+        const pages = Math.max(1,Math.ceil(found.length/pageSize)); page = Math.min(pages,Math.max(1,page));
+        const start = (page-1)*pageSize, visible = found.slice(start,start+pageSize);
+        list.replaceChildren(...visible.map(r => {
+            const node = make('article','aw81-row'), identity = make('div','aw81-identity'), status = make('div','aw81-status');
+            identity.append(make('div','aw81-name',r.name),make('div','aw81-institution',[r.program,r.institution].filter(Boolean).join(' · ')));
+            status.dataset.tone = r.tone; status.append(make('span','',r.status)); if (r.extra) status.append(make('span','aw81-extra',r.extra));
+            node.append(identity,evidence(r.masuk,'masuk'),evidence(r.pulang,'pulang'),status); return node;
+        }));
+        find('empty').hidden = !ready || found.length > 0;
+        find('empty').textContent = holiday ? 'Hari libur. Tidak ada peserta terjadwal.' : rows.length ? 'Tidak ada peserta sesuai filter.' : 'Tidak ada peserta terjadwal pada tanggal ini.';
+        find('footer').hidden = !found.length; find('range').textContent = `${start+1}–${start+visible.length} dari ${found.length} peserta`;
+        find('page').textContent = `${page} / ${pages}`; find('prev').disabled = page <= 1; find('next').disabled = page >= pages;
     }
-    function clearData() {
-        closePhoto();
-        events = []; newIds.clear(); page = 1; day = ''; expiry = 0; ready = false;
-        root.querySelectorAll('[data-aw-count]').forEach(el => el.textContent = '—');
-        find('date').textContent = '—'; render();
-    }
-    function expireIfNeeded() {
-        if (expiry && performance.now() >= expiry) clearData();
-    }
-    function schedule() {
-        clearTimeout(timer);
+    function clearData() { closePhoto(); rows = []; ready = false; shownDate = ''; expiry = 0; root.querySelectorAll('[data-aw-count]').forEach(el => el.textContent = '—'); render(); }
+    function schedule(delay = interval) { clearTimeout(timer); if (stopped || document.hidden) return; timer = setTimeout(load, Math.max(0,Math.min(delay, expiry ? expiry-performance.now() : Infinity))); }
+    async function load() {
         if (stopped || document.hidden) return;
-        const now = performance.now();
-        const due = Math.min(lastAttempt + (retrySoon ? 30000 : interval), expiry || Infinity);
-        timer = setTimeout(() => { expireIfNeeded(); load(); }, Math.max(0, due - now));
-    }
-    async function load(manual = false) {
-        if (pending || stopped || document.hidden) return;
-        expireIfNeeded();
-        pending = true; retrySoon = false; refresh.disabled = true; lastAttempt = performance.now();
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 20000);
+        clearTimeout(timer); if (controller) controller.abort();
+        if (expiry && performance.now() >= expiry) clearData();
+        const run = ++sequence, request = new AbortController(); controller = request; lastAttempt = performance.now(); find('refresh').disabled = true;
+        const timeout = setTimeout(() => request.abort(),20000); let retry = interval;
         try {
-            const response = await fetch(safeUrl(root.dataset.endpoint), { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal });
-            if (response.redirected || [401, 403, 419].includes(response.status)) {
-                stopped = true; clearData(); note('Sesi berakhir. Muat ulang halaman.', true); return;
-            }
-            if (!response.ok) throw new Error('HTTP error');
-            const data = await response.json();
-            if (!Array.isArray(data.events) || !data.counts || typeof data.date !== 'string' || !Number.isFinite(data.expires_in) || !Array.isArray(data.entry_ids) || !data.entry_ids.every(id => typeof id === 'string' && /^\d+$/.test(id))) throw new Error('Invalid data');
-            data.events.forEach(item => photoUrl(item));
-            if (day !== data.date) { clearData(); page = 1; }
-            day = data.date;
-            expiry = lastAttempt + Math.max(0, data.expires_in * 1000);
-            if (performance.now() >= expiry) { clearData(); lastAttempt = performance.now() - interval + 1000; note('Memperbarui tanggal...'); return; }
-            const previousIds = new Set(events.map(item => item.id));
-            newIds = ready ? new Set(data.events.filter(item => !previousIds.has(item.id)).map(item => item.id)) : new Set();
-            events = data.events; ready = true;
-            if (openId && !events.some(item => item.id === openId && photoUrl(item) === openSource)) closePhoto();
-            for (const [id, card] of cards) { if (card.failed()) { card.article.remove(); cards.delete(id); } }
-            for (const key of ['active', 'masuk', 'pulang']) root.querySelector(`[data-aw-count="${key}"]`).textContent = String(data.counts[key]);
-            find('date').textContent = data.date_label;
+            const url = safeUrl(root.dataset.endpoint); if (selected) url.searchParams.set('tanggal',selected);
+            const response = await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:request.signal});
+            if (run !== sequence) return;
+            if (response.redirected || [401,403,419].includes(response.status)) { stopped = true; clearData(); note('Sesi berakhir. Muat ulang halaman.',true); return; }
+            if (!response.ok) throw Error('HTTP error');
+            const data = await response.json(); if (run !== sequence) return;
+            if (!Array.isArray(data.participants) || !data.counts || !Number.isFinite(data.expires_in) || !Array.isArray(data.entry_ids)) throw Error('Invalid data');
+            data.participants.forEach(r => [r.masuk,r.pulang].forEach(a => { if (a?.photo) photoUrl(a); }));
+            if (opened && (shownDate !== data.date || !data.participants.some(r => [r.masuk,r.pulang].some(a => a?.id === opened.id && a.photo && photoUrl(a) === photoUrl(opened))))) closePhoto();
+            today = data.today; dateInput.max = today; dateInput.value = data.date; shownDate = data.date; holiday = data.holiday;
+            expiry = lastAttempt + data.expires_in*1000; if (expiry <= performance.now()) { clearData(); retry = 1000; return; }
+            rows = data.participants; ready = true; find('date').textContent = data.date_label;
+            Object.keys(data.counts).forEach(k => { const el = root.querySelector(`[data-aw-count="${k}"]`); if(el) el.textContent = data.counts[k]; });
             render(); note(`Terakhir: ${data.updated} WIB`);
-            if (!document.hidden) document.dispatchEvent(new CustomEvent('simpkl:attendance-reviewed', {detail:{date:day, entry_ids:data.entry_ids}}));
-        } catch (error) {
-            retrySoon = true;
-            expireIfNeeded();
-            note(ready ? 'Pembaruan gagal. Data terakhir ditampilkan.' : 'Data belum dapat dimuat. Coba perbarui.', true);
-        } finally {
-            clearTimeout(timeout); pending = false; refresh.disabled = stopped; schedule();
-        }
+            if (data.date === data.today) document.dispatchEvent(new CustomEvent('simpkl:attendance-reviewed',{detail:{date:data.date,entry_ids:data.entry_ids}}));
+        } catch (error) { if (run === sequence) { retry = 30000; note(ready?'Pembaruan gagal. Data terakhir ditampilkan.':'Data belum dapat dimuat. Coba perbarui.',true); } }
+        finally { clearTimeout(timeout); if (run === sequence) { controller = null; find('refresh').disabled = stopped; schedule(retry); } }
     }
-    refresh.addEventListener('click', () => load(true));
-    root.querySelectorAll('[data-aw-filter]').forEach(button => button.addEventListener('click', () => {
-        filter = button.dataset.awFilter; page = 1;
-        root.querySelectorAll('[data-aw-filter]').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-        render();
-    }));
-    find('prev').addEventListener('click', () => { page--; render(); });
-    find('next').addEventListener('click', () => { page++; render(); });
-    find('close').addEventListener('click', closePhoto);
-    dialog.addEventListener('close', () => { large.removeAttribute('src'); openId = null; openSource = null; });
-    if (document.fullscreenEnabled && root.requestFullscreen) {
-        full.hidden = false;
-        full.addEventListener('click', async () => {
-            try { if (document.fullscreenElement === root) await document.exitFullscreen(); else await root.requestFullscreen(); }
-            catch (_) { note('Layar penuh tidak tersedia.', true); }
-        });
-        document.addEventListener('fullscreenchange', () => { find('full-label').textContent = document.fullscreenElement === root ? 'Keluar layar penuh' : 'Layar penuh'; });
-    }
-    document.addEventListener('visibilitychange', () => {
-        clearTimeout(timer);
-        if (!document.hidden) { expireIfNeeded(); if (!ready || performance.now() - lastAttempt >= interval) load(); else schedule(); }
-    });
-    window.addEventListener('pageshow', event => { if (event.persisted) { clearData(); load(); } });
-    load();
+    function selectDate(value) { selected = value; page = 1; clearData(); find('date').textContent = 'Memuat tanggal...'; load(); }
+    dateInput.addEventListener('change',()=>selectDate(dateInput.value)); find('today').addEventListener('click',()=>selectDate(''));
+    search.addEventListener('input',()=>{page=1;render();}); filter.addEventListener('change',()=>{page=1;render();});
+    find('prev').addEventListener('click',()=>{page--;render();}); find('next').addEventListener('click',()=>{page++;render();}); find('refresh').addEventListener('click',load);
+    find('close').addEventListener('click',closePhoto); dialog.addEventListener('close',()=>{large.removeAttribute('src');opened=null;}); large.addEventListener('error',()=>{large.hidden=true;find('photo-error').hidden=false;});
+    const full = find('full'); if(document.fullscreenEnabled && root.requestFullscreen){full.hidden=false;full.addEventListener('click',async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else await root.requestFullscreen();}catch{note('Layar penuh tidak tersedia.',true);}});document.addEventListener('fullscreenchange',()=>{find('full-label').textContent=document.fullscreenElement===root?'Keluar layar penuh':'Layar penuh';});}
+    document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden){if(!ready||performance.now()>=expiry||performance.now()-lastAttempt>=interval)load();else schedule(interval-(performance.now()-lastAttempt));}});
+    window.addEventListener('pageshow',e=>{if(e.persisted){clearData();load();}}); load();
 })();

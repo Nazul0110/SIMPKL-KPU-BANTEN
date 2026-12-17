@@ -144,7 +144,7 @@ class AuthController extends Controller
     private function getActivatingUser(string $token, bool $lock = false): User
     {
         abort_unless((bool) preg_match('/^[A-Za-z0-9]{64}$/', $token), 404);
-        $query = User::where('activation_hash', hash('sha256', $token))->where('role', 'peserta')->where('is_active', false);
+        $query = User::where('activation_hash', hash('sha256', $token))->where('role', 'peserta')->where('is_active', false)->whereNull('activated_at')->whereNull('manual_deactivated_at');
         if ($lock) $query->lockForUpdate();
         $user = $query->firstOrFail();
         abort_if(!$user->activation_expires_at || $user->activation_expires_at->isPast(), 410, 'Tautan aktivasi kedaluwarsa. Hubungi admin KPU.');

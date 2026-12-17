@@ -9,7 +9,7 @@
 @if($rekap['mulai_digital']->gt($rekap['mulai']))<p style="font-size:12px;color:#526477">Rekap digital sejak {{ $rekap['mulai_digital']->format('d/m/Y') }}. Periode sebelumnya tidak dinilai.</p>@endif
 <div class="meta"><strong>Kehadiran: {{ \App\Services\AdminReportPresentation::percent($j['hadir'],$j['hari_dinilai']) }}</strong><span>Dicetak: {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d F Y') }}</span></div>
 <div class="metrics">@foreach([['Hari Kerja','hari_kerja'],['Hari Dinilai','hari_dinilai'],['Hadir','hadir'],['Izin','izin'],['Sakit','sakit'],['Alpa','alpa']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach</div>
-<div class="metrics discipline">@foreach([['Terlambat','terlambat'],['Lupa Absen Masuk','lupa_absen_masuk'],['Pulang Sebelum Target','pulang_awal'],['Belum Absen Pulang','belum_lengkap'],['Menunggu Izin','menunggu']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach</div>
+<div class="metrics discipline">@foreach([['Terlambat','terlambat'],['Lupa Absen Masuk','lupa_absen_masuk'],['Pulang Sebelum Target','pulang_awal'],['Lupa Absen Pulang','belum_lengkap'],['Menunggu Izin','menunggu']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach</div>
 @if($mode==='rekap')
 <h3 class="section-title">Rekap Bulanan</h3>
 <table class="monthly"><colgroup>@for($i=0;$i<8;$i++)<col>@endfor</colgroup><thead><tr><th>Bulan</th><th class="num">Hari Kerja</th><th class="num">Dinilai</th><th class="num">Hadir</th><th class="num">Izin</th><th class="num">Sakit</th><th class="num">Alpa</th><th class="num">Hadir (%)</th></tr></thead><tbody>

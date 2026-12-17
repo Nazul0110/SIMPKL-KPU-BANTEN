@@ -34,7 +34,7 @@
   <section class="da21-panel" aria-labelledby="da21-summary" data-attendance-live>
     <header class="da21-section-head"><h2 id="da21-summary">Ringkasan Kehadiran</h2><span class="da21-muted">{{ $monitor['libur'] ? 'Hari libur' : $monitor['jumlah'].' peserta terjadwal' }}</span></header>
     @php
-      $metrics = [['tepat_waktu','Tepat Waktu','success'],['terlambat','Terlambat','warning'],['izin_sakit','Izin / Sakit','info'],['tidak_hadir','Tidak Hadir','danger']];
+      $metrics = [['tepat_waktu','Hadir','success'],['terlambat','Terlambat','warning'],['izin_sakit','Izin / Sakit','info'],['tidak_hadir','Alpa','danger']];
       $counts = $monitor['counts'];
     @endphp
     <div class="da21-metrics">
@@ -45,7 +45,7 @@
       @endforeach
     </div>
     <div class="da21-secondary">
-      @foreach(['hadir'=>'Hadir','belum_masuk'=>($monitor['future'] ? 'Belum Dijalani' : 'Belum Absen Masuk'),'lupa'=>'Lupa Absen Masuk','belum_pulang'=>'Belum Absen Pulang / Lupa Pulang','pulang_awal'=>'Pulang Sebelum Target','menunggu'=>'Menunggu Izin'] as $key=>$label)
+      @foreach(['hadir'=>'Seluruh kehadiran','belum_masuk'=>($monitor['future'] ? 'Belum Dijalani' : 'Belum Absen Masuk'),'lupa'=>'Lupa Absen Masuk','belum_pulang'=>'Belum Absen Pulang','lupa_pulang'=>'Lupa Absen Pulang','pulang_awal'=>'Pulang Sebelum Target','menunggu'=>'Menunggu Izin'] as $key=>$label)
         <a class="{{ $kondisi === $key ? 'is-selected' : '' }}" href="{{ route('admin.absensi', array_merge($filters,['kondisi'=>$kondisi === $key ? 'semua' : $key])) }}">{{ $label }} <strong>{{ $counts[$key] }}</strong></a>
       @endforeach
     </div>
@@ -67,7 +67,7 @@
             </td>
             <td><strong>{{ $a?->jam_pulang?->format('H:i') ?? '—' }}</strong>@if($a?->jam_pulang && $a->menit_kurang > 0)<span class="da21-sub da21-warning">Sisa target {{ $a->menit_kurang }} menit</span>@endif</td>
             <td><span class="da21-status da21-status-{{ $r['tone'] }}">{{ $r['status'] }}</span>
-              @if(in_array('pulang_awal',$r['conditions'],true))<span class="da21-sub da21-warning">Pulang Sebelum Target</span>@elseif(in_array('lupa_pulang',$r['conditions'],true))<span class="da21-sub da21-warning">Lupa Absen Pulang</span>@elseif(in_array('belum_pulang',$r['conditions'],true))<span class="da21-sub">Belum Pulang</span>@endif
+              @if(in_array('pulang_awal',$r['conditions'],true))<span class="da21-sub da21-warning">Pulang Sebelum Target</span>@elseif($r['extra'])<span class="da21-sub da21-warning">{{ $r['extra'] }}</span>@elseif(in_array('belum_pulang',$r['conditions'],true) && !in_array('lupa_pulang',$r['conditions'],true))<span class="da21-sub">Belum Pulang</span>@endif
             </td>
             <td><span class="da811-report {{ $r['report_status']==='Final' ? 'da21-success' : '' }}">{{ $r['report_status']==='Final' ? 'Selesai' : ($r['report_status']==='Laporan lama' ? 'Arsip laporan' : $r['report_status']) }}</span></td>
             <td><div class="da811-photo-links">
@@ -100,7 +100,7 @@
                     <div><dt>Kompensasi</dt><dd>{{ $r['schedule']['compensation'] }} menit</dd></div>
                     @if($a?->jam_pulang && $a->menit_kurang > 0)<div><dt>Sisa waktu terhadap target</dt><dd>{{ $a->menit_kurang }} menit</dd></div>@endif
                   </dl>
-                  @if(in_array('pulang_awal',$r['conditions'],true))<p class="da21-detail-note">Pulang sebelum target.</p>@elseif(in_array('lupa_pulang',$r['conditions'],true))<p class="da21-detail-note">Lupa absen pulang.</p>@elseif(in_array('belum_pulang',$r['conditions'],true))<p class="da21-detail-note">Belum absen pulang.</p>@endif
+                  @if(in_array('pulang_awal',$r['conditions'],true))<p class="da21-detail-note">Pulang sebelum target.</p>@elseif($r['extra'])<p class="da21-detail-note">{{ $r['extra'] }}.</p>@elseif(in_array('belum_pulang',$r['conditions'],true))<p class="da21-detail-note">Belum absen pulang.</p>@endif
                 </section>
                 <section class="da21-detail-section da811-documentation" aria-label="Dokumentasi kehadiran">
                   <h4>Dokumentasi Kehadiran</h4>

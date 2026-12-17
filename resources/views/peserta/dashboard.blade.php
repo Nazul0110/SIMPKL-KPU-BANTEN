@@ -75,16 +75,16 @@
   <div class="sim638-state" role="status">
     <span class="sim638-state-dot {{ $today?->jam_pulang ? 'is-done' : '' }}" aria-hidden="true"></span>
     @if($today?->jam_pulang)
-      Absensi selesai @if($today->lupa_absen_masuk)<span class="sim638-state-sep">·</span> Lupa absen masuk @elseif($today->menit_terlambat > 0)<span class="sim638-state-sep">·</span> Terlambat {{ $today->menit_terlambat }} menit @endif
+      @if(!$today->jam_masuk) Lupa Absen Masuk @elseif($today->menit_terlambat > 0) Terlambat {{ $today->menit_terlambat }} menit @else Hadir @endif <span class="sim638-state-sep">·</span> Absensi selesai
       @if($today->menit_kurang > 0)<span class="sim638-state-sep">·</span> Sisa target {{ $today->menit_kurang }} menit @endif
     @elseif(in_array($today?->status, ['izin','sakit'], true))
       {{ ucfirst($today->status) }}
     @elseif($izinMenunggu)
       Menunggu Izin
     @elseif($lupaSebelumPulang || $today?->lupa_absen_masuk)
-      Masuk ditutup <span class="sim638-state-sep">·</span> Laporan wajib
+      Alpa <span class="sim638-state-sep">·</span> Absen masuk ditutup
     @elseif($today?->jam_masuk)
-      @if(($today->menit_terlambat ?? 0) > 0) Terlambat {{ $today->menit_terlambat }} menit @else Sudah absen masuk @endif
+      @if(($today->menit_terlambat ?? 0) > 0) Terlambat {{ $today->menit_terlambat }} menit @else Hadir @endif
     @elseif($belumBukaMasuk)
       Absen masuk dibuka {{ $aturan['buka'] }} WIB
     @else

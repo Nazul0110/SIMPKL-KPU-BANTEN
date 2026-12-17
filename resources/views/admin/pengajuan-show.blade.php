@@ -21,6 +21,8 @@
     $canDecide = in_array($pengajuan->status, ['menunggu','revisi'], true);
     $canResend = in_array($pengajuan->status, ['diterima','ditolak','revisi'], true);
     $participant = $pengajuan->user;
+    $pendingActivation = $participant && !$participant->is_active && !$participant->activated_at && !$participant->manual_deactivated_at;
+    if ($pengajuan->status === 'diterima') $canResend = $pendingActivation;
     $today = now('Asia/Jakarta')->toDateString();
     $start = $pengajuan->tanggal_mulai->toDateString();
     $end = $pengajuan->tanggal_selesai->toDateString();
@@ -89,10 +91,10 @@
       <section class="panel pd193-panel">
         <div class="panel-head"><h2>Akun Peserta</h2><a class="btn btn-outline btn-small" href="{{ route('admin.peserta', ['status'=>$today > $end ? 'selesai' : 'aktif']) }}">Kelola Akun →</a></div>
         <div class="pd193-fields"><div><small>NIM / NISN (Login)</small><strong>{{ $pengajuan->nis_nim }}</strong></div><div><small>Status Akun</small><strong class="{{ $participant->is_active ? 'pd193-positive' : '' }}">{{ $account }}</strong></div></div>
-        @if(!$participant->is_active && !$participant->activated_at && $participant->activation_token)
+        @if($pendingActivation && $participant->activation_token)
           <div class="pd193-group"><h3>Tautan Aktivasi</h3>
-            <div class="copy-row"><input type="text" readonly id="activation-url" aria-label="Tautan aktivasi peserta" value="{{ route('aktivasi.form', ['token'=>$participant->activation_token]) }}"><button type="button" class="btn btn-outline btn-small" data-copy-target="activation-url">Salin</button></div>
-            <p class="small-muted">Rahasia · {{ $participant->activation_expires_at?->isPast() ? 'Kedaluwarsa' : 'Berlaku sampai '.$timeLabel($participant->activation_expires_at) }}</p>
+            <div class="copy-row"><input type="text" readonly id="activation-url" aria-label="Tautan aktivasi peserta" value="{{ ($base = \App\Services\SimpklPortalUrl::base(\App\Models\WhatsAppSetting::active()->public_url)) ? \App\Services\SimpklPortalUrl::activation($base, $participant->activation_token) : route('aktivasi.form', ['token'=>$participant->activation_token]) }}"><button type="button" class="btn btn-outline btn-small" data-copy-target="activation-url">Salin</button></div>
+            <p class="small-muted">Rahasia · {{ !$participant->activation_expires_at || $participant->activation_expires_at->isPast() ? 'Kedaluwarsa' : 'Berlaku sampai '.$timeLabel($participant->activation_expires_at) }}</p>
           </div>
         @endif
       </section>
@@ -172,7 +174,7 @@
           <p class="small-muted" style="margin-top:8px">Notifikasi otomatis nonaktif. <a href="{{ route('admin.whatsapp') }}">Pengaturan</a></p>
         @endif
         @if($canResend)
-          <form class="pd193-resend" method="post" action="{{ route('admin.pengajuan.resend',$pengajuan) }}" data-confirm="Kirim ulang notifikasi keputusan terakhir kepada pemohon? Pesan dapat diterima lebih dari satu kali.">@csrf<button type="submit" class="btn btn-outline btn-full">Kirim Ulang Keputusan</button></form>
+          <form class="pd193-resend" method="post" action="{{ route('admin.pengajuan.resend',$pengajuan) }}" data-confirm="Kirim ulang notifikasi kepada peserta? Pesan dapat diterima lebih dari satu kali.">@csrf<button type="submit" class="btn btn-outline btn-full">{{ $pendingActivation && $pengajuan->status === 'diterima' ? 'Kirim Ulang Aktivasi' : 'Kirim Ulang Keputusan' }}</button></form>
         @endif
       </section>
     </div>

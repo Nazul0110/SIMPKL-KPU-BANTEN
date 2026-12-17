@@ -30,6 +30,16 @@ class User extends Authenticatable
         ];
     }
 
+    public static function newActivationToken(): array
+    {
+        $token = \Illuminate\Support\Str::random(64);
+        return [
+            'activation_hash' => hash('sha256', $token),
+            'activation_token' => $token,
+            'activation_expires_at' => now()->addDays(14),
+        ];
+    }
+
     public function pengajuan() { return $this->belongsTo(PengajuanMagang::class, 'pengajuan_id'); }
     public function absensi() { return $this->hasMany(Absensi::class); }
 }

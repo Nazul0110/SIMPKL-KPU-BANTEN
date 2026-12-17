@@ -66,7 +66,7 @@ class AdminParticipantMonitoringController extends Controller
                     $p = $u->pengajuan;
                     yield [$u->name, (string) ($p?->nis_nim ?? ''), $p?->instansi_pendidikan, $p?->jenis,
                         $p?->tanggal_mulai?->format('Y-m-d'), $p?->tanggal_selesai?->format('Y-m-d'),
-                        $u->is_active ? 'Aktif' : 'Nonaktif'];
+                        $u->is_active ? 'Aktif' : (($u->activated_at || $u->manual_deactivated_at) ? 'Nonaktif' : 'Belum Aktivasi')];
                 }
             })();
             $scope = 'Periode: '.($filters['status'] === 'selesai' ? 'Selesai' : 'Aktif')
@@ -84,7 +84,7 @@ class AdminParticipantMonitoringController extends Controller
             fputcsv($out,['Nama','NIM/NISN','Instansi','Jenis','Mulai','Selesai','Status Akun'],';','"','');
             foreach ($query->lazyById(200) as $u) {
                 $p = $u->pengajuan;
-                fputcsv($out,array_map([self::class,'csv'],[$u->name,$p?->nis_nim,$p?->instansi_pendidikan,$p?->jenis,$p?->tanggal_mulai?->format('d/m/Y'),$p?->tanggal_selesai?->format('d/m/Y'),$u->is_active ? 'Aktif' : 'Nonaktif']),';','"','');
+                fputcsv($out,array_map([self::class,'csv'],[$u->name,$p?->nis_nim,$p?->instansi_pendidikan,$p?->jenis,$p?->tanggal_mulai?->format('d/m/Y'),$p?->tanggal_selesai?->format('d/m/Y'),$u->is_active ? 'Aktif' : (($u->activated_at || $u->manual_deactivated_at) ? 'Nonaktif' : 'Belum Aktivasi')]),';','"','');
             }
             fclose($out);
         },'data-peserta-'.now('Asia/Jakarta')->format('Y-m-d').'.csv',['Content-Type'=>'text/csv; charset=UTF-8','Cache-Control'=>'private, no-store']);

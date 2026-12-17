@@ -4,41 +4,37 @@ namespace App\Services;
 
 final class AttendanceWall
 {
-    public static function project(iterable $participants, callable $photoUrl, string $timezone): array
+    public static function project(iterable $rows, callable $photoUrl, string $timezone): array
     {
         $counts = ['active' => 0, 'masuk' => 0, 'pulang' => 0];
-        $events = [];
+        $statuses = [];
+        $participants = [];
         $entryIds = [];
-        foreach ($participants as $user) {
+        foreach ($rows as $row) {
+            if (!$row['scheduled']) continue;
+            $user = $row['u'];
+            $record = $row['a'];
             $counts['active']++;
-            $seen = ['masuk' => false, 'pulang' => false];
-            foreach ($user->absensi as $record) {
-                foreach (['masuk', 'pulang'] as $type) {
-                    $time = $record->{'jam_'.$type};
-                    if (!$time) continue;
-                    if ($type === 'masuk') $entryIds[(string) $record->id] = (string) $record->id;
-                    if (!$seen[$type]) {
-                        $counts[$type]++;
-                        $seen[$type] = true;
-                    }
-                    $path = $record->{'foto_'.$type};
-                    if (!PrivateDocument::expectedMime($path, 'absensi-'.$type)) continue;
-                    $local = $time->copy()->setTimezone(new \DateTimeZone($timezone));
-                    $events[] = [
-                        'id' => (string) $record->id.'-'.$type,
-                        'name' => (string) $user->name,
-                        'program' => (string) ($user->pengajuan?->jenis ?? ''),
-                        'institution' => (string) ($user->pengajuan?->instansi_pendidikan ?? ''),
-                        'type' => $type,
-                        'time' => $local->format('H:i'),
-                        'timestamp' => $local->getTimestamp(),
-                        'photo' => $photoUrl($record->id, $type),
-                        'revision' => hash('sha256', $path),
-                    ];
-                }
+            $statuses[$row['status']] = ($statuses[$row['status']] ?? 0) + 1;
+            $item = ['id' => (string) $user->id, 'name' => (string) $user->name,
+                'program' => (string) ($user->pengajuan?->jenis ?? ''),
+                'institution' => (string) ($user->pengajuan?->instansi_pendidikan ?? ''),
+                'status' => $row['status'], 'tone' => $row['tone'], 'extra' => $row['extra']];
+            foreach (['masuk', 'pulang'] as $type) {
+                $item[$type] = null;
+                $time = $record?->{'jam_'.$type};
+                if (!$time) continue;
+                $counts[$type]++;
+                if ($type === 'masuk') $entryIds[] = (string) $record->id;
+                $path = $record->{'foto_'.$type};
+                $hasPhoto = PrivateDocument::expectedMime($path, 'absensi-'.$type) !== null;
+                $item[$type] = ['id' => (string) $record->id.'-'.$type, 'type' => $type,
+                    'name' => $item['name'], 'time' => $time->copy()->setTimezone(new \DateTimeZone($timezone))->format('H:i'),
+                    'photo' => $hasPhoto ? $photoUrl($record->id, $type) : null,
+                    'revision' => $hasPhoto ? hash('sha256', $path) : null];
             }
+            $participants[] = $item;
         }
-        usort($events, static fn (array $a, array $b): int => ($b['timestamp'] <=> $a['timestamp']) ?: strcmp($b['id'], $a['id']));
-        return ['counts' => $counts, 'events' => $events, 'entry_ids' => array_values($entryIds)];
+        return ['counts' => $counts, 'statuses' => $statuses, 'participants' => $participants, 'entry_ids' => array_values(array_unique($entryIds))];
     }
 }

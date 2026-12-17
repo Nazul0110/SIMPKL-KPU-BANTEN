@@ -29,7 +29,7 @@
         @foreach([['Hari Kerja','hari_kerja'],['Hari Dinilai','hari_dinilai'],['Hadir','hadir'],['Izin','izin'],['Sakit','sakit'],['Alpa','alpa']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach
       </div></section>
       <section class="ar78-section"><h3>Kedisiplinan</h3><div class="ar78-discipline">
-        @foreach([['Terlambat','terlambat'],['Lupa Absen Masuk','lupa_absen_masuk'],['Pulang Sebelum Target','pulang_awal'],['Belum Absen Pulang','belum_lengkap'],['Menunggu Izin','menunggu']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach
+        @foreach([['Terlambat','terlambat'],['Lupa Absen Masuk','lupa_absen_masuk'],['Pulang Sebelum Target','pulang_awal'],['Lupa Absen Pulang','belum_lengkap'],['Menunggu Izin','menunggu']] as $m)<div><span>{{ $m[0] }}</span><strong>{{ $j[$m[1]] }}</strong></div>@endforeach
       </div></section>
       <section class="ar78-section"><h3>Rekap Bulanan</h3>
         <div class="sr-table-wrap sr31-monthly-wrap">

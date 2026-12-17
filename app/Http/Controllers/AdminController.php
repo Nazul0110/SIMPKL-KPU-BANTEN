@@ -123,7 +123,6 @@ class AdminController extends Controller
                 \App\Services\SimpklDirectRevision::revoke($locked);
             }
             if ($data['status'] === 'diterima') {
-                $token = Str::random(64);
                 User::create([
                     'name' => $locked->nama,
                     'username' => 'pkl'.str_pad((string)$locked->id, 5, '0', STR_PAD_LEFT),
@@ -131,10 +130,7 @@ class AdminController extends Controller
                     'password' => Str::random(48),
                     'role' => 'peserta', 'is_active' => false,
                     'pengajuan_id' => $locked->id,
-                    'activation_hash' => hash('sha256', $token),
-                    'activation_token' => $token,
-                    'activation_expires_at' => now()->addDays(14),
-                ]);
+                ] + User::newActivationToken());
             }
             return true;
         };
@@ -165,17 +161,24 @@ class AdminController extends Controller
     public function resend(PengajuanMagang $pengajuan, WhatsAppService $wa)
     {
         abort_unless(in_array($pengajuan->status, ['diterima', 'ditolak', 'revisi'], true), 422);
-        if ($pengajuan->status === 'diterima' && $pengajuan->user && !$pengajuan->user->is_active
-            && $pengajuan->user->activation_expires_at?->isPast()) {
-            $token = Str::random(64);
-            $pengajuan->user->update([
-                'activation_hash' => hash('sha256', $token),
-                'activation_token' => $token,
-                'activation_expires_at' => now()->addDays(14),
-            ]);
+        if ($pengajuan->status === 'diterima') {
+            $ready = DB::transaction(function () use ($pengajuan) {
+                $user = $pengajuan->user()->lockForUpdate()->first();
+                if (!$user || $user->is_active || $user->activated_at || $user->manual_deactivated_at) return false;
+                if (!$user->activation_hash || !$user->activation_token || !$user->activation_expires_at || $user->activation_expires_at->isPast()) {
+                    $user->update(User::newActivationToken());
+                }
+                return true;
+            });
+            if (!$ready) return back()->with('error', 'Akun sudah aktif atau tidak tersedia untuk aktivasi ulang.');
         }
-        $log = $wa->sendDecision($pengajuan->fresh());
-        return back()->with('success', 'Percobaan notifikasi WA: '.str_replace('_',' ', $log->status));
+        try {
+            $log = $wa->sendDecision($pengajuan->fresh());
+            return back()->with('success', 'Percobaan notifikasi WA: '.\App\Services\WahaReceipt::display($log->status, $log->waha_ack === null ? null : (int) $log->waha_ack)[0]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Pengiriman ulang notifikasi belum dapat dipastikan.', ['pengajuan_id'=>$pengajuan->id,'jenis'=>get_class($e)]);
+            return back()->with('error', 'Status pengiriman belum dapat dipastikan. Periksa riwayat sebelum mengirim ulang.');
+        }
     }
 
     public function peserta()
@@ -211,7 +214,7 @@ class AdminController extends Controller
 
     public function absensi(Request $request, \App\Services\AdminDailyAttendanceService $service)
     {
-        $conditions = ['semua' => 'Semua peserta', 'tepat_waktu' => 'Tepat Waktu', 'hadir' => 'Hadir', 'terlambat' => 'Terlambat', 'izin_sakit' => 'Izin / Sakit', 'belum_masuk' => 'Belum Absen Masuk', 'lupa' => 'Lupa Absen Masuk', 'pulang_awal' => 'Pulang Sebelum Waktu', 'belum_pulang' => 'Belum Pulang', 'tidak_hadir' => 'Tidak Hadir', 'menunggu' => 'Menunggu Izin', 'lupa_pulang' => 'Lupa Absen Pulang'];
+        $conditions = ['semua' => 'Semua peserta', 'tepat_waktu' => 'Hadir (masuk normal)', 'hadir' => 'Seluruh kehadiran', 'terlambat' => 'Terlambat', 'izin_sakit' => 'Izin / Sakit', 'belum_masuk' => 'Belum Absen Masuk', 'lupa' => 'Lupa Absen Masuk', 'pulang_awal' => 'Pulang Sebelum Waktu', 'belum_pulang' => 'Belum Pulang', 'tidak_hadir' => 'Alpa', 'menunggu' => 'Menunggu Izin', 'lupa_pulang' => 'Lupa Absen Pulang'];
         $sources = ['semua'=>'Semua Jadwal','umum'=>'Global','hari_khusus'=>'Hari Khusus','individu'=>'Individu','tanggal_khusus'=>'Hari Kerja Khusus','unknown'=>'Tidak Tercatat'];
         $validated = $request->validate([
             'tanggal' => ['nullable', 'date_format:Y-m-d'],

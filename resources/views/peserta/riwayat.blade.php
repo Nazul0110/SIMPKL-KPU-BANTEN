@@ -41,10 +41,9 @@
             @endif
           </td>
           <td data-label="Kehadiran">
-            <span class="status status-{{ $a->status }}">{{ ucfirst($a->status) }}</span>
-            @if($a->lupa_absen_masuk)
-              <span class="v639-sub">Lupa Absen Masuk</span>
-            @endif
+            @php($attendanceStatus = \App\Services\AdminDailyAttendanceService::row(auth()->user(), $a, true, false, $a->tanggal->toDateString(), today('Asia/Jakarta')->toDateString()))
+            <span class="status status-{{ $a->status }}">{{ $attendanceStatus['status'] }}</span>
+            @if($attendanceStatus['extra'])<span class="v639-sub v639-alert">{{ $attendanceStatus['extra'] }}</span>@endif
             @if($a->menit_kurang > 0)
               <span class="v639-sub v639-alert">Sisa target {{ $a->menit_kurang }} menit</span>
             @endif

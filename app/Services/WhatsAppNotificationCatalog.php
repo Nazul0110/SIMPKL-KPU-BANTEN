@@ -47,6 +47,11 @@ final class WhatsAppNotificationCatalog
         ];
     }
 
+    public static function adminRegistrationActivation(): string
+    {
+        return "*{{nama_bot}}*\n\nYth. {{nama}},\n\nAkun SIMPKL Anda telah berhasil didaftarkan oleh administrator KPU Provinsi Banten.\n\nSilakan melakukan aktivasi akun dan membuat kata sandi melalui tautan berikut:\n\n{{tautan_aktivasi}}\n\nSetelah aktivasi berhasil, silakan masuk ke portal SIMPKL menggunakan NIM/NISN dan kata sandi yang telah Anda buat.\n\nTerima kasih.\n\n*KPU Provinsi Banten*";
+    }
+
     public static function defaults(): array
     {
         $head = "*{{nama_bot}}*\n\nYth. {{nama}},\n\n";

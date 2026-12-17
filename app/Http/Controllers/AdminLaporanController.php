@@ -105,7 +105,7 @@ class AdminLaporanController extends Controller
 
     private function collectiveData($rows): array
     {
-        $data = [['Peserta','NIM/NISN','Jenis','Instansi','Mulai','Selesai','Hari Kerja','Hari Dinilai','Hadir','Izin','Sakit','Alpa','Terlambat','Menunggu Izin','Absen Belum Lengkap','Lupa Absen Masuk','Pulang Sebelum Target','Persentase Hadir (%)','Mulai Pencatatan Digital']];
+        $data = [['Peserta','NIM/NISN','Jenis','Instansi','Mulai','Selesai','Hari Kerja','Hari Dinilai','Hadir','Izin','Sakit','Alpa','Terlambat','Menunggu Izin','Lupa Absen Pulang','Lupa Absen Masuk','Pulang Sebelum Target','Persentase Hadir (%)','Mulai Pencatatan Digital']];
         foreach ($rows as $entry) {
             $r = $entry['rekap'];
             if (!$r['tersedia']) {
@@ -154,7 +154,7 @@ class AdminLaporanController extends Controller
         }
         $data = [['Peserta',$r['nama']],['NIM/NISN',(string)$r['nis_nim']],['Jenis',$r['jenis']],['Instansi',$r['instansi']],['Periode',$r['mulai']->format('d/m/Y').' - '.$r['selesai']->format('d/m/Y')]];
         if ($r['mulai_digital']->gt($r['mulai'])) $data[] = ['Mulai pencatatan digital',$r['mulai_digital']->format('d/m/Y')];
-        foreach (['hari_kerja'=>'Hari Kerja','hari_dinilai'=>'Hari Dinilai','hadir'=>'Hadir','izin'=>'Izin','sakit'=>'Sakit','alpa'=>'Alpa','terlambat'=>'Terlambat','menunggu'=>'Menunggu Izin','belum_lengkap'=>'Absen Belum Lengkap','lupa_absen_masuk'=>'Lupa Absen Masuk','pulang_awal'=>'Pulang Sebelum Target','persen_hadir'=>'Persentase Hadir (%)'] as $key=>$label) $data[] = [$label, $key === 'persen_hadir' && !$r['jumlah']['hari_dinilai'] ? '' : $r['jumlah'][$key]];
+        foreach (['hari_kerja'=>'Hari Kerja','hari_dinilai'=>'Hari Dinilai','hadir'=>'Hadir','izin'=>'Izin','sakit'=>'Sakit','alpa'=>'Alpa','terlambat'=>'Terlambat','menunggu'=>'Menunggu Izin','belum_lengkap'=>'Lupa Absen Pulang','lupa_absen_masuk'=>'Lupa Absen Masuk','pulang_awal'=>'Pulang Sebelum Target','persen_hadir'=>'Persentase Hadir (%)'] as $key=>$label) $data[] = [$label, $key === 'persen_hadir' && !$r['jumlah']['hari_dinilai'] ? '' : $r['jumlah'][$key]];
         $data[] = [];
         $data[] = ['Tanggal','Hari','Jam Masuk','Jam Pulang','Target Kompensasi','Terlambat (menit)','Kurang Waktu (menit)','Status','Keterangan','Kegiatan Harian','Jenis Jadwal','Status Laporan','Jadwal Pulang'];
         foreach ($r['baris'] as $row) $data[] = [$row['tanggal']->format('Y-m-d'),$row['tanggal']->locale('id')->translatedFormat('l'),$row['masuk'] ?? '',$row['pulang'] ?? '',$row['pulang_wajib'] ?? '',$row['terlambat'],$row['kurang_waktu'],$row['status'],$row['keterangan'],$row['laporan_kegiatan'],$row['sumber_jadwal'] ?? '',$row['report_status'],$row['jadwal_pulang'] ?? ''];

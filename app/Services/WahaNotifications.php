@@ -40,7 +40,7 @@ class WahaNotifications
         if ($type === 'diterima') {
             $user=$p->user;
             $base=SimpklPortalUrl::base($settings->public_url);
-            if (!$base || !$user || $user->is_active || !$user->activation_expires_at || $user->activation_expires_at->isPast()
+            if (!$base || !$user || $user->is_active || $user->activated_at || $user->manual_deactivated_at || !$user->activation_expires_at || $user->activation_expires_at->isPast()
                 || !preg_match('/^[A-Za-z0-9]{64}$/D',(string)$user->activation_token)) {
                 return WhatsAppLog::create(['pengajuan_id'=>$p->id,'jenis'=>$type,'nomor'=>$number,'status'=>'gagal',
                     'pesan_error'=>!$base?'Alamat portal HTTPS belum diatur.':'Akun sudah aktif atau tautan aktivasi tidak tersedia.']);
@@ -55,7 +55,10 @@ class WahaNotifications
             if ($revisionLink) $revisionInstructions=SimpklDirectRevision::instructions($revision->fields,$revision->note);
             if (!$revisionLink) return WhatsAppLog::create(['pengajuan_id'=>$p->id,'jenis'=>$type,'nomor'=>$number,'status'=>'gagal','pesan_error'=>'Tautan revisi belum tersedia atau kedaluwarsa. Ajukan permintaan revisi baru.']);
         }
-        $message = $this->render(WhatsAppNotificationRule::messageFor($type, $settings->template($type)), [
+        $template = $type === 'diterima' && $p->mulai_digital
+            ? WhatsAppNotificationCatalog::adminRegistrationActivation()
+            : WhatsAppNotificationRule::messageFor($type, $settings->template($type));
+        $message = $this->render($template, [
             'nama' => $p->nama, 'nama_bot' => $settings->display_name ?: 'SIMPKL KPU Provinsi Banten', 'jenis' => $p->jenis,
             'nim' => $p->nis_nim, 'status' => $p->status,
             'catatan' => $type==='revisi' ? $revisionInstructions : Str::limit((string)($p->catatan_admin ?: 'Silakan menghubungi admin untuk informasi lebih lanjut.'), 300),

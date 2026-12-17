@@ -129,7 +129,7 @@ final class ParticipantReportPdf
         $this->ops[]='0.13 0.18 0.24 rg';
         $this->y-=17;
         if (!$continued) {
-            $status=$row['status'].($row['keterangan']==='Lupa Absen Masuk'?' - Lupa absen masuk':'');
+            $status=$row['status'].(($row['status_extra'] ?? null)==='Lupa Absen Pulang'?' - Lupa Absen Pulang':'');
             $this->text(self::encode('Kehadiran: '.$status.' | Masuk: '.($row['masuk']??'-').' | Pulang: '.($row['pulang']??'-')),42,$this->y,9.5);
             $this->y-=17;
         }

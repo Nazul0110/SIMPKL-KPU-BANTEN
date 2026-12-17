@@ -52,7 +52,7 @@
             <strong>{{ $entry['tanggal']->locale('id')->translatedFormat('l, d M Y') }}</strong>
             <span class="pr-state {{ $entry['report_status']==='Final'?'pr-green':'' }}">{{ $entry['report_status']==='Final'?'Selesai':$entry['report_status'] }}</span>
           </div>
-          <div class="pr-meta"><span>{{ $entry['status'] }}@if($entry['keterangan']==='Lupa Absen Masuk') · Lupa absen masuk @endif</span>@if($entry['masuk'] || $entry['pulang'])<span>{{ $entry['masuk'] ?? '—' }} – {{ $entry['pulang'] ?? '—' }} WIB</span>@endif</div>
+          <div class="pr-meta"><span>{{ $entry['status'] }}@if(($entry['status_extra'] ?? null)==='Lupa Absen Pulang') · Lupa Absen Pulang @endif</span>@if($entry['masuk'] || $entry['pulang'])<span>{{ $entry['masuk'] ?? '—' }} – {{ $entry['pulang'] ?? '—' }} WIB</span>@endif</div>
           @if(filled($entry['laporan_kegiatan']) || $entry['photo_url'])
             <details class="pr-detail"><summary>Lihat laporan</summary><div class="pr-detail-content">@if(filled($entry['laporan_kegiatan']))<p>{{ $entry['laporan_kegiatan'] }}</p>@endif @if($entry['photo_url'])<a href="{{ $entry['photo_url'] }}" target="_blank" rel="noopener noreferrer">Lihat dokumentasi</a>@endif</div></details>
           @endif

@@ -21,7 +21,7 @@
       <div class="p22-account"><span>Status Akun</span><strong>{{ $peserta->is_active ? 'Aktif' : ($peserta->manual_deactivated_at ? 'Nonaktif' : 'Belum Aktivasi') }}</strong></div>
     </div>
     <div class="p20-profile-actions">
-      <a class="btn btn-outline btn-small" href="{{ route('admin.pengajuan.show',$p) }}">Detail Pengajuan</a>
+      <a class="btn btn-outline btn-small" href="{{ route('admin.pengajuan.show',$p) }}">{{ !$peserta->is_active && !$peserta->activated_at && !$peserta->manual_deactivated_at ? 'Kelola Aktivasi Akun' : 'Detail Pengajuan' }}</a>
       @if($p->tanggal_mulai && $p->tanggal_selesai && $p->tanggal_mulai->lte($p->tanggal_selesai))
       <a class="btn btn-outline btn-small" href="{{ route('admin.laporan.detail',$peserta) }}">Laporan Kehadiran</a>
       @endif
@@ -49,7 +49,7 @@
     </section>
     @endif
     <section class="panel p20-section"><div class="panel-head"><h2>Kedisiplinan Peserta</h2></div>
-      @foreach(['Hari kerja dinilai'=>$j['hari_dinilai'].' hari','Total keterlambatan'=>$totalTelat.' menit','Lupa absen masuk'=>$j['lupa_absen_masuk'].' kali','Absensi belum lengkap'=>$j['belum_lengkap'].' hari','Laporan kegiatan'=>$totalLaporan.' laporan'] as $label=>$value)
+      @foreach(['Hari kerja dinilai'=>$j['hari_dinilai'].' hari','Total keterlambatan'=>$totalTelat.' menit','Lupa absen masuk'=>$j['lupa_absen_masuk'].' kali','Lupa absen pulang'=>$j['belum_lengkap'].' hari','Laporan kegiatan'=>$totalLaporan.' laporan'] as $label=>$value)
         <div class="p20-line"><span>{{ $label }}</span><strong>{{ $value }}</strong></div>
       @endforeach
     </section>
@@ -59,7 +59,7 @@
     <section class="panel p20-section"><div class="panel-head"><h2>Riwayat Absensi</h2><a class="btn btn-outline btn-small" href="{{ route('admin.laporan.peserta.export',['peserta'=>$peserta,'format'=>'xlsx']) }}">Unduh Excel</a></div>
       <div class="table-wrap p20-scroll"><table class="p20-table" data-rl-table><thead><tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Target Pulang</th><th>Terlambat</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
       @forelse($rows as $r)
-        <tr><td>{{ $r['tanggal']->format('d/m/Y') }}@if($r['sumber_jadwal'])<div class="p20-muted" style="font-size:11px">{{ $r['sumber_jadwal'] }}</div>@endif</td><td>{{ $r['masuk'] ?? '—' }}</td><td>{{ $r['pulang'] ?? '—' }}</td><td>{{ $r['pulang_wajib'] ?? '—' }}</td><td>{{ $r['terlambat'] }} menit</td><td><span class="p20-pill {{ $r['key']==='hadir' ? ($r['terlambat']>0 ? 'p20-amber' : 'p20-green') : ($r['key']==='alpa' ? 'p20-red' : '') }}">{{ $r['key']==='hadir' && $r['terlambat']>0 ? 'Terlambat' : $r['status'] }}</span></td><td>{{ $r['keterangan'] ?: '—' }}</td></tr>
+        <tr><td>{{ $r['tanggal']->format('d/m/Y') }}@if($r['sumber_jadwal'])<div class="p20-muted" style="font-size:11px">{{ $r['sumber_jadwal'] }}</div>@endif</td><td>{{ $r['masuk'] ?? '—' }}</td><td>{{ $r['pulang'] ?? '—' }}</td><td>{{ $r['pulang_wajib'] ?? '—' }}</td><td>{{ $r['terlambat'] }} menit</td><td><span class="p20-pill {{ $r['key']==='hadir' ? ($r['terlambat']>0 ? 'p20-amber' : 'p20-green') : ($r['key']==='alpa' ? 'p20-red' : '') }}">{{ $r['status'] }}</span></td><td>{{ $r['keterangan'] ?: '—' }}</td></tr>
       @empty <tr><td colspan="7" class="p20-empty">Belum ada riwayat absensi.</td></tr> @endforelse
       </tbody></table></div><div class="panel-pagination">{{ $rows->links('partials.admin-pagination') }}</div>
     </section>

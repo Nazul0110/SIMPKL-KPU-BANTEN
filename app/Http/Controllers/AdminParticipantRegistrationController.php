@@ -6,7 +6,9 @@ use App\Models\PengajuanMagang;
 use App\Models\User;
 use App\Services\ApprovalLock;
 use App\Services\ParticipantIdentity;
-use App\Services\ParticipantTemporaryPasswordDelivery;
+use App\Services\WhatsAppService;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
 use App\Services\SimpklActivity;
 use App\Services\JadwalAbsensiService;
 use App\Services\WorkCalendar;
@@ -25,7 +27,7 @@ final class AdminParticipantRegistrationController extends Controller
         return response()->view('admin.peserta-tambah')->header('Cache-Control','private, no-store');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, WhatsAppService $wa)
     {
         abort_unless($request->user()?->role === 'admin', 403);
         $today = today('Asia/Jakarta')->toDateString();
@@ -50,9 +52,8 @@ final class AdminParticipantRegistrationController extends Controller
         $data = array_merge($data,ParticipantContacts::validatePair($data['whatsapp'],$data['whatsapp_alternatif'] ?? null));
         $path = $request->file('surat_pengantar')->store('surat-pengantar','local');
         if (!$path) return back()->withInput()->with('error','Surat pengantar gagal disimpan.');
-        $password = ParticipantTemporaryPasswordDelivery::generatePassword();
         try {
-            $user = ApprovalLock::run(DB::connection(),function () use ($data,$path,$password,$request,$today) {
+            $user = ApprovalLock::run(DB::connection(),function () use ($data,$path,$request,$today) {
                 ParticipantIdentity::assertAvailable($data['nis_nim']);
                 $email = $data['email'] ?? null;
                 if ($email && User::where('email',$email)->exists()) throw ValidationException::withMessages(['email'=>'Email sudah digunakan oleh akun lain.']);
@@ -66,8 +67,8 @@ final class AdminParticipantRegistrationController extends Controller
                 ]);
                 $p->update(['kode'=>'SIMPKL-'.now()->format('Y').'-'.str_pad((string)$p->id,5,'0',STR_PAD_LEFT)]);
                 $u = User::create(['name'=>$p->nama,'username'=>'pkl'.str_pad((string)$p->id,5,'0',STR_PAD_LEFT),
-                    'email'=>$email,'password'=>$password,'role'=>'peserta','is_active'=>true,'pengajuan_id'=>$p->id,
-                    'must_change_password'=>true,'password_reset_at'=>now(),'activated_at'=>now()]);
+                    'email'=>$email,'password'=>Str::random(48),'role'=>'peserta','is_active'=>false,'pengajuan_id'=>$p->id,
+                    'must_change_password'=>false] + User::newActivationToken());
                 if ($data['mulai_digital'] === $today && WorkCalendar::isWorkday(today('Asia/Jakarta'))) {
                     $clock = now('Asia/Jakarta');
                     $schedule = app(JadwalAbsensiService::class);
@@ -83,7 +84,15 @@ final class AdminParticipantRegistrationController extends Controller
             throw $e;
         }
         SimpklActivity::record('administrasi','Peserta berjalan didaftarkan',$request->user(),'Peserta #'.$user->id);
-        return response()->view('admin.peserta-tambah-hasil',['participantName'=>$user->name,'temporaryPassword'=>$password,'identity'=>$data['nis_nim']])
-            ->header('Cache-Control','private, no-store, max-age=0')->header('Referrer-Policy','no-referrer');
+        $message = 'Peserta berhasil ditambahkan. Akun menunggu aktivasi.';
+        try {
+            $log = $wa->sendDecision($user->pengajuan()->firstOrFail());
+            $message .= ' Status WhatsApp: '.\App\Services\WahaReceipt::display($log->status, $log->waha_ack === null ? null : (int) $log->waha_ack)[0].'.';
+            if ($log->status === 'gagal') $message .= ' '.$log->pesan_error.' Tautan tersedia pada detail pengajuan.';
+        } catch (\Throwable $e) {
+            Log::warning('Notifikasi aktivasi peserta belum dapat dipastikan.', ['pengajuan_id'=>$user->pengajuan_id,'jenis'=>get_class($e)]);
+            $message .= ' Pengiriman WhatsApp belum dapat dipastikan. Periksa riwayat sebelum mengirim ulang.';
+        }
+        return redirect()->route('admin.pengajuan.show', $user->pengajuan_id)->with('success', $message);
     }
 }

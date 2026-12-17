@@ -26,6 +26,9 @@ class AdminDailyAttendanceService
         $jadwal = $libur ? collect() : (clone $users)
             ->when($tanggal >= $today, fn ($q) => $q->where('is_active', true))
             ->whereHas('pengajuan', fn ($q) => $q->where('status', 'diterima')->pencatatanPada($tanggal))
+            ->where(fn ($q) => $q->whereHas('pengajuan', fn ($p) => $p->whereNull('mulai_digital'))
+                ->orWhere(fn ($u) => $u->whereNotNull('activated_at')->whereDate('activated_at', '<=', $tanggal))
+                ->orWhere(fn ($u) => $u->where('is_active', true)->whereNull('activated_at')))
             ->get()->keyBy('id');
         $records = Absensi::with('user.pengajuan')->whereDate('tanggal', $tanggal)
             ->whereIn('user_id', (clone $users)->select('id'))->get()->keyBy('user_id');
@@ -68,9 +71,9 @@ class AdminDailyAttendanceService
             $status = ucfirst($a->status);
             $tone = 'info';
         } elseif ($a?->jam_masuk) {
-            $late = $a->menit_terlambat > 0;
+            $late = $a->menit_terlambat > 0 || ($a->menit_terlambat === null && $a->status === 'terlambat');
             $conditions[] = $late ? 'terlambat' : 'tepat_waktu';
-            $status = $late ? 'Terlambat' : 'Tepat Waktu';
+            $status = $late ? 'Terlambat' : 'Hadir';
             $tone = $late ? 'warning' : 'success';
         } else {
             if ($a?->jam_pulang) {
@@ -83,12 +86,12 @@ class AdminDailyAttendanceService
                 $tone = 'warning';
             } elseif ($scheduled && $tanggal < $today) {
                 $conditions[] = 'tidak_hadir';
-                $status = 'Tidak Hadir';
+                $status = 'Alpa';
                 $tone = 'danger';
             } elseif ($scheduled && $tanggal === $today && ($closed || $a?->lupa_absen_masuk)) {
-                $conditions[] = 'lupa';
-                $status = 'Lupa Absen Masuk';
-                $tone = 'warning';
+                $conditions[] = 'tidak_hadir';
+                $status = 'Alpa';
+                $tone = 'danger';
             } else {
                 $conditions[] = 'belum_masuk';
                 $status = $tanggal > $today ? 'Belum Dijalani' : 'Belum Absen Masuk';
@@ -98,10 +101,14 @@ class AdminDailyAttendanceService
         if (!$izin && $a && ($a->jam_masuk || $a->jam_pulang)) $conditions[] = 'hadir';
         if (!$izin && $a?->jam_pulang && $a->menit_kurang > 0) $conditions[] = 'pulang_awal';
         if (!$izin && $a?->jam_masuk && !$a->jam_pulang) {
-            $conditions[] = 'belum_pulang';
-            if ($tanggal < $today) $conditions[] = 'lupa_pulang';
+            if ($tanggal >= $today) $conditions[] = 'belum_pulang';
+            if ($tanggal < $today) {
+                $conditions[] = 'lupa_pulang';
+                if ($status === 'Hadir') { $status = 'Lupa Absen Pulang'; $tone = 'warning'; }
+            }
         }
-        return compact('u', 'a', 'scheduled', 'conditions', 'status', 'tone');
+        $extra = $status === 'Terlambat' && in_array('lupa_pulang', $conditions, true) ? 'Lupa Absen Pulang' : null;
+        return compact('u', 'a', 'scheduled', 'conditions', 'status', 'tone', 'extra');
     }
 
     public static function csv($value): string

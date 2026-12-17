@@ -58,7 +58,7 @@
             </div>
             <div class="dash812-monitor-actions">
                 <a class="btn btn-outline btn-small v6519-absensi-link" href="{{ route('admin.absensi', ['tanggal' => today()->toDateString()]) }}">Lihat Absensi</a>
-                <a class="btn btn-outline btn-small dash812-photo-link" href="{{ route('admin.monitoring-absensi') }}">Monitoring Foto <span aria-hidden="true">→</span></a>
+                <a class="btn btn-outline btn-small dash812-photo-link" href="{{ route('admin.monitoring-absensi') }}">Monitoring Absensi <span aria-hidden="true">→</span></a>
             </div>
         </div>
         @if($monitor['libur'])
@@ -67,8 +67,8 @@
             <p class="v6519-monitor-empty">Tidak ada jadwal kehadiran hari ini.</p>
         @else
             @php($counts = $monitor['dashboard'])
-            @php($segments = ['tepat_waktu' => ['Tepat Waktu', 'green'], 'terlambat' => ['Terlambat', 'amber'], 'izin_sakit' => ['Izin / Sakit', 'blue'], 'belum_masuk' => ['Belum Absen Masuk', 'red']])
-            @php($barSegments = array_merge($segments, ['lupa' => ['Lupa Absen Masuk','red'], 'tidak_hadir' => ['Tidak Hadir','red'], 'menunggu' => ['Menunggu Izin','blue']]))
+            @php($segments = ['tepat_waktu' => ['Hadir', 'green'], 'terlambat' => ['Terlambat', 'amber'], 'izin_sakit' => ['Izin / Sakit', 'blue'], 'belum_masuk' => ['Belum Absen Masuk', 'red']])
+            @php($barSegments = array_merge($segments, ['lupa' => ['Lupa Absen Masuk','red'], 'tidak_hadir' => ['Alpa','red'], 'menunggu' => ['Menunggu Izin','blue']]))
             <div class="v6519-monitor-grid">
                 @foreach($segments as $key => $segment)
                     <div class="v6519-monitor-metric v6519-{{ $segment[1] }}">
@@ -89,6 +89,7 @@
                 @if($monitor['lupa'] > 0)
                     <a href="{{ route('admin.absensi', ['tanggal' => today()->toDateString(), 'kondisi' => 'lupa']) }}">Lupa Absen Masuk <strong>{{ $monitor['lupa'] }}</strong></a>
                 @endif
+                @if($counts['tidak_hadir'] > 0)<a href="{{ route('admin.absensi', ['tanggal' => today()->toDateString(), 'kondisi' => 'tidak_hadir']) }}">Alpa <strong>{{ $counts['tidak_hadir'] }}</strong></a>@endif
                 @if($counts['menunggu'] > 0)
                     <a href="{{ route('admin.absensi', ['tanggal' => today()->toDateString(), 'kondisi' => 'menunggu']) }}">Menunggu Izin <strong>{{ $counts['menunggu'] }}</strong></a>
                 @endif

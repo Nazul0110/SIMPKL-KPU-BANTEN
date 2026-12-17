@@ -44,7 +44,7 @@ final class OperasionalXlsx
     {
         return match (strtolower(trim((string) $value))) {
             'aktif', 'hadir', 'tepat waktu', 'diterima', 'berhasil' => 8,
-            'terlambat', 'lupa absen masuk', 'menunggu izin', 'belum aktivasi', 'pulang sebelum waktu', 'belum pulang' => 9,
+            'terlambat', 'lupa absen pulang', 'lupa absen masuk', 'menunggu izin', 'belum aktivasi', 'pulang sebelum waktu', 'belum pulang' => 9,
             'tidak hadir', 'alpa', 'ditolak', 'gagal' => 10,
             'izin', 'sakit', 'izin / sakit' => 11,
             default => 12,
