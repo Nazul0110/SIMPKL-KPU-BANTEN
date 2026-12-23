@@ -5,26 +5,52 @@ use Illuminate\Support\Facades\Cache;
 final class WahaRecovery
 {
     public function __construct(private WahaClient $client) {}
+    public static function gatewayFailure(\Throwable $error): string
+    {
+        return match ($error->getMessage()) {
+            'WAHA_URL' => 'INVALID_URL',
+            'WAHA_HTTPS' => 'HTTPS_REQUIRED',
+            'WAHA_KEY_FORMAT' => 'INVALID_KEY',
+            'WAHA_KEY_HASH' => 'HASHED_KEY',
+            'WAHA_KEY_MISSING' => 'UNCONFIGURED',
+            'WAHA_LOCAL_ENV' => 'LOCAL_FILE_ERROR',
+            'WAHA_SESSION' => 'INVALID_SESSION',
+            'WAHA_SESSION_CONFLICT' => 'SESSION_CONFLICT',
+            'WAHA_AUTH' => 'AUTH_FAILED',
+            'WAHA_REDIRECT' => 'REDIRECT',
+            'WAHA_ENDPOINT' => 'BAD_ENDPOINT',
+            'WAHA_LIMIT' => 'RATE_LIMIT',
+            'WAHA_RESPONSE' => 'INVALID_RESPONSE',
+            'WAHA_SERVER' => 'SERVER_ERROR',
+            default => 'UNAVAILABLE',
+        };
+    }
+
     public function state(WhatsAppSetting $setting): array
     {
-        $gateway='UNAVAILABLE';
         try {
-            $key=$this->client->effectiveApiKey($setting);
-            if ($key==='') return ['state'=>'OFFLINE','connected'=>false,'gateway'=>'UNCONFIGURED'];
-            $row=$this->client->pairingState($key,$setting->session ?: 'default');
-            $gateway='READY';
-            $actual=$row ? $this->client->numberFromSession($row) : null;
-            if (!$setting->sender_number) return ['state'=>($row['status']??'')==='WORKING' ? 'UNVERIFIED' : (($row['status']??'')==='FAILED'?'FAILED':'UNCONFIGURED'),'connected'=>false,'gateway'=>$gateway,'actual_number'=>$actual,'has_session'=>$row!==null && (WhatsAppIdentity::present($row)||in_array($row['status']??'',['WORKING','FAILED'],true))];
-            $state=(string)($row['status']??'MISSING');
-            if ($state==='WORKING') {
-                $actual=$this->client->numberFromSession($row);
-                if (!$actual) $state='UNVERIFIED';
-                elseif ($actual!==$setting->sender_number) $state='MISMATCH';
+            $key = $this->client->effectiveApiKey($setting);
+            if ($key === '') throw new \RuntimeException('WAHA_KEY_MISSING');
+            $row = $this->client->pairingState($key, $this->client->configuredSession($setting));
+            $raw = (string) ($row['status'] ?? 'MISSING');
+            $known = ['WORKING','STARTING','STOPPED','FAILED','SCAN_QR','SCAN_QR_CODE','MISSING','PASSKEY_REQUIRED','PASSKEY_CONFIRMATION_REQUIRED'];
+            $raw = in_array($raw, $known, true) ? $raw : 'UNKNOWN';
+            $actual = $row ? $this->client->numberFromSession($row) : null;
+            $state = $raw;
+            if ($raw === 'WORKING') {
+                if (!$actual || !$setting->sender_number) $state = 'UNVERIFIED';
+                elseif ($actual !== $setting->sender_number) $state = 'MISMATCH';
             }
-            if (!in_array($state,['WORKING','STARTING','STOPPED','FAILED','SCAN_QR','SCAN_QR_CODE','MISSING','MISMATCH','UNVERIFIED','PASSKEY_REQUIRED','PASSKEY_CONFIRMATION_REQUIRED'],true)) $state='UNKNOWN';
-            return ['state'=>$state,'connected'=>$state==='WORKING','gateway'=>$gateway,'actual_number'=>$actual,'has_session'=>$row!==null && (WhatsAppIdentity::present($row)||in_array($row['status']??'',['WORKING','FAILED'],true))];
-        } catch (\Throwable $e) {
-            return ['state'=>'OFFLINE','connected'=>false,'gateway'=>$e->getMessage()==='WAHA_AUTH'?'AUTH_FAILED':'UNAVAILABLE'];
+            return [
+                'state' => $state,
+                'session_status' => $raw,
+                'connected' => $state === 'WORKING',
+                'gateway' => 'READY',
+                'actual_number' => $actual,
+                'has_session' => $row !== null && (WhatsAppIdentity::present($row) || in_array($raw, ['WORKING','FAILED'], true)),
+            ];
+        } catch (\Throwable $error) {
+            return ['state'=>'OFFLINE', 'session_status'=>null, 'connected'=>false, 'gateway'=>self::gatewayFailure($error)];
         }
     }
 

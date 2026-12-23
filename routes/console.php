@@ -12,10 +12,8 @@ Artisan::command('simpkl:info', function () {
     \Illuminate\Support\Facades\Cache::store('file')->put('simpkl-wa-scheduler-heartbeat-v6523', time(), now()->addDay());
 })->name('simpkl-wa-scheduler-heartbeat-v6523')->everyMinute();
 
-// SIMPKL v6.4.2: process only on working minutes; do not duplicate sends.
 \Illuminate\Support\Facades\Schedule::command('simpkl:wa-run')->everyMinute()->withoutOverlapping();
 
-// v6.5.1: status lookup only, independent of automatic sending toggle.
 \Illuminate\Support\Facades\Schedule::command('simpkl:wa-receipts')->everyMinute()->withoutOverlapping(5);
 
 
@@ -28,7 +26,6 @@ Artisan::command('simpkl:wa-recover', function () {
 })->purpose('Pulihkan sesi WAHA tanpa logout atau penghapusan sesi');
 \Illuminate\Support\Facades\Schedule::command('simpkl:wa-recover')->everyMinute()->withoutOverlapping(2);
 
-// Portal address is managed locally by the server operator, not by the WhatsApp form.
 Artisan::command('simpkl:portal-url {url?}', function () {
     $url=$this->argument('url');
     if ($url===null) {
@@ -40,6 +37,11 @@ Artisan::command('simpkl:portal-url {url?}', function () {
     $url=trim((string)$url);
     if (!\App\Services\SimpklPortalUrl::valid($url)) {
         $this->error('Alamat HTTPS portal tidak valid. Gunakan domain portal SIMPKL, bukan localhost.');
+        return 1;
+    }
+    $effective = \App\Services\SimpklPortalUrl::base($url);
+    if (!$effective || rtrim($url, '/') !== $effective) {
+        $this->error('Alamat tidak dapat digunakan. Periksa APP_URL HTTPS dan cache konfigurasi. Alamat jaringan privat hanya untuk pengembangan lokal.');
         return 1;
     }
     $setting=\App\Models\WhatsAppSetting::active();

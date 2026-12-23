@@ -99,10 +99,10 @@ class AdminController extends Controller
             $waSetting=\App\Models\WhatsAppSetting::active();
             if ($waSetting->enabled && \App\Models\WhatsAppNotificationRule::isAllowed('diterima')
                 && !\App\Services\SimpklPortalUrl::base($waSetting->public_url)) {
-                return back()->with('error','Atur alamat portal HTTPS di Pengaturan WhatsApp sebelum menyetujui pengajuan.');
+                return back()->with('error','Minta pengelola server mengatur alamat HTTPS SIMPKL sebelum menyetujui pengajuan.');
             }
         }
-        if ($data['status']==='revisi' && !\App\Services\SimpklDirectRevision::base(\App\Models\WhatsAppSetting::active()->public_url)) return back()->with('error','Atur alamat portal HTTPS di Pengaturan WhatsApp sebelum meminta revisi.');
+        if ($data['status']==='revisi' && !\App\Services\SimpklDirectRevision::base(\App\Models\WhatsAppSetting::active()->public_url)) return back()->with('error','Minta pengelola server mengatur alamat HTTPS SIMPKL sebelum meminta revisi.');
         $decision = function () use ($pengajuan, $data, $request) {
             $locked = PengajuanMagang::whereKey($pengajuan->id)->lockForUpdate()->firstOrFail();
             if (!in_array($locked->status, ['menunggu', 'revisi'], true)) return false;
@@ -156,6 +156,25 @@ class AdminController extends Controller
             $message = 'Keputusan berhasil disimpan. Status pengiriman WhatsApp belum dapat dipastikan. Periksa riwayat sebelum mengirim ulang.';
         }
         return redirect()->route('admin.pengajuan.show', $pengajuan)->with('success', $message);
+    }
+
+    public function renewActivation(Request $request, PengajuanMagang $pengajuan)
+    {
+        $request->validate(['renew_activation' => ['accepted']]);
+        $updated = DB::transaction(function () use ($pengajuan) {
+            $application = PengajuanMagang::whereKey($pengajuan->getKey())->lockForUpdate()->firstOrFail();
+            if ($application->status !== 'diterima') return false;
+            $participant = $application->user()->where('role', 'peserta')
+                ->where('is_active', false)->whereNull('activated_at')
+                ->whereNull('manual_deactivated_at')->lockForUpdate()->first();
+            if (!$participant) return false;
+            $participant->fill(User::newActivationToken())->saveOrFail();
+            return true;
+        });
+        if (!$updated) return back()->with('error', 'Hanya akun peserta yang menunggu aktivasi dapat menerima tautan baru.');
+        \App\Services\SimpklActivity::record('keamanan', 'Tautan aktivasi diperbarui', $request->user(), 'Pengajuan #'.$pengajuan->getKey());
+        return redirect()->route('admin.pengajuan.show', $pengajuan)
+            ->with('success', 'Tautan lama dibatalkan. Tautan baru belum dikirim. Periksa alamat portal sebelum membagikannya.');
     }
 
     public function resend(PengajuanMagang $pengajuan, WhatsAppService $wa)

@@ -12,6 +12,12 @@
 .pd193 #revision-fields-v6525 input[type=checkbox]{appearance:auto!important;width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;max-width:15px!important;max-height:15px!important;flex:0 0 15px;margin:0!important;padding:0!important;accent-color:#a90d27;box-shadow:none!important;}
 .pd193 .pd193-revision-option span{min-width:0;overflow-wrap:anywhere;}
 @media(max-width:390px){.pd193 .pd193-revision-grid{grid-template-columns:minmax(0,1fr);}}
+.pd193 .link854-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.pd193 .link854-mask{min-width:135px;flex:1;overflow-wrap:anywhere;line-height:1.55;font-size:13px;font-weight:500;background:#f7f9fc;border:1px solid #dce3eb;color:#30465c;border-radius:8px;padding:11px 12px}
+.pd193 .link854-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.pd193 .link854-foot p,.pd193 .link854-foot form{margin:0}
+.pd193 .link854-renew{font:inherit;font-weight:650;font-size:13px;color:#8b1e2c;background:none;border:0;padding:6px 0;cursor:pointer}
+.pd193 .link854-renew:hover{text-decoration:underline}
 </style>
 @endpush
 @section('content')
@@ -91,10 +97,43 @@
       <section class="panel pd193-panel">
         <div class="panel-head"><h2>Akun Peserta</h2><a class="btn btn-outline btn-small" href="{{ route('admin.peserta', ['status'=>$today > $end ? 'selesai' : 'aktif']) }}">Kelola Akun →</a></div>
         <div class="pd193-fields"><div><small>NIM / NISN (Login)</small><strong>{{ $pengajuan->nis_nim }}</strong></div><div><small>Status Akun</small><strong class="{{ $participant->is_active ? 'pd193-positive' : '' }}">{{ $account }}</strong></div></div>
-        @if($pendingActivation && $participant->activation_token)
+        @if($pendingActivation && $participant->role === 'peserta' && $pengajuan->status === 'diterima')
+          @php
+            $expired854 = !$participant->activation_expires_at || $participant->activation_expires_at->isPast();
+            $activation854 = null;
+            if (!$expired854 && $participant->activation_hash) {
+                try {
+                    $token854 = (string) $participant->activation_token;
+                    if (hash_equals($participant->activation_hash, hash('sha256', $token854))) {
+                        $activation854 = \App\Services\SimpklPortalUrl::activationForAdmin(
+                            \App\Models\WhatsAppSetting::query()->whereKey(1)->value('public_url'), $token854
+                        );
+                    }
+                } catch (\Illuminate\Contracts\Encryption\DecryptException $error) {
+                    $activation854 = null;
+                }
+            }
+          @endphp
           <div class="pd193-group"><h3>Tautan Aktivasi</h3>
-            <div class="copy-row"><input type="text" readonly id="activation-url" aria-label="Tautan aktivasi peserta" value="{{ ($base = \App\Services\SimpklPortalUrl::base(\App\Models\WhatsAppSetting::active()->public_url)) ? \App\Services\SimpklPortalUrl::activation($base, $participant->activation_token) : route('aktivasi.form', ['token'=>$participant->activation_token]) }}"><button type="button" class="btn btn-outline btn-small" data-copy-target="activation-url">Salin</button></div>
-            <p class="small-muted">Rahasia · {{ !$participant->activation_expires_at || $participant->activation_expires_at->isPast() ? 'Kedaluwarsa' : 'Berlaku sampai '.$timeLabel($participant->activation_expires_at) }}</p>
+            @if($activation854)
+              <div class="link854-box">
+                <div class="link854-mask">{{ \Illuminate\Support\Str::beforeLast($activation854, '/') }}/••••••••</div>
+                <input type="hidden" id="activation-url" value="{{ $activation854 }}">
+                <button class="btn btn-outline btn-small" type="button" data-copy-target="activation-url" aria-label="Salin tautan aktivasi lengkap">Salin</button>
+              </div>
+            @elseif($expired854)
+              <p class="small-muted">Tautan kedaluwarsa atau belum dibuat. Buat tautan baru untuk peserta ini.</p>
+            @else
+              <p role="alert" class="small-muted">Tautan belum tersedia. Minta pengelola memeriksa alamat HTTPS SIMPKL dan konfigurasi akun.</p>
+            @endif
+            <div class="link854-foot">
+              @if($activation854)<p class="small-muted">Rahasia · Berlaku sampai {{ $timeLabel($participant->activation_expires_at) }}</p>@endif
+              <form method="POST" action="{{ route('admin.pengajuan.renew-activation', $pengajuan) }}" data-confirm="Tautan sebelumnya akan langsung dibatalkan. Tautan pengganti tidak dikirim otomatis. Lanjutkan?" data-simpkl-dialog-title="Buat tautan aktivasi baru?" data-simpkl-dialog-confirm="Buat Tautan Baru">
+                @csrf
+                <input type="hidden" name="renew_activation" value="1">
+                <button type="submit" class="link854-renew">Buat Tautan Baru</button>
+              </form>
+            </div>
           </div>
         @endif
       </section>

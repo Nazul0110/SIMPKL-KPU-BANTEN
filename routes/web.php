@@ -69,6 +69,7 @@ Route::middleware(['auth', \App\Http\Middleware\BlockCompletedParticipant::class
         Route::get('/pengajuan/{pengajuan}', [AdminController::class, 'detail'])->name('pengajuan.show');
         Route::get('/pengajuan/{pengajuan}/surat', [AdminController::class, 'download'])->name('pengajuan.surat');
         Route::post('/pengajuan/{pengajuan}/keputusan', [AdminController::class, 'decide'])->name('pengajuan.decide');
+        Route::post('/pengajuan/{pengajuan}/perbarui-aktivasi', [AdminController::class, 'renewActivation'])->middleware('throttle:4,1,activation854')->name('pengajuan.renew-activation');
         Route::post('/pengajuan/{pengajuan}/kirim-ulang', [AdminController::class, 'resend'])->middleware('throttle:4,1')->name('pengajuan.resend');
         Route::patch('/peserta/{peserta}/periode', [\App\Http\Controllers\ParticipantPeriodController::class, 'update'])->name('peserta.periode');
         Route::get('/peserta', [\App\Http\Controllers\AdminParticipantMonitoringController::class, 'index'])->name('peserta');
@@ -128,6 +129,7 @@ Route::middleware(['auth', \App\Http\Middleware\BlockCompletedParticipant::class
         Route::post('/whatsapp/tes-koneksi', [\App\Http\Controllers\AdminWhatsAppController::class, 'check'])->middleware('throttle:8,1')->name('whatsapp.check');
         Route::post('/whatsapp/riwayat/arsipkan', [\App\Http\Controllers\AdminWhatsAppController::class, 'archiveHistory'])->middleware('throttle:2,1')->name('whatsapp.archive');
         Route::post('/whatsapp/riwayat/hapus-arsip', [\App\Http\Controllers\AdminWhatsAppController::class, 'clearArchive'])->middleware('throttle:2,1')->name('whatsapp.archive.clear');
+        Route::post('/whatsapp/penerima', [\App\Http\Controllers\AdminWhatsAppController::class, 'recipients'])->middleware('throttle:90,1,recipient854')->name('whatsapp.recipients');
         Route::post('/whatsapp/pesan-manual', [\App\Http\Controllers\AdminWhatsAppController::class, 'sendManual'])->middleware('throttle:3,1')->name('whatsapp.manual');
     });
     Route::prefix('peserta')->name('peserta.')->middleware(['role:peserta', 'password.ready'])->group(function () {

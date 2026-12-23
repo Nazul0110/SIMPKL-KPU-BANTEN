@@ -154,7 +154,7 @@
 </div>
 <script src="{{ asset('js/app.js') }}"></script>
 <script src="{{ asset('js/absen-pulang-v18.js') }}?v=7.5.1"></script>
-<script src="{{ asset('js/selfie-v20.js') }}?v=8.0.0"></script>
+<script src="{{ asset('js/selfie-v20.js') }}?v=8.6.0"></script>
 <script src="{{ asset('js/geolokasi-absensi-v22.js') }}?v=8.0.0"></script>
   <script src="{{ asset('js/simpkl-dialog-v48.js') }}?v=4.8.0"></script>
   <script src="{{ asset('js/simpkl-interface.js') }}?v=7254" defer></script>

@@ -10,55 +10,110 @@ final class WahaClient
 {
     public function base(): string
     {
-        $url = rtrim((string) config('simpkl.wa_pulang.url', 'http://127.0.0.1:3000'), '/');
-        if (!in_array($url, ['http://127.0.0.1:3000', 'http://localhost:3000'], true)) {
-            throw new RuntimeException('Alamat layanan WhatsApp harus menggunakan loopback server.');
+        $raw = config('simpkl.wa_pulang.url');
+        if (!is_string($raw)) throw new RuntimeException('WAHA_URL');
+        $url = trim($raw);
+        if (!preg_match('~\A(https?)://([a-z0-9.-]+)(?::([1-9][0-9]{0,4}))?/?\z~iD', $url, $parts)) {
+            throw new RuntimeException('WAHA_URL');
         }
-        return $url;
+        $scheme = strtolower($parts[1]);
+        $host = strtolower($parts[2]);
+        $port = $parts[3] ?? '';
+        if ($port !== '' && (int) $port > 65535) throw new RuntimeException('WAHA_URL');
+        $local = in_array($host, ['127.0.0.1', 'localhost'], true);
+        if (!$local && $scheme !== 'https') throw new RuntimeException('WAHA_HTTPS');
+        if (!$local && (!str_contains($host, '.') || str_ends_with($host, '.') ||
+            !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) ||
+            (preg_match('/^[0-9.]+$/D', $host) && !filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)))) {
+            throw new RuntimeException('WAHA_URL');
+        }
+        return $scheme.'://'.$host.($port !== '' ? ':'.$port : '');
     }
 
-    /**
-     * Key is read only on the server. The file is outside the public Laravel folder,
-     * and never returned to a view, browser or log. Legacy encrypted DB key remains fallback.
-     */
+    public function configuredSession(WhatsAppSetting $settings): string
+    {
+        $stored = (string) ($settings->session ?: 'default');
+        $session = config('simpkl.wa_pulang.session', $stored);
+        if (!is_string($session) || !preg_match('/^[A-Za-z0-9_-]{1,80}$/D', $session)) {
+            throw new RuntimeException('WAHA_SESSION');
+        }
+        if ($session !== $stored) throw new RuntimeException('WAHA_SESSION_CONFLICT');
+        return $session;
+    }
+
+    private function usableKey(#[\SensitiveParameter] mixed $value): string
+    {
+        if ($value === null || $value === '') return '';
+        if (!is_string($value) || !preg_match('/^[\x21-\x7E]{1,512}$/D', $value)) {
+            throw new RuntimeException('WAHA_KEY_FORMAT');
+        }
+        if (str_starts_with(strtolower($value), 'sha512:')) throw new RuntimeException('WAHA_KEY_HASH');
+        return $value;
+    }
+
+    public function credentials(WhatsAppSetting $settings): array
+    {
+        $url = $this->base();
+        $this->configuredSession($settings);
+        $key = $this->usableKey(config('simpkl.wa_pulang.api_key', ''));
+        if ($key !== '') return [$key, 'LARAVEL'];
+        if (config('app.env') !== 'local' || !in_array($url, ['http://127.0.0.1:3000', 'http://localhost:3000'], true)) {
+            return ['', 'NONE'];
+        }
+        $path = (string) config('simpkl.waha_env_path', 'C:\\SIMPKL-WAHA\\.env');
+        if ($path !== '' && !str_contains($path, '://') && !str_starts_with($path, '\\\\') && !str_starts_with($path, '//') && is_file($path) && is_readable($path)) {
+            try {
+                $values = \Dotenv\Dotenv::parse((string) @file_get_contents($path, false, null, 0, 131072));
+            } catch (\Throwable) {
+                throw new RuntimeException('WAHA_LOCAL_ENV');
+            }
+            $key = $this->usableKey(($values['WAHA_API_KEY_PLAIN'] ?? '') ?: ($values['WAHA_API_KEY'] ?? ''));
+            if ($key !== '') return [$key, 'LOCAL'];
+        }
+        try {
+            $stored = $settings->api_key_encrypted ?? '';
+        } catch (\Throwable) {
+            throw new RuntimeException('WAHA_KEY_FORMAT');
+        }
+        $key = $this->usableKey($stored);
+        return [$key, $key === '' ? 'NONE' : 'DATABASE'];
+    }
+
     public function effectiveApiKey(WhatsAppSetting $settings): string
     {
-        $configured = trim((string) config('simpkl.wa_pulang.api_key', ''));
-        if (app()->environment('production')) {
-            return strlen($configured) >= 16 && strlen($configured) <= 512 && !str_starts_with($configured, 'sha512:') ? $configured : '';
-        }
-        $configPath = (string) config('simpkl.waha_env_path', 'C:\\SIMPKL-WAHA\\.env');
-        if (is_file($configPath) && is_readable($configPath)) {
-            $lines = @file($configPath, FILE_IGNORE_NEW_LINES);
-            if (is_array($lines)) {
-                foreach (['WAHA_API_KEY_PLAIN', 'WAHA_API_KEY'] as $wanted) {
-                    foreach ($lines as $line) {
-                        if (!preg_match('/^\s*'.preg_quote($wanted, '/').'\s*=\s*(.*?)\s*$/', $line, $m)) continue;
-                        $raw = trim($m[1]);
-                        if (strlen($raw) >= 2 && (($raw[0] === '"' && substr($raw, -1) === '"') || ($raw[0] === "'" && substr($raw, -1) === "'"))) {
-                            $raw = substr($raw, 1, -1);
-                        }
-                        if (strlen($raw) >= 16 && strlen($raw) <= 512 && !str_starts_with($raw, 'sha512:')) return $raw;
-                    }
-                }
-            }
-        }
-        if (strlen($configured) >= 16 && strlen($configured) <= 512 && !str_starts_with($configured, 'sha512:')) return $configured;
-        return (string) ($settings->api_key_encrypted ?? '');
+        return $this->credentials($settings)[0];
     }
 
-    private function request(string $apiKey): \Illuminate\Http\Client\PendingRequest
+    private function request(#[\SensitiveParameter] string $apiKey): \Illuminate\Http\Client\PendingRequest
     {
-        if ($apiKey === '') throw new RuntimeException('Bot WhatsApp belum dikonfigurasi di server.');
-        return Http::withHeaders(['X-Api-Key' => $apiKey])->withOptions(['allow_redirects'=>false])->acceptJson()->timeout(7)->connectTimeout(3);
+        if ($this->usableKey($apiKey) === '') throw new RuntimeException('WAHA_KEY_MISSING');
+        return Http::withHeaders(['X-Api-Key' => $apiKey])
+            ->withOptions(['allow_redirects'=>false, 'verify'=>true])
+            ->acceptJson()->timeout(7)->connectTimeout(3);
     }
-    public function sessions(string $key): array
+
+    public function sessions(#[\SensitiveParameter] string $key): array
     {
         $response = $this->request($key)->get($this->base().'/api/sessions', ['all' => 'true']);
-        if (in_array($response->status(), [401,403], true)) throw new RuntimeException('WAHA_AUTH');
-        if (!$response->successful()) throw new RuntimeException('Server WAHA tidak tersedia.');
+        $code = $response->status();
+        if (in_array($code, [401,403], true)) throw new RuntimeException('WAHA_AUTH');
+        if ($code >= 300 && $code < 400) throw new RuntimeException('WAHA_REDIRECT');
+        if ($code === 404) throw new RuntimeException('WAHA_ENDPOINT');
+        if ($code === 429) throw new RuntimeException('WAHA_LIMIT');
+        if ($code >= 500) throw new RuntimeException('WAHA_SERVER');
+        if (!$response->successful()) throw new RuntimeException('WAHA_RESPONSE');
         $data = $response->json();
-        if (!is_array($data) || !array_is_list($data)) throw new RuntimeException('Respons WAHA tidak valid.');
+        if (!is_array($data) || !array_is_list($data) || !str_starts_with(ltrim($response->body()), '[')) {
+            throw new RuntimeException('WAHA_RESPONSE');
+        }
+        $seen = [];
+        foreach ($data as $item) {
+            if (!is_array($item) || !is_string($item['name'] ?? null) || $item['name'] === '' ||
+                !is_string($item['status'] ?? null) || $item['status'] === '' || isset($seen[$item['name']])) {
+                throw new RuntimeException('WAHA_RESPONSE');
+            }
+            $seen[$item['name']] = true;
+        }
         foreach ($data as &$row) {
             if (!is_array($row) || ($row['status']??'')!=='WORKING' || $this->numberFromSession($row)!==null || !is_string($row['name']??null)) continue;
             try {

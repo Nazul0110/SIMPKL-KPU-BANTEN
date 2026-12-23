@@ -3,7 +3,7 @@
 @push('simpkl_page_css')
 <link rel="stylesheet" href="{{ asset('css/simpkl-whatsapp-v652.css') }}?v=6.5.2">
 <link rel="stylesheet" href="{{ asset('css/simpkl-whatsapp-v654.css') }}?v=6.8.4.5">
-<link rel="stylesheet" href="{{ asset('css/simpkl-whatsapp-v655.css') }}?v=6.5.5">
+<link rel="stylesheet" href="{{ asset('css/simpkl-whatsapp-v655.css') }}?v=8.5.4">
 <style>
 #wa43-standard[hidden]{display:none!important}#wa43-standard{margin:0;white-space:normal;text-align:center}#wa43-editor-text{min-height:100px}#wa710-cancel-open[hidden],#wa6523-open[hidden]{display:none!important}
 #wa838-number-field[hidden],#wa6845-switch[hidden],.wa655-avatar [hidden]{display:none!important}.wa655-avatar{position:relative}.wa655-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wa43-preview{background:#eef2ed;color:#23352e;max-height:none;overflow:visible;padding:15px;line-height:1.6;font-size:13px}.wa43-preview strong{font-weight:700}.wa658-reason{display:block;font-size:11px;line-height:1.35;color:#98606a;margin-top:4px;max-width:180px;overflow-wrap:anywhere}.wa43-tokens button[hidden],.wa658-reason[hidden]{display:none!important}
@@ -72,6 +72,8 @@
  #wa43-panel-koneksi .wa6523-status{padding:12px}
 }
 @media(max-width:340px){#wa43-panel-notifikasi .wa43-rule{grid-template-columns:minmax(0,1fr);gap:4px}#wa43-panel-notifikasi .wa43-rule-controls{justify-content:flex-start}}
+#wa853-test[aria-busy="true"] svg{animation:wc854-rotate 1s linear infinite}
+@keyframes wc854-rotate{to{transform:rotate(360deg)}}
 </style>
 @endpush
 @section('content')
@@ -116,9 +118,11 @@
 </dialog>
 <form id="wa43-settings" method="POST" action="{{ route('admin.whatsapp.save') }}">
   @csrf
-  <section id="wa43-panel-koneksi" class="panel wa41-card wa43-panel" role="tabpanel" aria-labelledby="wa43-tab-koneksi" data-panel="koneksi">
-    <div class="wa43-panel-head"><h2>Profil WhatsApp</h2></div>
-    <div class="wa655-profile">
+  <section id="wa43-panel-koneksi" class="wa43-panel" role="tabpanel" aria-labelledby="wa43-tab-koneksi" data-panel="koneksi">
+    <div class="wc854">
+      <div class="panel wc854-account">
+        <div class="wm854-head"><h2>Akun pengirim</h2></div>
+        <div class="wa655-profile">
       <div class="wa655-avatar">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" @if($profilePicture) hidden @endif><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>
         @if($profilePicture)<img src="{{ $profilePicture }}" alt="Foto profil WhatsApp" referrerpolicy="no-referrer">@endif
@@ -126,7 +130,7 @@
       <div class="wa655-profile-info"><strong id="wa711-profile-name">{{ $profileName ?: ($connected ? 'Profil belum terbaca' : 'WhatsApp') }}</strong><span id="wa711-profile-number">{{ $setting->sender_number ? '+'.$setting->sender_number.($connected ? '' : ' — terakhir tersimpan') : 'Belum terhubung' }}</span></div>
       <button type="button" class="wa41-button wa41-secondary" id="wa655-open" @if(!$connected) disabled @endif>Edit Profil</button>
     </div>
-    <div class="wa41-fields wa43-connection-fields">
+        <div class="wa41-fields wa43-connection-fields">
       <div class="wa41-field">
         <label for="wa43-name">Nama Pengirim</label>
         <input id="wa43-name" name="display_name" type="text" maxlength="90" required value="{{ old('display_name', $setting->display_name ?: 'SIMPKL KPU Provinsi Banten') }}">
@@ -136,33 +140,40 @@
         <select id="wa43-number" name="sender_session" aria-label="Nomor pengirim tertaut"><option value="{{ $setting->session }}" selected>{{ $setting->sender_number ? '+'.$setting->sender_number.($connected ? '' : ' — terakhir tersimpan') : 'Belum terhubung' }}</option></select>
       </div>
     </div>
-    <div id="wa659-note" class="wa43-connection-note" role="status" @if($connected) hidden @endif>{{ $connected ? '' : ($notice ?: 'Nomor WhatsApp perlu dihubungkan.') }}</div>
-    @php
-      $gatewayLabels=['READY'=>'Aktif','UNCONFIGURED'=>'Belum siap','AUTH_FAILED'=>'Perlu pemeriksaan','UNAVAILABLE'=>'Tidak tersedia','CHECKING'=>'Memeriksa'];
-      $schedulerLabels=['ACTIVE'=>'Berjalan','STALE'=>'Tidak terpantau','UNKNOWN'=>'Belum terpantau'];
-    @endphp
-    <div class="wa6523-status">
-      <h3>Status Layanan</h3>
-      <div class="wa6523-grid">
-        <div><span>Layanan WhatsApp</span><strong data-wa6523="gateway" data-ok="{{ $gateway==='READY' ? '1' : ($gateway==='CHECKING' ? 'pending' : '0') }}">{{ $gatewayLabels[$gateway] ?? 'Tidak tersedia' }}</strong></div>
-        <div><span>Koneksi Nomor</span><strong data-wa6523="number" data-ok="{{ $connected ? '1' : ($gateway==='CHECKING' ? 'pending' : '0') }}">{{ $disconnectPending ? 'Memutuskan koneksi' : ($pairToken ? 'Menghubungkan' : ($connected ? 'Terhubung' : 'Memeriksa koneksi')) }}</strong></div>
-        <div><span>Layanan Otomatis</span><strong data-wa6523="scheduler" data-ok="{{ $scheduler==='ACTIVE' ? '1' : '0' }}">{{ $schedulerLabels[$scheduler] ?? 'Belum terpantau' }}</strong></div>
-        <div><span>Notifikasi Otomatis</span><strong data-wa6523="enabled">{{ $setting->enabled ? 'Diaktifkan' : 'Nonaktif' }}</strong></div>
-      </div>
-    </div>
-    <label class="wa43-master" for="wa43-enabled">
-      <input type="checkbox" id="wa43-enabled" name="enabled" value="1" @checked(old('enabled', $setting->enabled))>
-      <span><strong>Notifikasi otomatis</strong></span>
-    </label>
-    <label class="wa43-master wa655-contact" for="wa655-contact">
-      <input type="checkbox" id="wa655-contact" name="send_contact_card" value="1" @checked(old('send_contact_card', $contactEnabled))>
-      <span><strong>Kirim kartu kontak saat pendaftaran</strong></span>
-    </label>
-    <div class="wa43-actions">
-      <button type="submit" class="wa41-button wa41-primary">Simpan Pengaturan</button>
-      <button type="button" id="wa654-open" @disabled($disconnectPending || $gateway==='CHECKING') class="wa41-button wa41-secondary">{{ $connected ? 'Ganti Nomor' : 'Hubungkan Nomor' }}</button>
+        <div class="wc854-actions"><button type="button" id="wa654-open" @disabled($disconnectPending || $gateway==='CHECKING') class="wa41-button wa41-secondary">{{ $connected ? 'Ganti Nomor' : 'Hubungkan Nomor' }}</button>
       <button type="button" id="wa710-cancel-open" class="wa41-button wa41-secondary wa6523-disconnect" @if(!$pairToken) hidden @endif>Batalkan Penautan</button>
-      <button type="button" id="wa6523-open" @disabled($gateway==='CHECKING') class="wa41-button wa41-secondary wa6523-disconnect" @if(!$setting->sender_number && !$actualNumber && !$pairToken) hidden @endif>Putuskan Koneksi</button>
+      <button type="button" id="wa6523-open" @disabled($gateway==='CHECKING') class="wa41-button wa41-secondary wa6523-disconnect" @if(!$setting->sender_number && !$actualNumber && !$pairToken) hidden @endif>Putuskan Koneksi</button></div>
+      </div>
+      <div class="panel wc854-health">
+        <div class="wm854-head">
+          <h2>Status pengiriman</h2><button type="button" id="wa853-test" class="wa41-button wa41-secondary" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 8a8 8 0 0 1 14-1l1 5M4 12l1 5a8 8 0 0 0 14-1"/></svg>
+          <span>Periksa koneksi</span>
+        </button>
+        </div>
+        <div class="wc854-states">
+          <div class="wc854-readout"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="m8 11 3 3 5-6"/></svg><span>Layanan pesan</span><strong data-wa6523="gateway" data-ok="pending">Memeriksa</strong></div>
+          <div class="wc854-readout"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2M10 5h4"/></svg><span>Nomor WhatsApp</span><strong data-wa6523="number" data-ok="pending">Memeriksa</strong></div>
+          <div class="wc854-readout"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.2"/></svg><span>Pengiriman terjadwal</span><strong data-wa6523="scheduler" data-ok="{{ $scheduler==='ACTIVE' ? '1' : 'pending' }}">{{ $scheduler==='ACTIVE' ? 'Berjalan' : 'Belum terpantau' }}</strong></div>
+          <div class="wc854-readout"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8ZM10 21h4"/></svg><span>Notifikasi otomatis</span><strong data-wa6523="enabled" data-ok="{{ $setting->enabled ? '1' : 'pending' }}">{{ $setting->enabled ? 'Aktif' : 'Nonaktif' }}</strong></div>
+        </div>
+        <p id="wa853-time" role="status" aria-live="polite">Memeriksa koneksi…</p>
+        <div id="wa659-note" class="wa43-connection-note" role="status" @if($connected) hidden @endif>{{ $connected ? '' : ($notice ?: 'Nomor WhatsApp perlu dihubungkan.') }}</div>
+      </div>
+      <div class="panel wc854-options">
+        <div class="wm854-head"><h2>Preferensi pengiriman</h2></div>
+        <div class="wc854-switches">
+          <label for="wa43-enabled">
+            <span><strong>Notifikasi otomatis</strong><small>Kirim pemberitahuan sesuai jenis pesan yang aktif di tab Notifikasi.</small></span>
+            <input type="checkbox" role="switch" id="wa43-enabled" name="enabled" value="1" @checked(old('enabled', $setting->enabled))>
+          </label>
+          <label for="wa655-contact">
+            <span><strong>Kartu kontak pengirim</strong><small>Sertakan kontak WhatsApp instansi saat peserta mendaftar.</small></span>
+            <input type="checkbox" role="switch" id="wa655-contact" name="send_contact_card" value="1" @checked(old('send_contact_card', $contactEnabled))>
+          </label>
+        </div>
+        <div class="wc854-save"><span id="wc854-dirty" role="status" hidden>Perubahan belum disimpan.</span><button type="submit" class="wa41-button wa41-primary">Simpan Pengaturan</button></div>
+      </div>
     </div>
   </section>
 
@@ -226,24 +237,60 @@
 </form>
 
 <section id="wa43-panel-manual" class="wa43-panel" role="tabpanel" aria-labelledby="wa43-tab-manual" data-panel="manual" hidden>
-  <div class="wa43-manual-grid activity-manual-single">
-    <section class="panel wa41-card">
-      <div class="wa43-panel-head activity-source-heading"><h2>Kirim Pesan</h2><a class="activity-source-link" href="{{ route('admin.aktivitas', ['tab'=>'whatsapp']) }}">Riwayat Pengiriman <span aria-hidden="true">→</span></a></div>
-      <form method="POST" action="{{ route('admin.whatsapp.manual') }}">
+  <div class="wm854" id="wm854" data-source="{{ route('admin.whatsapp.recipients') }}">
+    <section class="panel wm854-directory">
+      <div class="wm854-head">
+        <h2>Pilih penerima</h2>
+        <button id="wm-reset" type="button" class="wm854-link" disabled>Atur ulang</button>
+      </div>
+      <div class="wm854-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg>
+        <input id="wm-search" type="search" aria-label="Cari peserta berdasarkan nama, NIM, NISN atau instansi" placeholder="Cari nama, NIM/NISN, atau instansi" maxlength="100" autocomplete="off">
+      </div>
+      <div class="wm854-filters">
+        <label for="wm-type">Jenis kegiatan
+          <select id="wm-type"><option value="">Semua kegiatan</option><option value="Magang">Magang</option><option value="PKL">PKL</option></select>
+        </label>
+        <label for="wm-status">Status peserta
+          <select id="wm-status"><option value="">Semua status</option><option value="berlangsung">Berlangsung</option><option value="belum_mulai">Belum mulai</option><option value="selesai">Selesai</option><option value="menunggu">Menunggu verifikasi</option><option value="revisi">Perlu revisi</option><option value="ditolak">Ditolak</option></select>
+        </label>
+      </div>
+      <div class="wm854-listhead">
+        <span id="wm-count" role="status" aria-live="polite">Memuat penerima…</span>
+        <button type="button" class="wm854-link" id="wm-write" hidden>Tulis pesan ↓</button>
+        <button type="button" class="wm854-link" id="wm-retry" hidden>Coba lagi</button>
+      </div>
+      <div id="wm-list" role="radiogroup" aria-label="Daftar penerima" aria-busy="true"></div>
+      <nav id="wm-pager" aria-label="Halaman penerima" hidden>
+        <button type="button" class="wm-page" id="wm-prev" aria-label="Halaman sebelumnya">Sebelumnya</button>
+        <span id="wm-page"></span>
+        <button type="button" class="wm-page" id="wm-next" aria-label="Halaman berikutnya">Berikutnya</button>
+      </nav>
+      <noscript>Aktifkan JavaScript untuk mencari penerima.</noscript>
+    </section>
+    <section class="panel wm854-compose">
+      <div class="wm854-head"><h2>Kirim pesan</h2><a class="wm854-link" href="{{ route('admin.aktivitas', ['tab'=>'whatsapp']) }}">Riwayat pengiriman <span aria-hidden="true">→</span></a></div>
+      <form id="wm-form" method="POST" action="{{ route('admin.whatsapp.manual') }}" autocomplete="off">
         @csrf
-        <div class="wa41-field"><label for="wa43-recipient">Penerima</label>
-          <select id="wa43-recipient" name="pengajuan_id" required>
-            <option value="">Pilih peserta</option>
-            @foreach($peserta as $p)
-              <option value="{{ $p->id }}" @selected(old('pengajuan_id') == $p->id)>{{ $p->nama }} — {{ $p->jenis }}</option>
-            @endforeach
-          </select>
+        <input type="hidden" name="pengajuan_id" id="wa43-recipient" value="">
+        <input type="hidden" name="recipient_proof" id="wm-proof" value="">
+        <div class="wm854-label">Penerima</div>
+        <div id="wm-recipient" aria-live="polite">
+          <div id="wm-empty">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+            Pilih satu peserta dari daftar.
+          </div>
+          <div id="wm-selected" hidden><div><strong id="wm-name"></strong><span id="wm-details"></span><span id="wm-destination"></span></div>
+            <button type="button" class="wm854-link" id="wm-change">Ganti</button>
+          </div>
         </div>
-        <div class="wa41-field"><label for="wa43-manual-message">Pesan</label>
-          <textarea id="wa43-manual-message" name="pesan" rows="5" maxlength="1000" required placeholder="Tulis pesan untuk peserta...">{{ old('pesan') }}</textarea>
-        </div>
-        <label class="wa41-confirm"><input type="checkbox" name="konfirmasi" value="1" required> Penerima dan isi pesan sudah diperiksa.</label>
-        <button type="submit" class="wa41-button wa41-primary">Kirim Pesan</button>
+        <div class="wm854-msghead"><label class="wm854-label" for="wa43-manual-message">Pesan</label><span id="wm-count-text">0 / 1.000</span></div>
+        <textarea id="wa43-manual-message" name="pesan" rows="7" maxlength="1000" minlength="3" required placeholder="Tulis pesan untuk peserta…">{{ is_string(old('pesan')) ? old('pesan') : '' }}</textarea>
+        <label class="wm854-agree"><input id="wm-confirm" type="checkbox" name="konfirmasi" value="1" required disabled><span>Saya sudah memeriksa penerima dan isi pesan.</span></label>
+        <button id="wm-send" type="submit" class="wa41-button wa41-primary" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg>
+          <span>Kirim Pesan</span>
+        </button>
       </form>
     </section>
   </div>
@@ -322,19 +369,24 @@
     if(!tabs.some(t=>t.dataset.tab===name)) name='koneksi';
     for(const t of tabs){const selected=t.dataset.tab===name;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;if(focus&&selected)t.focus();}
     for(const p of panels)p.hidden=p.dataset.panel!==name;
-    try{sessionStorage.setItem('simpkl-wa-tab',name)}catch(_e){}
+    try{
+      sessionStorage.setItem('simpkl-wa-tab',name);
+      const uri=new URL(window.location.href);
+      uri.searchParams.set('tab',name);
+      history.replaceState(history.state,'',uri);
+    }catch(_e){}
   }
   const query=new URLSearchParams(location.search);
   const requested=query.get('tab');
   let last='koneksi';try{last=sessionStorage.getItem('simpkl-wa-tab')||'koneksi'}catch(_e){}
-  @if($errors->has('pesan') || $errors->has('pengajuan_id') || $errors->has('konfirmasi'))
+  @if($errors->has('recipient_proof') || $errors->has('pesan') || $errors->has('pengajuan_id') || $errors->has('konfirmasi'))
     last='manual';
-  @elseif($errors->has('profile_name') || $errors->has('profile_number') || $errors->has('profile_photo') || $errors->has('profile_confirm'))
+  @elseif($errors->has('display_name') || $errors->has('sender_session') || $errors->has('enabled') || $errors->has('send_contact_card') || $errors->has('profile_name') || $errors->has('profile_number') || $errors->has('profile_photo') || $errors->has('profile_confirm'))
     last='koneksi';
   @elseif($errors->any())
     last='notifikasi';
   @endif
-  activateTab(requested||last,false);
+  activateTab(@json($errors->any()) ? last : (requested||last),false);
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>activateTab(t.dataset.tab,false));t.addEventListener('keydown',e=>{
     let next=null;if(e.key==='ArrowRight') next=tabs[(i+1)%tabs.length];
     if(e.key==='ArrowLeft') next=tabs[(i+tabs.length-1)%tabs.length];
@@ -363,7 +415,6 @@
     const signedOpening=current?.dataset.type==='absensi_dibuka'&&last.toLowerCase()===name.toLowerCase();
     if(value&&!signedOpening&&first.toLowerCase()!==name.toLowerCase())value=name+'\n\n'+value;
     preview.replaceChildren();
-    // Only text nodes and strong elements; no HTML from the message is interpreted.
     for(const part of value.split(/(\*[^*\n]+\*)/g)){
       if(/^\*[^*\n]+\*$/.test(part)){const strong=document.createElement('strong');strong.textContent=part.slice(1,-1);preview.append(strong);}
       else preview.append(document.createTextNode(part));
@@ -415,7 +466,7 @@
 </script>
 
 <script src="{{ asset('js/simpkl-wa-pair-v654.js') }}?v=8.3.9" defer></script>
-<script src="{{ asset('js/simpkl-wa-connection-v6843.js') }}?v=8.4.0" defer></script>
+<script src="{{ asset('js/simpkl-wa-connection-v6843.js') }}?v=8.5.4" defer></script>
 <script>
 (()=>{
   const dialog=document.getElementById('wa6523-disconnect');

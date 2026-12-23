@@ -23,7 +23,6 @@ class AdminWhatsAppController extends Controller
         if (request()->query('riwayat') === 'arsip') {
             return redirect()->route('admin.aktivitas', ['tab'=>'whatsapp', 'arsip'=>'arsip']);
         }
-        // Render saved configuration only; the status endpoint is the single live reader.
         $setting = WhatsAppSetting::active();
         $pending=WhatsAppPairingState::read();
         $disconnectPending=WhatsAppConnectionReconciliation::disconnectPending(Cache::store('file'))!==null;
@@ -57,7 +56,6 @@ class AdminWhatsAppController extends Controller
             'rules' => WhatsAppNotificationRule::query()->get()->keyBy('type'),
             'legacyTypes' => WhatsAppNotificationCatalog::legacyTypes(),
             'timeTypes' => WhatsAppNotificationCatalog::timeTypes(),
-            'peserta' => PengajuanMagang::whereNotNull('consent_at')->latest()->limit(150)->get(['id', 'nama', 'kode', 'jenis', 'whatsapp']),
         ]);
     }
 
@@ -133,10 +131,9 @@ class AdminWhatsAppController extends Controller
     public function connectionStatus(\App\Services\WahaRecovery $recovery, WhatsAppConnectionReconciliation $reconciliation)
     {
         if (request()->query('profile')==='1') return $this->connectionProfile(app(WahaClient::class),$recovery);
-        $result=$reconciliation->reconcile();
+        $result=request()->query('probe')==='1' ? 'PROBE' : $reconciliation->reconcile();
         $setting=WhatsAppSetting::active();
         $state=$recovery->state($setting);
-        // Do not publish a stale observation if an admin changed the sender during a slow request.
         $latest=WhatsAppSetting::active();
         if ($latest->id!==$setting->id || $latest->session!==$setting->session || $latest->sender_number!==$setting->sender_number) {
             $state=['state'=>'OFFLINE','connected'=>false,'gateway'=>'CHECKING'];
@@ -154,7 +151,6 @@ class AdminWhatsAppController extends Controller
         return response()->json($state + ['scheduler'=>$this->schedulerStatus(),'pair_token'=>WhatsAppPairingState::token($pending),'saved_number'=>$setting->sender_number,'enabled'=>$setting->enabled])->header('Cache-Control','no-store, private');
     }
 
-    // Profile is deliberately optional and never changes the connection status.
     public function connectionProfile(WahaClient $client, \App\Services\WahaRecovery $recovery)
     {
         $setting=WhatsAppSetting::active();
@@ -282,18 +278,88 @@ class AdminWhatsAppController extends Controller
         return $rules;
     }
 
+    private function recipientProof(PengajuanMagang $participant, string $number): string
+    {
+        return hash_hmac('sha256', 'manual|'.$participant->getKey().'|'.$number.'|'.$participant->nis_nim, config('app.key'));
+    }
+
+    public function recipients(Request $request)
+    {
+        $data = $request->validate([
+            'q' => ['nullable','string','max:100'],
+            'jenis' => ['nullable','in:Magang,PKL'],
+            'status' => ['nullable','in:berlangsung,selesai,belum_mulai,menunggu,revisi,ditolak'],
+            'page' => ['sometimes','integer','min:1','max:1000000'],
+        ]);
+        $today = now('Asia/Jakarta')->toDateString();
+        $query = PengajuanMagang::query()->whereNotNull('consent_at')
+            ->whereNotNull('whatsapp')->where('whatsapp', '<>', '');
+        if (!empty($data['jenis'])) $query->where('jenis', $data['jenis']);
+        $status = $data['status'] ?? '';
+        if (in_array($status, ['berlangsung', 'selesai', 'belum_mulai'], true)) {
+            $query->where('status', 'diterima');
+            if ($status === 'berlangsung') $query->where('tanggal_mulai','<=',$today)->where('tanggal_selesai','>=',$today);
+            if ($status === 'selesai') $query->where('tanggal_selesai','<',$today);
+            if ($status === 'belum_mulai') $query->where('tanggal_mulai','>',$today);
+        } elseif ($status !== '') {
+            $query->where('status', $status);
+        }
+        $keyword = trim((string) ($data['q'] ?? ''));
+        if ($keyword !== '') {
+            $pattern = '%'.strtr(mb_strtolower($keyword), ['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
+            $query->where(function ($q) use ($pattern) {
+                $q->whereRaw("LOWER(nama) LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereRaw("LOWER(nis_nim) LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereRaw("LOWER(instansi_pendidikan) LIKE ? ESCAPE '!'", [$pattern]);
+            });
+        }
+        $pages = $query->orderBy('nama')->orderBy('id')->paginate(6,
+            ['id','nama','jenis','nis_nim','instansi_pendidikan','whatsapp','status','tanggal_mulai','tanggal_selesai'],
+            'page', (int) ($data['page'] ?? 1));
+        $rows = $pages->getCollection()->map(function ($participant) use ($today) {
+            $number = \App\Support\IndonesianPhone::normalize($participant->whatsapp);
+            $status = match ($participant->status) {
+                'diterima' => $participant->tanggal_mulai?->toDateString() > $today ? 'Belum mulai'
+                    : ($participant->tanggal_selesai?->toDateString() < $today ? 'Selesai' : 'Berlangsung'),
+                'menunggu' => 'Menunggu verifikasi',
+                'revisi' => 'Perlu revisi',
+                'ditolak' => 'Ditolak',
+                default => 'Belum diketahui',
+            };
+            return [
+                'id' => (string) $participant->id,
+                'nama' => (string) $participant->nama,
+                'nomorInduk' => (string) $participant->nis_nim,
+                'instansi' => (string) $participant->instansi_pendidikan,
+                'jenis' => (string) $participant->jenis,
+                'status' => $status,
+                'tujuan' => $number ? '+62 •••• •••• '.substr($number, -4) : 'Nomor tidak valid',
+                'proof' => $number ? $this->recipientProof($participant, $number) : null,
+            ];
+        });
+        return response()->json(['items'=>$rows,'total'=>$pages->total(),'page'=>$pages->currentPage(),
+            'pages'=>$pages->lastPage(),'from'=>$pages->firstItem(),'to'=>$pages->lastItem()])
+            ->header('Cache-Control','private, no-store');
+    }
+
     public function sendManual(Request $request, WahaNotifications $wa)
     {
         $data = $request->validate([
             'pengajuan_id' => ['required', 'integer', 'exists:pengajuan_magang,id'],
+            'recipient_proof' => ['required','string','size:64'],
             'pesan' => ['required', 'string', 'min:3', 'max:1000'],
             'konfirmasi' => ['accepted'],
         ]);
         $pengajuan = PengajuanMagang::findOrFail($data['pengajuan_id']);
-        if (!$pengajuan->consent_at) return back()->with('error', 'Penerima belum menyetujui notifikasi WhatsApp.');
+        if (!$pengajuan->consent_at) return redirect()->route('admin.whatsapp', ['tab'=>'manual'])->with('error', 'Penerima belum menyetujui notifikasi WhatsApp.');
+        $number = \App\Support\IndonesianPhone::normalize($pengajuan->whatsapp);
+        if (!$number || !hash_equals($this->recipientProof($pengajuan, $number), $data['recipient_proof'])) {
+            return redirect()->route('admin.whatsapp', ['tab'=>'manual'])->withInput($request->only('pesan'))
+                ->with('error', 'Data penerima berubah. Periksa dan pilih kembali penerima sebelum mengirim.');
+        }
         try { $log = $wa->manual($pengajuan, trim($data['pesan'])); }
-        catch (\Throwable $e) { return back()->with('error', 'Pesan gagal dikirim. Silakan periksa status layanan WhatsApp.'); }
-        return back()->with($log->status === 'terkirim_ke_api' ? 'success' : 'error',
+        catch (\Throwable $e) { return redirect()->route('admin.whatsapp', ['tab'=>'manual'])->with('error', 'Pesan gagal dikirim. Silakan periksa status layanan WhatsApp.'); }
+        return redirect()->route('admin.whatsapp', ['tab'=>'manual'])->with($log->status === 'terkirim_ke_api' ? 'success' : 'error',
             $log->status === 'terkirim_ke_api'
                 ? 'Pesan diterima layanan pengiriman. Status penerimaan akan diperbarui secara otomatis.'
                 : 'Pengiriman gagal. Periksa koneksi dan riwayat pesan.');

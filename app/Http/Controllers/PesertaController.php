@@ -60,12 +60,12 @@ class PesertaController extends Controller
         $this->canAttend($request);
         $request->validate([
             'foto_masuk' => ['required', 'file', 'image', 'mimes:jpeg,jpg,png,webp',
-                'max:2048', 'dimensions:min_width=240,min_height=240'],
+                'max:2048', 'dimensions:min_width=120,min_height=120,max_width=2048,max_height=2048'],
         ], [
             'foto_masuk.required' => 'Foto selfie wajib diambil saat absen masuk.',
             'foto_masuk.image' => 'Foto tidak valid. Ambil ulang foto selfie.',
             'foto_masuk.max' => 'Ukuran foto maksimal 2 MB.',
-            'foto_masuk.dimensions' => 'Resolusi foto terlalu kecil.',
+            'foto_masuk.dimensions' => 'Resolusi foto tidak sesuai. Buka kembali kamera dan ambil foto baru.',
         ]);
         $user = $request->user()->load('pengajuan');
         $geo = $request->attributes->get('simpkl_geolokasi');
@@ -78,6 +78,7 @@ class PesertaController extends Controller
             return back()->with('error', 'Batas Absen Masuk berakhir pukul '.$aturan['batas'].'. Anda tetap dapat Absen Pulang sebagai Lupa Absen Masuk.');
         }
 
+        \App\Services\AttendanceFaceCheck::validate($request->file('foto_masuk'), 'foto_masuk');
         $path = $request->file('foto_masuk')->store('absensi-masuk', 'local');
         if (!$path) return back()->with('error', 'Foto gagal disimpan. Silakan coba lagi.');
         try {
@@ -131,7 +132,7 @@ class PesertaController extends Controller
     {
         $this->canAttend($request);
         $request->validate([
-            'foto_pulang' => ['required', 'file', 'image', 'mimes:jpeg,jpg', 'max:2048', 'dimensions:min_width=240,min_height=240,max_width=2048,max_height=2048'],
+            'foto_pulang' => ['required', 'file', 'image', 'mimes:jpeg,jpg', 'max:2048', 'dimensions:min_width=120,min_height=120,max_width=2048,max_height=2048'],
         ], [
             'foto_pulang.required' => 'Ambil foto sebelum absen pulang.',
             'foto_pulang.image' => 'Foto tidak valid. Ambil ulang foto.',
@@ -141,6 +142,7 @@ class PesertaController extends Controller
         ]);
         $geo = $request->attributes->get('simpkl_geolokasi');
         $now = now();
+        \App\Services\AttendanceFaceCheck::validate($request->file('foto_pulang'), 'foto_pulang');
         $path = null;
         try {
         $hasil = DB::transaction(function () use ($request, $now, $jadwal, $geo, &$path) {
@@ -294,15 +296,55 @@ class PesertaController extends Controller
 
     public function riwayat(Request $request)
     {
-        $list = Absensi::where('user_id', $request->user()->id)->latest('tanggal')->paginate(20);
-        $reportDates = LaporanHarian::where('user_id',$request->user()->id)->whereIn('tanggal',$list->getCollection()->map(fn ($a) => $a->tanggal->toDateString()))->get()->keyBy(fn ($r) => $r->tanggal->toDateString());
-        $reports = LaporanHarian::where('user_id',$request->user()->id)->whereNotExists(function ($q) {
-            $q->selectRaw('1')->from('absensi')->whereColumn('absensi.user_id','laporan_harian.user_id')->whereColumn('absensi.tanggal','laporan_harian.tanggal')->whereNotNull('absensi.jam_pulang');
-        })->when($request->user()->pengajuan?->status === 'diterima' && $request->user()->pengajuan->tanggal_mulai && $request->user()->pengajuan->tanggal_selesai && $request->user()->pengajuan->tanggal_mulai->lte($request->user()->pengajuan->tanggal_selesai), function ($q) use ($request) {
-            $p = $request->user()->pengajuan;
-            $q->where(fn ($query) => $query->where('tanggal','<',$p->tanggal_mulai->toDateString())->orWhere('tanggal','>',$p->tanggal_selesai->toDateString()));
-        })->latest('tanggal')->paginate(10,['*'],'laporan_page');
-        return view('peserta.riwayat', compact('list','reports','reportDates'));
+        $participant = $request->user()->loadMissing('pengajuan');
+        $placement = $participant->pengajuan;
+        $entries = Absensi::query()->where('user_id', $participant->id);
+        $archive = LaporanHarian::query()->where('user_id', $participant->id)
+            ->whereNotExists(function ($q) {
+                $q->selectRaw('1')->from('absensi')->whereColumn('absensi.user_id', 'laporan_harian.user_id')
+                    ->whereColumn('absensi.tanggal', 'laporan_harian.tanggal')->whereNotNull('absensi.jam_pulang');
+            });
+        if ($placement?->status === 'diterima' && $placement->tanggal_mulai && $placement->tanggal_selesai
+            && $placement->tanggal_mulai->lte($placement->tanggal_selesai)) {
+            $archive->where(fn ($q) => $q->where('tanggal', '<', $placement->tanggal_mulai->toDateString())
+                ->orWhere('tanggal', '>', $placement->tanggal_selesai->toDateString()));
+        }
+
+        $months = collect();
+        foreach ([$entries, $archive] as $source) {
+            $dates = (clone $source)->toBase()->selectRaw('SUBSTR(tanggal, 1, 7) as period_key')->distinct()->pluck('period_key');
+            foreach ($dates as $date) {
+                if (is_string($date) && preg_match('/^[1-9][0-9]{3}-(0[1-9]|1[0-2])$/D', $date)) {
+                    $months->put($date, \Illuminate\Support\Carbon::parse($date.'-01', 'Asia/Jakarta')->locale('id')->translatedFormat('F Y'));
+                }
+            }
+        }
+        $months = $months->sortKeysDesc();
+        $period = $request->query('periode');
+        $period = is_string($period) && $months->has($period) ? $period : '';
+        if ($period !== '') {
+            $from = $period.'-01';
+            $until = \Illuminate\Support\Carbon::parse($from, 'Asia/Jakarta')->addMonth()->toDateString();
+            foreach ([$entries, $archive] as $source) $source->where('tanggal', '>=', $from)->where('tanggal', '<', $until);
+        }
+
+        $pageOf = static function ($query, string $key) use ($request) {
+            $input = $request->query($key);
+            $page = is_scalar($input) && preg_match('/^[1-9][0-9]{0,5}$/D', (string) $input) ? (int) $input : 1;
+            $ordered = $query->orderByDesc('tanggal')->orderByDesc('id');
+            $result = (clone $ordered)->paginate(5, ['*'], $key, $page);
+            if ($page > $result->lastPage()) $result = $ordered->paginate(5, ['*'], $key, $result->lastPage());
+            return $result;
+        };
+        $list = $pageOf($entries, 'page');
+        $reports = $pageOf($archive, 'laporan_page');
+        $params = $period !== '' ? ['periode'=>$period] : [];
+        $list->appends($params)->fragment('rh86-history');
+        $reports->appends($params + ['page'=>$list->currentPage()])->fragment('rh86-archive');
+        $reportDates = LaporanHarian::query()->where('user_id', $participant->id)
+            ->whereIn(DB::raw('DATE(tanggal)'), $list->getCollection()->map(fn ($row) => $row->tanggal->toDateString()))
+            ->get()->keyBy(fn ($row) => $row->tanggal->toDateString());
+        return view('peserta.riwayat', compact('list','reports','reportDates','months','period','participant','placement'));
     }
 
     /** Foto kegiatan hanya boleh diakses oleh peserta pemilik absensi. */

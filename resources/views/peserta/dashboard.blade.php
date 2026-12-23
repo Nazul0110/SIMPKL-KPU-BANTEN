@@ -1,6 +1,8 @@
 @extends('layouts.dashboard')
 @section('title','Dashboard Peserta')
 @push('simpkl_page_css')
+<link rel="stylesheet" href="{{ asset('css/simpkl-kehadiran-v860.css') }}?v=8.6.0">
+<script id="fc86-detector" src="{{ url('js/simpkl-deteksi-v860.js') }}?v=8.6.0" data-model="{{ url('js/simpkl-wajah-v860.bin') }}?v=8.6.0" defer></script>
 <link rel="stylesheet" href="{{ asset('css/izin-v24.css') }}?v=2.4.0">
 <link rel="stylesheet" href="{{ asset('css/monitoring-v63.css') }}?v=6.3.0">
 <link rel="stylesheet" href="{{ asset('css/laporan-harian-v636.css') }}?v=6.3.6">
@@ -122,11 +124,17 @@
         </div>
         <div class="simpkl-selfie-frame">
           <video id="simpkl-selfie-video" autoplay muted playsinline></video>
+          <div id="fc86-guide" aria-hidden="true"><span></span></div>
           <img id="simpkl-selfie-pratinjau" alt="Pratinjau foto absensi" hidden>
+        </div>
+        <div id="fc86-hint" role="status" aria-live="polite" aria-atomic="true">
+          <i aria-hidden="true"></i>
+          <div><strong id="fc86-title">Menyiapkan kamera</strong><span id="fc86-detail">Pastikan hanya wajah Anda yang terlihat.</span></div>
         </div>
         <p id="simpkl-selfie-error" class="simpkl-selfie-error" role="alert" hidden></p>
         <div class="simpkl-selfie-actions">
-          <button type="button" id="simpkl-selfie-ambil" class="btn btn-red btn-full" disabled>Ambil Foto</button>
+          <button type="button" id="fc86-retry" class="btn btn-outline btn-full" hidden>Coba Lagi</button>
+          <button type="button" id="simpkl-selfie-ambil" aria-describedby="fc86-hint" class="btn btn-red btn-full" disabled>Ambil Foto</button>
           <button type="button" id="simpkl-selfie-ulang" class="btn btn-outline btn-full" hidden>Foto Ulang</button>
           <button type="button" id="simpkl-selfie-kirim" class="btn btn-red btn-full" hidden>Kirim Absen Masuk</button>
         </div>

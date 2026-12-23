@@ -16,13 +16,13 @@ Sistem ini mengintegrasikan proses pendaftaran, verifikasi pengajuan, pengelolaa
 | Modul | Fungsi |
 |---|---|
 | Administrasi Peserta | Pendaftaran, verifikasi pengajuan, dan pengelolaan data peserta. |
-| Kehadiran | Absensi masuk dan pulang berbasis foto serta geolokasi. |
+| Kehadiran | Absensi masuk dan pulang dengan deteksi wajah pada foto, pemeriksaan lokasi, dan riwayat per bulan. |
 | Monitoring Absensi | Pemantauan status kehadiran dan bukti foto peserta. |
 | Pengajuan Izin | Pengelolaan dan verifikasi permohonan izin peserta. |
 | Kalender Kerja | Pengaturan jadwal kegiatan, hari kerja, dan hari libur. |
 | Pelaporan | Pengelolaan laporan kegiatan dan rekapitulasi kehadiran. |
 | Sertifikat | Penerbitan sertifikat dengan kode QR verifikasi. |
-| Notifikasi | Penyampaian informasi dan aktivasi akun melalui WhatsApp. |
+| Notifikasi | Pengiriman tautan aktivasi dan pesan WhatsApp dengan filter penerima. |
 | Aktivitas Sistem | Pencatatan aktivitas operasional aplikasi. |
 
 ## Hak Akses
@@ -36,7 +36,7 @@ Administrator bertanggung jawab atas pengelolaan administrasi dan pemantauan keg
 | Komponen | Teknologi |
 |---|---|
 | Framework | Laravel 12 |
-| Bahasa Pemrograman | PHP |
+| Bahasa Pemrograman | PHP dengan GD yang mendukung JPEG atau Imagick |
 | Basis Data | MySQL / MariaDB |
 | Antarmuka | Blade, CSS, JavaScript |
 | Integrasi Notifikasi | WhatsApp |
@@ -53,10 +53,10 @@ Pengelolaan konfigurasi server dan operasional aplikasi dilakukan oleh pihak yan
 | Informasi | Keterangan |
 |---|---|
 | Nama Aplikasi | SIMPKL |
-| Versi | 8.5.2 |
+| Versi | 8.6.1 |
 | Jenis Aplikasi | Sistem Informasi Berbasis Web |
 | Lingkungan Penggunaan | KPU Provinsi Banten |
-| Pembaruan | 17 Desember 2026 |
+| Pembaruan | 23 Desember 2026 |
 
 ---
 
