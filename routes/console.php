@@ -16,7 +16,6 @@ Artisan::command('simpkl:info', function () {
 
 \Illuminate\Support\Facades\Schedule::command('simpkl:wa-receipts')->everyMinute()->withoutOverlapping(5);
 
-
 Artisan::command('simpkl:wa-templates-v657 {--restore}', function () {
     return \App\Services\WhatsAppTemplateUpgrade657::run((bool)$this->option('restore'), $this);
 })->purpose('Pembaruan / pemulihan template WhatsApp v6.5.7');
