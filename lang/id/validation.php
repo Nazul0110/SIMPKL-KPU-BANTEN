@@ -14,7 +14,7 @@ return array (
   'ascii' => ':attribute hanya boleh berisi karakter standar.',
   'before' => ':attribute harus sebelum :date.',
   'before_or_equal' => ':attribute harus pada atau sebelum :date.',
-  'between' => 
+  'between' =>
   array (
     'array' => ':attribute harus berisi antara :min sampai :max pilihan.',
     'file' => 'Ukuran :attribute harus antara :min sampai :max KB.',
@@ -45,14 +45,14 @@ return array (
   'extensions' => ':attribute harus menggunakan ekstensi: :values.',
   'file' => ':attribute harus berupa berkas.',
   'filled' => ':attribute harus diisi.',
-  'gt' => 
+  'gt' =>
   array (
     'array' => ':attribute harus memiliki lebih dari :value pilihan.',
     'file' => 'Ukuran :attribute harus lebih dari :value KB.',
     'numeric' => ':attribute harus lebih dari :value.',
     'string' => ':attribute harus lebih dari :value karakter.',
   ),
-  'gte' => 
+  'gte' =>
   array (
     'array' => ':attribute harus memiliki setidaknya :value pilihan.',
     'file' => 'Ukuran :attribute harus setidaknya :value KB.',
@@ -70,14 +70,14 @@ return array (
   'json' => ':attribute harus berupa teks JSON yang valid.',
   'list' => ':attribute harus berupa daftar berurutan.',
   'lowercase' => ':attribute harus menggunakan huruf kecil.',
-  'lt' => 
+  'lt' =>
   array (
     'array' => ':attribute harus memiliki kurang dari :value pilihan.',
     'file' => 'Ukuran :attribute harus kurang dari :value KB.',
     'numeric' => ':attribute harus kurang dari :value.',
     'string' => ':attribute harus kurang dari :value karakter.',
   ),
-  'lte' => 
+  'lte' =>
   array (
     'array' => ':attribute tidak boleh memiliki lebih dari :value pilihan.',
     'file' => 'Ukuran :attribute tidak boleh lebih dari :value KB.',
@@ -85,7 +85,7 @@ return array (
     'string' => ':attribute tidak boleh lebih dari :value karakter.',
   ),
   'mac_address' => ':attribute harus berupa alamat MAC yang valid.',
-  'max' => 
+  'max' =>
   array (
     'array' => ':attribute tidak boleh lebih dari :max pilihan.',
     'file' => 'Ukuran :attribute tidak boleh lebih dari :max KB.',
@@ -95,7 +95,7 @@ return array (
   'max_digits' => ':attribute tidak boleh lebih dari :max angka.',
   'mimes' => ':attribute harus berupa berkas dengan jenis: :values.',
   'mimetypes' => ':attribute harus berupa berkas dengan jenis yang diizinkan.',
-  'min' => 
+  'min' =>
   array (
     'array' => ':attribute harus memiliki setidaknya :min pilihan.',
     'file' => 'Ukuran :attribute setidaknya :min KB.',
@@ -112,7 +112,7 @@ return array (
   'not_in' => 'Pilihan :attribute tidak diizinkan.',
   'not_regex' => 'Format :attribute tidak sesuai.',
   'numeric' => ':attribute harus berupa angka.',
-  'password' => 
+  'password' =>
   array (
     'letters' => ':attribute harus memuat huruf.',
     'mixed' => ':attribute harus memuat huruf besar dan kecil.',
@@ -143,7 +143,7 @@ return array (
   'required_without' => ':attribute wajib diisi jika :values tidak tersedia.',
   'required_without_all' => ':attribute wajib diisi jika tidak ada :values.',
   'same' => ':attribute harus sama dengan :other.',
-  'size' => 
+  'size' =>
   array (
     'array' => ':attribute harus berisi :size pilihan.',
     'file' => 'Ukuran :attribute harus :size KB.',
@@ -159,7 +159,7 @@ return array (
   'uppercase' => ':attribute harus menggunakan huruf besar.',
   'url' => ':attribute harus berupa URL yang valid.',
   'uuid' => ':attribute harus berupa UUID yang valid.',
-  'attributes' => 
+  'attributes' =>
   array (
     'nama' => 'Nama lengkap',
     'nis_nim' => 'NIS/NIM',
@@ -181,22 +181,22 @@ return array (
     'geo_longitude' => 'Longitude GPS',
     'geo_accuracy' => 'Akurasi GPS',
   ),
-  'custom' => 
+  'custom' =>
   array (
-    'tanggal_mulai' => 
+    'tanggal_mulai' =>
     array (
       'after_or_equal' => 'Tanggal mulai tidak boleh sebelum hari ini.',
     ),
-    'tanggal_selesai' => 
+    'tanggal_selesai' =>
     array (
       'after' => 'Tanggal selesai harus setelah tanggal mulai.',
     ),
-    'surat_pengantar' => 
+    'surat_pengantar' =>
     array (
       'mimes' => 'Surat pengantar harus berupa file PDF.',
       'max' => 'Ukuran surat pengantar maksimal 4 MB.',
     ),
-    'whatsapp' => 
+    'whatsapp' =>
     array (
       'regex' => 'Masukkan nomor WhatsApp yang valid, contoh 081234567890.',
     ),
