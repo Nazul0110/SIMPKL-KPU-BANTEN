@@ -22,13 +22,24 @@ return Application::configure(basePath: dirname(__DIR__))
             headers: \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO,
         );
 
-        $middleware->web(append: [\App\Http\Middleware\SecureAccountSession::class, \App\Http\Middleware\BlockCompletedParticipant::class, \App\Http\Middleware\RecordSimpklActivity::class]);
+        $middleware->web(append: [
+            \App\Http\Middleware\SecureAccountSession::class,
+            \App\Http\Middleware\BlockCompletedParticipant::class,
+            \App\Http\Middleware\RecordSimpklActivity::class
+        ]);
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'password.ready' => RequireNewPassword::class,
         ]);
     })
-    ->withCommands([CreateAdmin::class, SetAdminEmail::class, TestAdminEmail::class, \App\Console\Commands\RecoverAdmin::class, \App\Console\Commands\SimpklWhatsAppRun::class, \App\Console\Commands\SimpklWhatsAppReceipts::class])
+    ->withCommands([
+        CreateAdmin::class,
+        SetAdminEmail::class,
+        TestAdminEmail::class,
+        \App\Console\Commands\RecoverAdmin::class,
+        \App\Console\Commands\SimpklWhatsAppRun::class,
+        \App\Console\Commands\SimpklWhatsAppReceipts::class
+    ])
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'temporary_password', 'token', 'old_code', 'new_code']);
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $exception, \Illuminate\Http\Request $request) {
