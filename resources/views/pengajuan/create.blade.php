@@ -23,13 +23,11 @@
       <div class="sf-field sf-full">
         <label for="submission-nama">Nama lengkap <span class="sf-required">*</span></label>
         <input id="submission-nama" name="nama" value="{{ old('nama') }}" maxlength="180" autocomplete="name" required placeholder="Nama sesuai kartu pelajar / KTM" @error('nama') aria-invalid="true" @enderror>
-        
         @error('nama')<span class="sf-field-error" id="error-nama">{{ $message }}</span>@enderror
       </div>
       <div class="sf-field">
         <label for="identity-jenis">Jenis kegiatan <span class="sf-required">*</span></label>
         <select name="jenis" id="identity-jenis" required @error('jenis') aria-invalid="true" @enderror><option value="">Pilih jenis kegiatan</option><option value="PKL" @selected(old('jenis')==='PKL')>PKL</option><option value="Magang" @selected(old('jenis')==='Magang')>Magang</option></select>
-        
         @error('jenis')<span class="sf-field-error" id="error-jenis">{{ $message }}</span>@enderror
       </div>
       <div class="sf-field">
@@ -41,13 +39,11 @@
       <div class="sf-field sf-full">
         <label for="submission-instansi_pendidikan"><span id="submission-institution-label">Asal sekolah / perguruan tinggi</span> <span class="sf-required">*</span></label>
         <input id="submission-instansi_pendidikan" name="instansi_pendidikan" value="{{ old('instansi_pendidikan') }}" required maxlength="180" placeholder="Nama sekolah atau perguruan tinggi" @error('instansi_pendidikan') aria-invalid="true" @enderror>
-        
         @error('instansi_pendidikan')<span class="sf-field-error" id="error-instansi_pendidikan">{{ $message }}</span>@enderror
       </div>
       <div class="sf-field sf-full">
         <label for="submission-jurusan">Jurusan / Program studi <span class="sf-required">*</span></label>
         <input id="submission-jurusan" name="jurusan" value="{{ old('jurusan') }}" required maxlength="180" placeholder="Contoh: Teknik Informatika" @error('jurusan') aria-invalid="true" @enderror>
-        
         @error('jurusan')<span class="sf-field-error" id="error-jurusan">{{ $message }}</span>@enderror
       </div>
       </div>
@@ -70,7 +66,6 @@
       <div class="sf-field sf-full">
         <label for="submission-email">Email <span class="sf-optional">(opsional)</span></label>
         <input id="submission-email" name="email" value="{{ old('email') }}" type="email" maxlength="180" autocomplete="email" placeholder="nama@email.com" @error('email') aria-invalid="true" @enderror>
-        
         @error('email')<span class="sf-field-error" id="error-email">{{ $message }}</span>@enderror
       </div>
       </div>
@@ -81,19 +76,16 @@
       <div class="sf-field">
         <label for="submission-tanggal_mulai">Tanggal mulai <span class="sf-required">*</span></label>
         <input id="submission-tanggal_mulai" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" type="date" min="{{ date('Y-m-d') }}" required @error('tanggal_mulai') aria-invalid="true" @enderror>
-        
         @error('tanggal_mulai')<span class="sf-field-error" id="error-tanggal_mulai">{{ $message }}</span>@enderror
       </div>
       <div class="sf-field">
         <label for="submission-tanggal_selesai">Tanggal selesai <span class="sf-required">*</span></label>
         <input id="submission-tanggal_selesai" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" type="date" min="{{ date('Y-m-d') }}" required @error('tanggal_selesai') aria-invalid="true" @enderror>
-        
         @error('tanggal_selesai')<span class="sf-field-error" id="error-tanggal_selesai">{{ $message }}</span>@enderror
       </div>
       <div class="sf-field sf-full">
         <label for="submission-alasan">Tujuan kegiatan <span class="sf-optional">(opsional)</span></label>
         <textarea id="submission-alasan" name="alasan" rows="3" maxlength="1500" placeholder="Tuliskan tujuan kegiatan secara singkat" @error('alasan') aria-invalid="true" @enderror>{{ old('alasan') }}</textarea>
-        
         @error('alasan')<span class="sf-field-error" id="error-alasan">{{ $message }}</span>@enderror
       </div>
       </div>
@@ -104,7 +96,6 @@
       <div class="sf-field sf-full">
         <label for="submission-surat_pengantar">Surat pengantar sekolah / kampus <span class="sf-required">*</span></label>
         <div class="sf-file"><input id="submission-surat_pengantar" name="surat_pengantar" type="file" accept=".pdf,application/pdf" required aria-describedby="submission-file-help" @error('surat_pengantar') aria-invalid="true" @enderror><small id="submission-file-help">Format PDF · Maksimal 4 MB.</small><span id="submission-file-status" role="status"></span></div>
-        
         @error('surat_pengantar')<span class="sf-field-error" id="error-surat_pengantar">{{ $message }}</span>@enderror
       </div>
       </div>
