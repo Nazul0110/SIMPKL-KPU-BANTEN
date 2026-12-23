@@ -1,64 +1,25 @@
-# SIMPKL
+# SIMPKL KPU Provinsi Banten
 
-**Sistem Informasi Magang dan Praktik Kerja Lapangan**  
-Komisi Pemilihan Umum Provinsi Banten
+**Sistem Informasi Magang dan Praktik Kerja Lapangan**
 
----
+Komisi Pemilihan Umum Provinsi Banten menggunakan SIMPKL untuk mengelola pengajuan magang dan PKL, mencatat kehadiran peserta, serta menerbitkan sertifikat.
 
-## Tentang SIMPKL
+## Layanan
 
-SIMPKL merupakan aplikasi berbasis web yang dikembangkan untuk mendukung pengelolaan administrasi, kehadiran, dan pelaporan kegiatan peserta Magang dan Praktik Kerja Lapangan (PKL) di lingkungan KPU Provinsi Banten.
+| Tahap | Peserta | Administrator |
+| --- | --- | --- |
+| Pendaftaran | Mengisi formulir dan mengunggah surat pengantar. | Memeriksa berkas, meminta perbaikan, dan menetapkan hasil pengajuan. |
+| Aktivasi akun | Membuat kata sandi melalui tautan aktivasi dan masuk dengan NIM atau NISN. | Mengelola akun dan mengirim ulang tautan aktivasi bila diperlukan. |
+| Kehadiran | Mencatat jam masuk dan pulang dengan foto, melihat riwayat bulanan, dan mengajukan izin. | Mengatur jadwal dan lokasi absensi, memeriksa foto masuk dan pulang, serta meninjau izin. |
+| Laporan kegiatan | Mengisi laporan harian dan melihat rekap kegiatan. | Memeriksa laporan dan menyusun rekap kehadiran. |
+| Sertifikat | Mengajukan dan mengunduh sertifikat. | Memeriksa pengajuan dan menerbitkan sertifikat yang dapat diverifikasi melalui kode QR. |
 
-Sistem ini mengintegrasikan proses pendaftaran, verifikasi pengajuan, pengelolaan peserta, absensi, hingga penerbitan sertifikat dalam satu platform terpusat guna mendukung tertib administrasi dan efektivitas pemantauan kegiatan.
+## Pengelolaan data
 
-## Ruang Lingkup
+SIMPKL memeriksa lokasi dan mendeteksi keberadaan wajah pada foto absensi. Peserta dapat melihat bukti foto miliknya. Administrator dapat memeriksa foto melalui **Absensi Harian** dan **Monitoring Absensi**.
 
-| Modul | Fungsi |
-|---|---|
-| Administrasi Peserta | Pendaftaran, verifikasi pengajuan, dan pengelolaan data peserta. |
-| Kehadiran | Absensi masuk dan pulang dengan deteksi wajah pada foto, pemeriksaan lokasi, dan riwayat per bulan. |
-| Monitoring Absensi | Pemantauan status kehadiran dan bukti foto peserta. |
-| Pengajuan Izin | Pengelolaan dan verifikasi permohonan izin peserta. |
-| Kalender Kerja | Pengaturan jadwal kegiatan, hari kerja, dan hari libur. |
-| Pelaporan | Pengelolaan laporan kegiatan dan rekapitulasi kehadiran. |
-| Sertifikat | Penerbitan sertifikat dengan kode QR verifikasi. |
-| Notifikasi | Pengiriman tautan aktivasi dan pesan WhatsApp dengan filter penerima. |
-| Aktivitas Sistem | Pencatatan aktivitas operasional aplikasi. |
-
-## Hak Akses
-
-Sistem menyediakan akses bagi administrator dan peserta sesuai dengan fungsi serta kewenangan masing-masing.
-
-Administrator bertanggung jawab atas pengelolaan administrasi dan pemantauan kegiatan. Peserta menggunakan sistem untuk melakukan absensi, menyampaikan laporan kegiatan, mengajukan izin, dan mengakses layanan terkait pelaksanaan Magang maupun PKL.
+Konfigurasi server, kredensial, basis data operasional, dan dokumen peserta disimpan terpisah dari repositori.
 
 ## Teknologi
 
-| Komponen | Teknologi |
-|---|---|
-| Framework | Laravel 12 |
-| Bahasa Pemrograman | PHP dengan GD yang mendukung JPEG atau Imagick |
-| Basis Data | MySQL / MariaDB |
-| Antarmuka | Blade, CSS, JavaScript |
-| Integrasi Notifikasi | WhatsApp |
-| Arsitektur | Web Application — MVC |
-
-## Pengelolaan dan Keamanan
-
-Konfigurasi lingkungan, basis data, kredensial akses, serta dokumen peserta dikelola secara terpisah dari repositori source code untuk menjaga keamanan dan kerahasiaan informasi.
-
-Pengelolaan konfigurasi server dan operasional aplikasi dilakukan oleh pihak yang berwenang.
-
-## Informasi Versi
-
-| Informasi | Keterangan |
-|---|---|
-| Nama Aplikasi | SIMPKL |
-| Versi | 8.6.1 |
-| Jenis Aplikasi | Sistem Informasi Berbasis Web |
-| Lingkungan Penggunaan | KPU Provinsi Banten |
-| Pembaruan | 23 Desember 2026 |
-
----
-
-**SIMPKL — KPU Provinsi Banten**  
-Sistem Informasi Magang dan Praktik Kerja Lapangan
+Aplikasi menggunakan PHP, Laravel, dan MySQL atau MariaDB. Pemrosesan foto memerlukan GD dengan dukungan JPEG atau Imagick. Notifikasi dan tautan aktivasi dapat dikirim melalui WhatsApp.
